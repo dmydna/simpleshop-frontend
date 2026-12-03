@@ -1,34 +1,27 @@
 import ButtonLink from "@/components/common/ButtonLink";
-import { ConfirmMessage } from "@/components/common/ConfirmMessage";
 import { CrudActions } from "@/components/common/CrudActions";
-import ModalConfirm from "@/components/common/ModalConfirm";
-import { MSG_LISTING_ACTIVE, MSG_LISTING_DELETE, MSG_LISTING_INACTIVE } from "@/components/common/MsgConfirm";
 import { useListingForm } from "@/features/listing/hooks/useListingForm";
-import { useUrlParams } from "@/hooks/useUrlParams";
 import { useUrlState } from "@/hooks/useUrlState";
 import { URL_LISTING_CRUD, URL_LISTING_LIST, URL_PRODUCT_CRUD } from "@/utils/links";
-import { useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useMemo } from "react";
+import {  useNavigate } from "react-router-dom";
+import HrParagraph from "@/components/common/HrParagraph";
+import ListingUpdateStatus from "./ListingUpdateStatus";
+import { modalQuery, MODE } from "@/utils/enums";
+import { useUrlParams } from "@/hooks/useUrlParams";
+
 
 export default function ListingActions({ close, className }) {
 
-
     const crudHook = useListingForm()
-
-    const { setId, currentItem, setCurrentItem, success, refreshElem, updateStatus } = crudHook
-
-    // ModalConfirm
-    const [showConfirm, setShowConfirm] = useState(false);
-    const [dataConfirm, setDataConfirm] = useState([]);
-    const [msgConfirm, setMsgConfirm] = useState();
+    const { setId, currentItem, setCurrentItem, success, refreshElem } = crudHook
 
     // Navigation
     const navigate = useNavigate();
-    const location = useLocation();
 
     //Params
-    const { searchParams, setSearchParams } = useUrlState();
-    const { modeParam, idParam, hashParam } = useUrlParams()
+    const { setSearchParams } = useUrlState();
+    const { mode , id, tableVersion } = useUrlParams()
 
     // URLs
     const FORM_URL = URL_LISTING_CRUD;
@@ -36,51 +29,12 @@ export default function ListingActions({ close, className }) {
 
 
     useEffect(() => {
-        if (idParam) { setId(idParam) } else { setCurrentItem(null) }
-        if (success) { 
-            refreshElem(); // refrescar elemento (local)
-            setSearchParams(prev => ({ 
-              ...prev, tableVersion: Date.now()// refrescar lista (global)
-            })) 
-        }
-    }, [idParam, success])
+        if (id) { setId(id) } 
+        else { setCurrentItem(null) }
+        if (tableVersion) { refreshElem();}
+    }, [id, success, tableVersion])
 
-
-    // VISIBLE BUTTONS
-
-    const isStatusActive = useMemo(() => {
-        return currentItem?.meta?.status === "ACTIVE"
-    }, [currentItem])
-
-
-    const isStatusNotActive = useMemo(() => {
-        return currentItem?.meta?.status === "INACTIVE"
-    }, [currentItem])
-
-
-    // -- MODAL CONFIRM --
-
-    const handleStatus = (...args) => {
-        const [id, status, ...xs] = args;
-
-        if (status == "ACTIVE") 
-            setMsgConfirm(<MSG_LISTING_ACTIVE id={id} />)
-        if (status == "INACTIVE") 
-            setMsgConfirm(<MSG_LISTING_INACTIVE id={id} />)
-        if (status == "DELETED") 
-            setMsgConfirm(<MSG_LISTING_DELETE id={id} />)
-
-        setDataConfirm([...args])
-        setShowConfirm(true)
-    }
-
-
-    const handleConfirm = () => {
-        updateStatus(...dataConfirm)
-        setShowConfirm(false)
-    }
-
-
+ 
    const status = useMemo(()=> ({
         draft:    currentItem?.meta?.status == "DRAFT",
         active:   currentItem?.meta?.status == "ACTIVE",
@@ -88,16 +42,19 @@ export default function ListingActions({ close, className }) {
    }),[currentItem])
 
     const handle = useMemo(()=> ({
-        specs :  () => navigate(`${URL_PRODUCT_CRUD}?mode=view&id=${currentItem?.productId}`) ,
-        create:  () => navigate(`${FORM_URL}?mode=create`),
-        edit2:   () => navigate(`${FORM_URL}?mode=edit.draft&id=${currentItem?.id}`), 
-        clone:   () => navigate(`${FORM_URL}?mode=create&id=${currentItem.id}`),
-        edit:    () => navigate(`${FORM_URL}?mode=edit&id=${currentItem.id}`),
-        summary: () => navigate(`${FORM_URL}?mode=view&id=${currentItem.id}`),
+        // modificar estatus:
+        delete:    () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE}   ) ),
+        activate:  () => setSearchParams(prev => ({...prev, modal: modalQuery.ACTIVATE} ) ),
+        deactive:  () => setSearchParams(prev => ({...prev, modal: modalQuery.DEACTIVATE} ) ),
+        // otras actiones:
+        create:  () => navigate(`${FORM_URL}?mode=${MODE.CREATE}`),
+        specs :  () => navigate(`${URL_PRODUCT_CRUD}?mode=${MODE.VIEW}
+            &id=${currentItem?.productId}`) ,
+        edit2:   () => navigate(`${FORM_URL}?mode=${MODE.EDIT_DRAFT}&id=${currentItem?.id}`), 
+        clone:   () => navigate(`${FORM_URL}?mode=${MODE.CREATE}&id=${currentItem.id}`),
+        edit:    () => navigate(`${FORM_URL}?mode=${MODE.EDIT}&id=${currentItem.id}`),
+        summary: () => navigate(`${FORM_URL}?mode=${MODE.VIEW}&id=${currentItem.id}`),
         preview: () => navigate(`/p/${currentItem.id}`),
-        deactive:() => handleStatus(currentItem.id, "INACTIVE"),
-        activate:() => handleStatus(currentItem.id, "ACTIVE"),
-        delete:  () => handleStatus(currentItem.id, "DELETED"),
    }),[currentItem])
 
 
@@ -111,7 +68,7 @@ export default function ListingActions({ close, className }) {
                     <ButtonLink
                         handle={ handle.specs }
                         icon="bi-box-seam"
-                        visible={modeParam != 'create'}
+                        visible={mode != MODE.CREATE}
                     >
                         Product Specs
                     </ButtonLink>
@@ -119,7 +76,7 @@ export default function ListingActions({ close, className }) {
                     <ButtonLink
                         handle={ handle.preview }
                         icon="bi-link-45deg"
-                        visible={modeParam != 'create'}
+                        visible={mode != MODE.CREATE}
                     >
                        Go to post
                     </ButtonLink>
@@ -133,10 +90,10 @@ export default function ListingActions({ close, className }) {
                         Change thumbnail
                     </ButtonLink>
 
-                    <hr className="my-1"/> 
+                    <hr style={{opacity: '0.2'}} className="my-1"/> 
                     
                     <ButtonLink
-                        visible={modeParam != 'create'}
+                        visible={mode != MODE.CREATE}
                         handle={ handle.edit }
                         icon="bi-pencil"
                     >
@@ -144,7 +101,7 @@ export default function ListingActions({ close, className }) {
                     </ButtonLink>
 
                     <ButtonLink
-                        visible={modeParam != 'create'}
+                        visible={mode != MODE.CREATE}
                         handle={ handle.clone }
                         icon="bi-copy"
                     >
@@ -152,15 +109,16 @@ export default function ListingActions({ close, className }) {
                     </ButtonLink>
 
                     <ButtonLink
-                        visible={idParam}
+                        visible={id}
                         handle={ handle.summary }
                         icon="bi-three-dots"
                     >
                         Summary
                     </ButtonLink>
 
-                    {modeParam != 'create' && <hr className="my-1"/>} 
 
+                    <HrParagraph>Danger Zone</HrParagraph>
+  
                     <ButtonLink
                         handle={ handle.deactive }
                         icon="bi-eye-slash"
@@ -189,7 +147,7 @@ export default function ListingActions({ close, className }) {
 
                     <ButtonLink
                         disabled={true}
-                        visible={!idParam}
+                        visible={!id}
                         icon="bi-upload"
                         handle={() => navigate('/faqs')}
                     >
@@ -199,24 +157,16 @@ export default function ListingActions({ close, className }) {
 
                     <ButtonLink
                         disabled={true}
-                        visible={!idParam}
+                        visible={!id}
                         icon="bi bi-download"
                         handle={() => navigate('/faqs')}
                     >
                         Export File
-                    </ButtonLink>
-
-
-                    {/* TODO: pasar de Modal Confirm a Modal Params */}
-                    <ModalConfirm show={showConfirm} >
-                        <ConfirmMessage 
-                            title={"Confirmar Accion"}
-                            message={msgConfirm}
-                            onClose={() => setShowConfirm(false)} 
-                            onAction={() => handleConfirm()}
-                        />
-                    </ModalConfirm>    
+                    </ButtonLink> 
         
+                    <ListingUpdateStatus/>
+
+
             </CrudActions>
 
         </div>

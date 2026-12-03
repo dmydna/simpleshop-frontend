@@ -1,27 +1,41 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 export default function NoticeStock({stock}){
 	
-	const availabityText = useMemo(() => {
+
+
+	const availabity = useMemo(() => {
   	
+			let variant = "danger";
+
     	if (!stock) return "not availabity"
     	let quantity = 0;
-    	if (stock > 10) quantity = "10";
-    	if (stock > 20) quantity = "20";
-    	if (stock > 30) quantity = "30";
-    	if (stock > 50) quantity = "50";
+    	if (stock > 10) {
+    		quantity = "10";
+    		variant="danger";
+    	}	
+    	if (stock > 20) {
+    		quantity = "20";
+    	  variant ="success";
+    	}  
+    	if (stock > 30) {
+    		quantity = "30";
+    		variant ="primary";
+    	}	
+    	if (stock > 50) 
+    		quantity = "50";
 	
-    	if (quantity != 0) return `+${quantity} availability`
+    	if (quantity != 0) return  {message:`+${quantity} availability`, variant: variant}
     	
-    	return `last ${stock} units`  
+    	return { message: `last ${stock} units`, variant: variant}  
 
   	}, [stock])
 
 	return(
-        <div style={{ minWidth: '150px' }} className="mx-auto small d-flex justify-content-end align-items-center flex-fill">
-          <small className="bg-success text-primary bg-opacity-10 rounded-3 px-1  text-end" >
+        <div style={{ minWidth: '90px' }} className="small d-inline-flex justify-content-end align-items-center">
+          <small className={`bg-${availabity.variant} text-${availabity.variant} bg-opacity-10 rounded-3 px-1  text-end`} >
             <i className="bi bi-exclamation-circle"></i>
-            <span className="mx-2">{availabityText}</span>
+            <span className="mx-2">{availabity.message}</span>
           </small>
         </div>
 	)

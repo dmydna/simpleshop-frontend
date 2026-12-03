@@ -12,7 +12,7 @@ export const MyCart = ({ children, className, clearCart, cartItems }) => {
     const { setSearchParams } = useUrlState()
 
     const handleClear = () => {
-        setSearchParams(prev => ({...prev, dialog:"clear-cart"}))
+        setSearchParams(prev => ({...prev, modal:"clear-cart"}))
     }
 
     return (

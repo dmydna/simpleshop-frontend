@@ -1,8 +1,7 @@
 import ButtonCrud from "@/components/common/ButtonCreate";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import { CRUD } from "@/utils/enums";
+import { MODE } from "@/utils/enums";
 import { ListingDraftDTO } from "@/utils/schemas";
-import { useEffect } from "react";
 
 
 
@@ -10,7 +9,7 @@ export default function DraftButton({create, handleAction}){
 	
 	const validation = ListingDraftDTO;
 
-    const { createMode } = useUrlParams();
+    const { mode } = useUrlParams();
 
     const handle = async (data, selectedFile = null) => {
         await create({ ...data, status: "DRAFT" }, selectedFile)
@@ -20,7 +19,7 @@ export default function DraftButton({create, handleAction}){
 	    <ButtonCrud
             icon="bi-plus"
             title="Draft"
-            visible={createMode}
+            visible={mode == MODE.CREATE}
             handle={ () =>  handleAction(handle, validation) }
         />
 	)

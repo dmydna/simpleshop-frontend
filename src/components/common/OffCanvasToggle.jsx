@@ -1,18 +1,19 @@
 import { useUrlParams } from "@/hooks/useUrlParams";
+
 import { useUrlState } from "@/hooks/useUrlState";
 import { useState } from "react";
 
 export default function OffCanvasToggle({variant="primary", icon="bi-list-ul", top="100px" }){
 	
     const { setSearchParams } = useUrlState()
-    const { dialogParam } = useUrlParams()
+    const { show } = useUrlParams()
 
 
 	const handle = () => {
-        if(dialogParam && dialogParam == 'offCanvas'){
-            setSearchParams(prev => ({...prev, dialog: null }))
+        if(show && show == 'offCanvas'){
+            setSearchParams(prev => ({...prev, show: null }))
         }else{
-            setSearchParams(prev => ({...prev, dialog: 'offCanvas' }))
+            setSearchParams(prev => ({...prev, show: 'offCanvas' }))
         }
     }
 

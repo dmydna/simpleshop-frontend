@@ -4,6 +4,7 @@ import SearchOverlay from "@features/search/SearchOverlay";
 import UserDropdown from "@features/user/components/UserDropdown.jsx";
 import ProtectedAction from "@/components/common/ProtectedAction"
 import { useNavbarContext } from "@/contexts/NavbarContext.jsx";
+import Search from "@/features/search/Search";
 
 
 
@@ -13,7 +14,13 @@ function ActionBar(){
 
     return(
         <Nav className={`align-items-center flex-row order-md-2 gap-2`}>
+
+          <div className="d-none d-md-block">
+            <Search/>
+          </div>
+
           <SearchOverlay/>
+          
           <UserDropdown />
           <div className="d-none d-md-block">
               <ProtectedAction redirect={"/cart"}>

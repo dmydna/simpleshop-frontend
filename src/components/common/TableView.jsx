@@ -28,7 +28,7 @@ export default function TableView({
     )
 
     if (error?.code === 'TOKEN_EXPIRED') {
-      navigate('/home?dialog=expiredsession')
+      navigate('/home?modal=expiredsession')
       return  <>{children}</>
     }
 

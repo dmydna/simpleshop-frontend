@@ -6,11 +6,11 @@ import SelectParams from "@f/filters/components/SelectParams";
 
 export default function CatalogeFilter(){
 	
-	const { showParam } = useUrlParams()
+	const { show } = useUrlParams()
 
 	return(
 	<>
-		{showParam === 'filter' && <>
+		{show === 'filter' && <>
         	<CategoryNav className='d-none d-md-block' />
         	<CategoryCarrousel className='d-block d-md-none' />
 	

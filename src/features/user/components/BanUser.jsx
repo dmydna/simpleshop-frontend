@@ -4,7 +4,6 @@ import { useUserForm } from '@/features/user/hooks/useUserForm';
 import { CRUD } from "@utils/enums";
 import { arrayToDate } from "@utils/mappers.js";
 import { Button } from "react-bootstrap";
-import { useUrlParams } from "@/hooks/useUrlParams";
 import { useUrlState } from "@/hooks/useUrlState";
 import FetchState from "@/components/common/FetchState";
 import userDefault from "/user-default-xs.png";
@@ -12,6 +11,8 @@ import ImageWithFallback from "@/components/common/ImageWithFallback";
 import StatusPill from "@/components/common/StatusPill";
 import FormCreateBan from "./FormCreateBan";
 import FormBanInfo from "./FormBanInfo";
+import { useUrlParams } from "@/hooks/useUrlParams";
+import { MODAL, MODE } from "@/utils/urlConstants";
 
 
 // TODO: refactorizar componente baneo de usuario
@@ -19,7 +20,7 @@ import FormBanInfo from "./FormBanInfo";
 // 2. fronend calcula y muestra dias de baneo restantes 
 function BanUser({ close }) {
 
-    const { create_banMode, update_banMode, idParam } = useUrlParams()
+    const { modal, id } = useUrlParams()
     const { setSearchParams } = useUrlState();
 
     const crudHook = useUserForm(false);
@@ -31,8 +32,8 @@ function BanUser({ close }) {
 
 
     useEffect(() => {
-        if (idParam) { 
-            setId(idParam) 
+        if (id) { 
+            setId(id) 
             // Inicializa los campos del formulario
             reset({
                 banExpiresAt: arrayToDate(currentItem?.meta?.banExpiresAt),
@@ -42,24 +43,24 @@ function BanUser({ close }) {
             setCurrentItem(null) 
         }
 
-        if (create_banMode) {
+        if (modal == MODAL.BAN_CREATE) {
             setCrudMode(CRUD.CREATE);
             reset({})
         }
 
-        if (update_banMode) { setCrudMode(CRUD.READ) }
+        if (modal == MODAL.BAN_UPDATE) { setCrudMode(CRUD.READ) }
 
         //NOTA: al aceptar success se convierte en null (por FetchState)
         if (success == null) {
             // Actualizacion de estados:
             setSearchParams(prev => ({
                 ...prev, 
-                dialog: null,            // 1. Cierra el Modal.
+                modal: null,            // 1. Cierra el Modal.
                 id: null,                // 2. Deselecciona elemento de tabla.
                 tableVersion: Date.now() // 3. Refresca (refetch) tabla y sidebar.
             }))
         }
-    }, [create_banMode, update_banMode, idParam, currentItem, success])
+    }, [modal, id, currentItem, success])
 
 
 

@@ -1,14 +1,14 @@
 import ButtonCrud from "@/components/common/ButtonCreate";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import { CRUD } from "@/utils/enums";
 import { ListingDraftDTO } from "@/utils/schemas";
+import { MODE } from "@/utils/urlConstants";
 
 
 export default function UpdateDraftButton({update, handleAction, currentItem}){
 	
 	const validation = ListingDraftDTO;
 
-    const { editMode } = useUrlParams();
+    const { mode } = useUrlParams();
 
     const handle = async (data, selectedFile = null) => {
         await update(data.id, data, selectedFile)
@@ -18,7 +18,7 @@ export default function UpdateDraftButton({update, handleAction, currentItem}){
 	    <ButtonCrud
             icon="bi-pencil"
             title="Save Changes"
-            visible={ editMode && currentItem.status == "DRAFT" }
+            visible={ mode == MODE.EDIT && currentItem.status == "DRAFT" }
             handle={ () => handleAction(handle, validation) }
         />
 	)

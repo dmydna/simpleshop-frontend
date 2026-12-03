@@ -1,16 +1,16 @@
 import CardEntity from "@/components/common/CardEntity";
 import { useMemo, useEffect } from "react";
-import { useUrlParams } from "@/hooks/useUrlParams";
 import { URL_USER_LIST } from "@/utils/links";
 import { statsService } from "@/features/stats/services/statsService";
 import StatusPill from "@common/StatusPill"
 import { useAsync } from "@/hooks/useAsync";
 import { userService }  from "@/features/user/service/userService";
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 export default function UserCardEntity(){
 	
 
-	const { idParam, modeParam, tableVersion } = useUrlParams()
+	const { id, mode, tableVersion } = useUrlParams()
     const stats_config = {field: "status", entity: "users"};
 
     // FIXME:  no esta implementado en API ni Frontend -> userService.getStatus
@@ -19,37 +19,37 @@ export default function UserCardEntity(){
 
     useEffect(() => {
         getstats.execute(stats_config)
-        if (idParam) { 
-            getstatus.execute(idParam) 
+        if (id) { 
+            getstatus.execute(id) 
         }
         if (tableVersion) {  
-            getstatus.execute(idParam);  
+            getstatus.execute(id);  
             getstats.execute(stats_config)
         }
-    }, [idParam, tableVersion])
+    }, [id, tableVersion])
 
 
 	const description = useMemo(() => {
-        if (idParam) {  return `# ${idParam}`  }
+        if (id) {  return `# ${id}`  }
         if (Array.isArray(getstats.data)) {
             const { name, count } = getstats.data[0];
             return `${count} (${name.toLowerCase()})`
         }
         return "";
 
-    }, [idParam, getstats])
+    }, [id, getstats])
 
 
 	return (
         <CardEntity
-            activeBack={modeParam}
+            activeBack={mode}
             to={URL_USER_LIST}
-            title={idParam ? "User": "User List"}
+            title={id ? "User": "User List"}
             ico={"bi-person"}
             description={description}
             variant={"danger"}
         >
-            {idParam &&
+            {id &&
             <div style={{scale: '.9'}} className="d-inline-block mx-2">
         	   <StatusPill status={getstatus?.data?.status} />
             </div>}

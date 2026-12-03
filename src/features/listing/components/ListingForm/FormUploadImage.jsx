@@ -59,7 +59,7 @@ const FormUploadImage = ({ productId, title, className, multiple = true }) => {
 
     try {
       // Aquí llamas a tu función imageUpload del servicio
-      await listingService.create(productId, selectedFile);
+      await listingService.create(dataItem, selectedFile);
       alert("Imagen subida con éxito");
     } catch (error) {
       alert("Error al subir: " + error.message);

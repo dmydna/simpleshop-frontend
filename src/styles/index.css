@@ -321,19 +321,41 @@ td #default-radio {
 }
   
 
-.header-search-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 70px;
-    background-color: #fffffff2;
-    z-index: 1050;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0 1rem;
+@media (max-width: 1199.98px) {  
+
+    .header-search-overlay {
+            --bs-backdrop-zindex: 1050;
+            --bs-backdrop-bg: #000;
+            --bs-backdrop-opacity: 0.5;    
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1050;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            padding: 1rem 0rem;;
+            isolation: isolate;
+            z-index: var(--bs-backdrop-zindex);
+            background-color: color-mix(
+                in srgb,
+                var(--bs-backdrop-bg, #000) calc(var(--bs-backdrop-opacity, 0.5) * 100%), transparent);
+    }
+    
+/*    .header-search-overlay::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: #ffffff3d;
+        backdrop-filter: blur(1px);
+        z-index: -1;
+        pointer-events: none;
+    }*/
+
 }
+
 
 .transition {
     transition:  all .5s;

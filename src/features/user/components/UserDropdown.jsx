@@ -1,7 +1,7 @@
 import { IconTint } from "@/components/common/FloatButtonCollection";
 import ImageWithFallback from "@/components/common/ImageWithFallback.jsx";
 import { useAuthContext } from "@/features/auth/contexts/AuthContext.jsx";
-import { useCallback, useEffect, useState } from "react";
+import {  useEffect, useState } from "react";
 import { Button } from "react-bootstrap";
 import Dropdown from 'react-bootstrap/Dropdown';
 import { Link, useNavigate } from "react-router-dom";
@@ -23,7 +23,7 @@ function UserDropdown({ className }) {
   // si esta logeado activa el dropdown toggle, si no muestra LoginModal
   const handleToggle = (isOpen) => 
     isAuth ? setIsActive(isOpen) : 
-    navigate(`${window.location.pathname}?dialog=login`)
+    navigate(`${window.location.pathname}?modal=login`)
 
   const navigate = useNavigate();
 

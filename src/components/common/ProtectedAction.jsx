@@ -12,7 +12,7 @@ export default function ProtectedAction({redirect, children}){
         if(loading) return;
         if(!isAuth &&
             window.location.pathname != URL_LOGIN){
-            setSearchParams({dialog: 'login', redirect: redirect || window.location.pathname})
+            setSearchParams({modal: 'login', redirect_url: redirect || window.location.pathname})
         }
     }
 

@@ -6,14 +6,14 @@ import { InputGroup } from "react-bootstrap";
 export default function SearchLight({ className }) {
   const [query, setQuery] = useState("");
   const { setSearchParams } = useUrlState();
-  const { typeParam } = useUrlParams();
+  const { type } = useUrlParams();
 
   const handleFilter = () => {
-    setSearchParams({ dialog: "filter" });
+    setSearchParams({ modal: "filter" });
   };
 
   const handleType = () => {
-    setSearchParams({ dialog: "type" });
+    setSearchParams({ modal: "type" });
   }
 
 
@@ -50,7 +50,7 @@ export default function SearchLight({ className }) {
         <input
           type="text"
           placeholder={
-            typeParam ? `search by ${typeParam}...` : "Buscar entrada..."
+            type ? `search by ${type}...` : "Buscar entrada..."
           }
           className="form-control border-0 no-focus"
           value={query}

@@ -6,6 +6,8 @@ import CarrouselReviews from "@/features/review/components/CarrouselReviews.jsx"
 
 function ListingCard({ children, className, cols, imgSize, ...item}){
 
+
+
     return(
         <Col className={`d-flex flex-column p-0  
           ${cols ? cols : 'col-12 col-sm-6 col-md-4 col-lg-3'}`}>

@@ -3,14 +3,16 @@ import FallbackError from "@/features/fallback/components/FallbackError";
 import FallbackSuccess from "@/features/fallback/components/FallbackSuccess";
 import PageLoading from "@/features/fallback/pages/PageLoading";
 import { MyOrderCartPlaceHoder } from "@/features/placeholder/MyOrderCartPlaceHolder";
-import { useEffect } from "react";
+import { useUrlParams } from "@/hooks/useUrlParams";
+import { useCallback, useEffect } from "react";
 import { Card, Col, Container, Row } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
-export default function FetchStateCart({ children, to, hook, isEmpty }) {
+export default function FetchStateCart({ children, hook, isEmpty }) {
 	
 	const { loading, error, setError, success, setSuccess } = hook;
 	const navigate = useNavigate();
+	const { redirectUrl } = useUrlParams()
 
 
 	useEffect(() => {
@@ -22,6 +24,11 @@ export default function FetchStateCart({ children, to, hook, isEmpty }) {
 		}
 	}, [])
 
+	const onSuccess = useCallback(() => {
+		console.log(window.location.href)
+	   	navigate(redirectUrl);
+	   	setSuccess(null);
+	}, [redirectUrl])
 
 	if (isEmpty) return <CartEmpty /> 
 
@@ -39,13 +46,12 @@ export default function FetchStateCart({ children, to, hook, isEmpty }) {
 						}
 						{error && 
 							<Card className="p-4 island mb-2 h-100 border">
-			
-								<FallbackError error={error} handle={() => setError(null)} />
+								<FallbackError 
+									error={error} handle={() => setError(null)} />
 							</Card>}
 						{success && 
 							<Card className="p-4 island mb-2 h-100 border">
-
-								<FallbackSuccess handle={() => { if (to) { navigate(to) } setSuccess(null) }} />
+								<FallbackSuccess handle={onSuccess} />
 							</Card>
 						}
 					</Col>

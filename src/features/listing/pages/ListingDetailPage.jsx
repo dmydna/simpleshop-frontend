@@ -11,15 +11,15 @@ import { DetailsPlaceholder } from "@features/placeholder/DetailsPlaceholder.jsx
 import { useEffect } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
-import { useUrlParams } from "@/hooks/useUrlParams";
 import SharedModal from "@/components/common/SharedModal";
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 
 
 function ListingDetailPage() {
 
 
-   const { pageVersion, dialogParam } = useUrlParams()
+   const { pageVersion } = useUrlParams()
    const { hash } = useParams()
    
    const { loading, error, currentItem, fetchDataByHash, setId, refreshElem } 

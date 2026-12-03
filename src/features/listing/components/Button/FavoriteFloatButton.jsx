@@ -15,7 +15,7 @@ export default function FavoriteFloatButton({item, style, className}){
 
 
    const { setSearchParams } = useUrlState()
-   const { actionParam }     = useUrlParams()
+   const { action }     = useUrlParams()
 
    const msg_add = "Add to favorites";
    const msg_del = "Remove to favorites";
@@ -31,7 +31,7 @@ export default function FavoriteFloatButton({item, style, className}){
       },
       onError: (err) =>{
          if (err?.code === 'TOKEN_EXPIRED') {
-            setSearchParams(prev => ({...prev, dialog: 'expiredsession'}))
+            setSearchParams(prev => ({...prev, modal: 'expiredsession'}))
             return;
          }
          toast.warning(err?.menssage || "Operacion Error");
@@ -66,10 +66,10 @@ export default function FavoriteFloatButton({item, style, className}){
 
 
     useEffect(()=>{
-      if(actionParam == 'togglefav'){
+      if(action == 'togglefav'){
          toggleFavorite(isAuth)
       }
-    },[actionParam, isAuth])
+    },[action, isAuth])
 
 
 	return (

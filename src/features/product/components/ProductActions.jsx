@@ -1,11 +1,13 @@
 import ButtonLink from "@/components/common/ButtonLink";
 import { ConfirmMessage } from "@/components/common/ConfirmMessage";
 import { CrudActions } from "@/components/common/CrudActions";
+import HrParagraph from "@/components/common/HrParagraph";
 import ModalConfirm from "@/components/common/ModalConfirm";
 import { MSG_PRODUCT_INACTIVE } from "@/components/common/MsgConfirm";
 import { useProductForm } from "@/features/product/hooks/useProductForm";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { URL_PRODUCT_CRUD, URL_PRODUCT_LIST } from "@/utils/links";
+import { MODE } from "@/utils/urlConstants";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
@@ -28,21 +30,21 @@ export default function ProductActions({ close, className }) {
 
     //Params
     const [searchParams, setSearchParams] = useSearchParams();
-    const {modeParam, idParam} = useUrlParams()
+    const {mode, id} = useUrlParams()
 
     // URLs
     const FORM_URL = URL_PRODUCT_CRUD;
     const LIST_URL = URL_PRODUCT_LIST;
 
     useEffect(() => {
-        if (idParam) { setId(idParam) } else { setCurrentItem(null) }
+        if (id) { setId(id) } else { setCurrentItem(null) }
         if (success) { 
             refreshElem(); // refrescar elemento (local)
             setSearchParams(prev => ({ 
               ...prev, tableVersion: Date.now()// refrescar lista (global)
             })) 
         }
-    }, [idParam, success])
+    }, [id, success])
 
 
    // ModalConfirm
@@ -96,7 +98,7 @@ export default function ProductActions({ close, className }) {
                     <ButtonLink
                         icon="bi-copy"
                         handle={ handle.clone }
-                        visible={ idParam }
+                        visible={ id }
                     >
                         Clone
                     </ButtonLink>
@@ -105,13 +107,15 @@ export default function ProductActions({ close, className }) {
                     <ButtonLink
                         icon="bi-three-dots"
                         handle={ handle.summary }
-                        visible={ modeParam != 'create' }
+                        visible={ mode != 'create' }
                     >
                         Summary
                     </ButtonLink>
 
-                    {modeParam != 'create' && <hr className="my-1"/> }
+                    {mode != MODE.CREATE && <hr className="my-1 visually-hidden"/> }
 
+
+                    <HrParagraph>Danger Zone</HrParagraph>
 
                     <ButtonLink
                         icon="bi-trash3"
@@ -121,11 +125,12 @@ export default function ProductActions({ close, className }) {
                         Delete
                     </ButtonLink>
 
-                    {modeParam != 'create' && <hr className="my-1"/> }
+                    {mode != MODE.CREATE && <hr className="my-1 visually-hidden"/> }
 
                     {/** List Actions **/}
 
                     <ButtonLink
+                        visible={false}
                         icon="bi-file-earmark"
                         disabled={true}
                     >
@@ -134,6 +139,7 @@ export default function ProductActions({ close, className }) {
 
 
                     <ButtonLink
+                        visible={false}
                         icon="bi-file-earmark"
                         disabled={true}
                     >

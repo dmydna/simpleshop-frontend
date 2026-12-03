@@ -1,4 +1,4 @@
-import { useUrlParams } from "@hooks/useUrlParams";
+import { useUrlParams } from "@/hooks/useUrlParams";
 import { useEffect } from "react";
 
 /**
@@ -11,24 +11,23 @@ export const useListingSync = ({
     totalElements 
     }) => {
 
-    const {tagsParam, minPrice, maxPrice ,pageParam, queryParam, filterParam, 
-    categoryParam, allParams, searchParam} 
+    const {tags, min$, max$ ,page, query, filter, 
+    category, allParams, search} 
     = useUrlParams();
 
     useEffect(() => {
-        if(!searchParam)          { setFilters({})}
-        if (tagsParam)            { setFilters( prev => ({ ...prev, tags: tagsParam }) ) }            
-        if (!pageParam)           { setCurrentPage(1) }
-        if (!isNaN(pageParam))    { setCurrentPage(Number(pageParam)) }
-        if (queryParam)           { setFilters({ query: queryParam }) }
-        if (categoryParam)        { setFilters({category: categoryParam}) }
+        if(!search)          { setFilters({})}
+        if (tags)            { setFilters( prev => ({ ...prev, tags: tags }) ) }            
+        if (!page)           { setCurrentPage(1) }
+        if (!isNaN(page))    { setCurrentPage(Number(page)) }
+        if (query)           { setFilters({ query: query }) }
+        if (category)        { setFilters({category: category}) }
         if (!allParams)           { setFilters({})}
-        if (minPrice && maxPrice) { setFilters({ minPrice, maxPrice })}  
+        if (min$ && max$) { setFilters({ minPrice: min$, maxPrice: max$ })}  
 
-    }, [searchParam,minPrice, maxPrice, tagsParam, minPrice, 
-        maxPrice,pageParam, categoryParam, filterParam, allParams, setFilters, 
-        setCurrentPage, totalElements, queryParam])
+    }, [search,min$, max$, tags, page, category, filter, allParams, setFilters, 
+        setCurrentPage, totalElements, query])
 
 
-    return {tagsParam, pageParam, categoryParam, queryParam}
+    return {tags, page, category, query}
 }

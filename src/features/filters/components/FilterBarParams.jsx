@@ -33,7 +33,7 @@ export default function FilterBarParams({ children }) {
 			</div>
 
 			<div className={`my-3 ${!allParams ? '' : 'border-top'}`}>
-				<BadgeParams blacklist={['filter', 'show' ,'page', 'dialog', 'query', 'tableVersion']} />
+				<BadgeParams blacklist={['filter', 'show' ,'page', 'modal', 'query', 'tableVersion']} />
 			</div>
 
 

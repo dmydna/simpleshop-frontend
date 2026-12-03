@@ -36,7 +36,7 @@ export default function AdminFloatButton({item, style, className}){
 					<ProtectedAction redirect={`${window.location.pathname}?action=togglefav`}>
 						<FavoriteFloatButton item={item} />
 					</ProtectedAction>
-					<SharedFloatButton item={item} />
+					<SharedFloatButton />
 				</div>
 			)}
 			{isAdmin && (

@@ -1,11 +1,7 @@
 import { useMemo } from 'react';
-import { useWindowsWidth } from '@contexts/useWindowSize.jsx';
 
 function DetailsCarousel({children, filterFn, count, className, images}){
 
-
-
-    const width = useWindowsWidth();
     
     const colClass = useMemo(() => {
       if (count >= 4) return 'col-lg-3 col-md-4 col-sm-6 col-12'

@@ -43,7 +43,7 @@ export const listingService = {
     // POST: crear listing (admite imagenes)
     create: async (data, selectedFile) => {
 
-        // console.log("listingService", data)
+        console.log("listingService", data)
 
         const listingData = toCreateListing(data);
         const formData = new FormData();
@@ -52,7 +52,7 @@ export const listingService = {
             type: 'application/json'
         }));
 
-        if (selectedFile && selectedFile?.length !== 0) {
+        if (selectedFile && Array.isArray(selectedFile)) {
             selectedFile?.forEach((file) => {
                 formData.append('files', file);
             });

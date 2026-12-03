@@ -29,7 +29,7 @@ export default function DeleteFloatButton({item, style, className}){
    const deleteHandle = async() => {
       await updateStatus.execute(item.id, "DELETED")
       if (updateStatus.error?.code === 'TOKEN_EXPIRED') {
-         navigate('/home?dialog=expiredsession') 
+         navigate('/home?modal=expiredsession') 
       }
    }
 
