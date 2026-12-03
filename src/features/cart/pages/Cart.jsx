@@ -33,7 +33,7 @@ function Cart() {
           <CartAction createOrder={createOrder} {...cartHook} />
         </PurchaseLayout.Detail>
         <PurchaseLayout.Toolkit>
-            <ModalParam param="dialog=clear-cart">
+            <ModalParam param="modal=clear-cart">
                 {(close) => <CartClearModal close={close}  />}
             </ModalParam>
         </PurchaseLayout.Toolkit>

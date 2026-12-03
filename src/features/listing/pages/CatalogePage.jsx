@@ -15,7 +15,7 @@ import FallbackNotSearchResults from "@features/fallback/components/FallbackNotS
 import CatalogeHeader from "@features/listing/components/CatalogeHeader"
 import ModalParam, { ModalParamHeader } from "@/components/common/ModalParam";
 import { useEffect, useMemo, useState } from "react";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 
 
 function Cataloge() {

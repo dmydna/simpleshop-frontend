@@ -3,7 +3,7 @@ import { useListing } from "@f/listing/hooks/useListing.js";
 import { useEffect, useMemo, useState } from "react";
 import { Button, Dropdown, Form, InputGroup } from "react-bootstrap";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useUrlParams } from "@hooks/useUrlParams"
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy"
 import { useUrlState } from "@hooks/useUrlState"
 
 function Search({toggle, setToggle}){
@@ -11,7 +11,7 @@ function Search({toggle, setToggle}){
     const width = useWindowsWidth()
     const navigate = useNavigate();
     const location = useLocation();
-    const { showParam } = useUrlParams()
+    const { showParam } = useUrlParamsLegacy()
     const { setSearchParams }  = useUrlState() 
 
 

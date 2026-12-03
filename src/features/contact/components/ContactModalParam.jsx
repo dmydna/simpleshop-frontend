@@ -5,7 +5,7 @@ import ContactForm from "@/features/contact/components/ContactForm";
 export default function ContactModalParam() {
     return (
 
-        <ModalParam size="md" param="dialog=contact">
+        <ModalParam size="md" param="modal=contact">
             {(close) =>
                 <ContactForm className={'bg-light rounded p-5'} style={{ maxWidth: 500 }}>
                     <div className="d-flex align-items-center justify-content-between mb-4">

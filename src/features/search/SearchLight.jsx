@@ -1,4 +1,4 @@
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useUrlState } from "@/hooks/useUrlState";
 import React, { useEffect, useState } from "react";
 import { InputGroup } from "react-bootstrap";
@@ -6,14 +6,14 @@ import { InputGroup } from "react-bootstrap";
 export default function SearchLight({ className }) {
   const [query, setQuery] = useState("");
   const { setSearchParams } = useUrlState();
-  const { typeParam } = useUrlParams();
+  const { typeParam } = useUrlParamsLegacy();
 
   const handleFilter = () => {
-    setSearchParams({ dialog: "filter" });
+    setSearchParams({ modal: "filter" });
   };
 
   const handleType = () => {
-    setSearchParams({ dialog: "type" });
+    setSearchParams({ modal: "type" });
   }
 
 

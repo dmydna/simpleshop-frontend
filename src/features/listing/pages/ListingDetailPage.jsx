@@ -11,7 +11,7 @@ import { DetailsPlaceholder } from "@features/placeholder/DetailsPlaceholder.jsx
 import { useEffect } from "react";
 import { Col, Container, Row } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import SharedModal from "@/components/common/SharedModal";
 
 
@@ -19,7 +19,7 @@ import SharedModal from "@/components/common/SharedModal";
 function ListingDetailPage() {
 
 
-   const { pageVersion, dialogParam } = useUrlParams()
+   const { pageVersion, modalParam } = useUrlParamsLegacy()
    const { hash } = useParams()
    
    const { loading, error, currentItem, fetchDataByHash, setId, refreshElem } 

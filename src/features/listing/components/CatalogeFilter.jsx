@@ -1,12 +1,12 @@
 import CategoryCarrousel from "@/components/common/CategoryCarrousel";
 import CategoryNav from "@/components/common/CategoryNav";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import FilterBarParams from "@f/filters/components/FilterBarParams";
 import SelectParams from "@f/filters/components/SelectParams";
 
 export default function CatalogeFilter(){
 	
-	const { showParam } = useUrlParams()
+	const { showParam } = useUrlParamsLegacy()
 
 	return(
 	<>

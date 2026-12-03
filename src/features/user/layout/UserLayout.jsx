@@ -23,7 +23,7 @@ export default function UserLayout({ children }) {
       mode: (val) => VALID_PARAM_MODES.includes(val), // Solo valores permitidos
       status: (val) => VALID_PARAM_STATUS.includes(val),
     },
-    { redirect: URL_USER_LIST },
+    { redirect_url: URL_USER_LIST },
   );
 
   return (
@@ -49,7 +49,7 @@ export default function UserLayout({ children }) {
           {/** -- MODALS & TOAST --- */}
 
           {/* -- ACTIONS -- */}
-          <ModalParam param="dialog=action">
+          <ModalParam param="modal=action">
             {(close) => (
               <UserActions
                 className={"border p-3 island rounded-4 shadow-none"}
@@ -58,7 +58,7 @@ export default function UserLayout({ children }) {
             )}
           </ModalParam>
 
-          <ModalParam param="dialog=type">
+          <ModalParam param="modal=type">
             {(close) => (
               <SearchConfig
                 className={"border p-3 island rounded-4 shadow-none"}
@@ -70,12 +70,12 @@ export default function UserLayout({ children }) {
           </ModalParam>
 
           {/* -- USER-BAN -- */}
-          <ModalParam param="dialog=ban.update, ban.create">
+          <ModalParam param="modal=ban-create, ban-update">
             {(close) => <BanUser close={() => close()} />}
           </ModalParam>
 
           {/* -- FILTER -- */}
-          <ModalParam param="dialog=filter">
+          <ModalParam param="modal=filter">
             {(close) => (
               <UserFilter
                 className={"border p-3 island rounded-4 shadow-none"}

@@ -4,7 +4,7 @@ import { useUserForm } from '@/features/user/hooks/useUserForm';
 import { CRUD } from "@utils/enums";
 import { arrayToDate } from "@utils/mappers.js";
 import { Button } from "react-bootstrap";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useUrlState } from "@/hooks/useUrlState";
 import FetchState from "@/components/common/FetchState";
 import userDefault from "/user-default-xs.png";
@@ -19,7 +19,7 @@ import FormBanInfo from "./FormBanInfo";
 // 2. fronend calcula y muestra dias de baneo restantes 
 function BanUser({ close }) {
 
-    const { create_banMode, update_banMode, idParam } = useUrlParams()
+    const { modalParam, idParam } = useUrlParamsLegacy()
     const { setSearchParams } = useUrlState();
 
     const crudHook = useUserForm(false);
@@ -42,24 +42,24 @@ function BanUser({ close }) {
             setCurrentItem(null) 
         }
 
-        if (create_banMode) {
+        if (modalParam == "ban-create") {
             setCrudMode(CRUD.CREATE);
             reset({})
         }
 
-        if (update_banMode) { setCrudMode(CRUD.READ) }
+        if (modalParam == "ban-update") { setCrudMode(CRUD.READ) }
 
         //NOTA: al aceptar success se convierte en null (por FetchState)
         if (success == null) {
             // Actualizacion de estados:
             setSearchParams(prev => ({
                 ...prev, 
-                dialog: null,            // 1. Cierra el Modal.
+                modal: null,            // 1. Cierra el Modal.
                 id: null,                // 2. Deselecciona elemento de tabla.
                 tableVersion: Date.now() // 3. Refresca (refetch) tabla y sidebar.
             }))
         }
-    }, [create_banMode, update_banMode, idParam, currentItem, success])
+    }, [modalParam, idParam, currentItem, success])
 
 
 

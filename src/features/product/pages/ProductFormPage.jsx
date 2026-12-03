@@ -4,7 +4,7 @@ import FormDimentions from "@f/product/components/ProductForm/FormDimentions";
 import FormCategory from "@f/product/components/ProductForm/FormCategory";
 import FormTags from "@f/product/components/ProductForm/FormTags";
 import { useProductForm } from "@f/product/hooks/useProductForm";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useEffect } from "react";
 import CreateButton from "@/features/product/components/ProductForm/CreateButton";
 import UpdateButton from "@/features/product/components/ProductForm/UpdateButton";
@@ -18,7 +18,7 @@ export default function ProductFormPage(){
     const { loading, error, 
     setError, success, setSuccess, setId, currentItem } = crudHook
 
-    const { idParam } = useUrlParams()
+    const { idParam } = useUrlParamsLegacy()
 
     useEffect(()=>{
         if(idParam) setId(idParam)

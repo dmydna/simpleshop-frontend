@@ -1,5 +1,5 @@
 import PageLoading from "@/features/fallback/pages/PageLoading.jsx";
-import { useUrlParams } from "@/hooks/useUrlParams.js";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy.js";
 import { AppStatus } from "@common/AppStatus.jsx";
 import { useEffect,useMemo } from "react";
 import { useParams } from "react-router-dom";
@@ -11,7 +11,7 @@ export default function ListingContextLayout({children, placeholder, ...props}){
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }, []);
 
-    const { allParams } = useUrlParams()
+    const { allParams } = useUrlParamsLegacy()
     const { filter } = useParams()
 
 

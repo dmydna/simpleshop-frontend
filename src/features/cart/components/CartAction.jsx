@@ -1,5 +1,6 @@
 import { useUrlState } from "@/hooks/useUrlState";
 import CartNavButton from "./CartNavButton";
+import { modalQuery } from "@/utils/enums";
 
 export default function CartAction({ createOrder, cartItems, clearCart }) {
   
@@ -11,7 +12,6 @@ export default function CartAction({ createOrder, cartItems, clearCart }) {
   };
 
   const handleClearCart = () => {
-    setSearchParams(prev => ({...prev, dialog:"clear-cart"}))
   }
 
   return (

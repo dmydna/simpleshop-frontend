@@ -5,7 +5,7 @@ import { OrderDetailProvider } from "@/features/order/contexts/OrderDetailContex
 import { useOrder } from "@/features/order/hooks/useOrder";
 import { PurchaseLayout } from "@/features/purchase/layout/PurchaseLayout";
 import FormReview from "@/features/review/components/FormReview";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -15,7 +15,7 @@ export default function OrderDetailPage() {
   const { hash } = useParams();
   const { setOrderHash, currentOrder, refreshElem, setCurrentOrder } =
     useOrder();
-  const { idParam, pageVersion } = useUrlParams();
+  const { idParam, pageVersion } = useUrlParamsLegacy();
   const [showReview, setShowReview] = useState(false);
   const { searchParams, setSearchParams } = useUrlState();
   const navigate = useNavigate();

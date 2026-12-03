@@ -33,7 +33,7 @@ function MobileMenu({ children }) {
 
     setSearchParams(prev => {
       handleClose();
-      return {...prev, dialog: 'login'}
+      return {...prev, modal: 'login'}
     })
   }
 
@@ -44,7 +44,7 @@ function MobileMenu({ children }) {
 
     setSearchParams(prev => {
       handleClose();
-      return {...prev, dialog: 'register'}
+      return {...prev, modal: 'register'}
     })
 
   }

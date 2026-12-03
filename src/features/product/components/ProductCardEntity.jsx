@@ -1,6 +1,6 @@
 import CardEntity from "@/components/common/CardEntity";
 import { useMemo, useEffect } from "react";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { URL_PRODUCT_LIST } from "@/utils/links";
 import { statsService } from "@/features/stats/services/statsService";
 import StatusPill from "@common/StatusPill"
@@ -10,7 +10,7 @@ import { productService } from "@features/product/services/productService";
 export default function ProductCardEntity(){
 	
 
-	const { idParam, modeParam, tableVersion } = useUrlParams()
+	const { idParam, modeParam, tableVersion } = useUrlParamsLegacy()
     const stats_config = {field: "status", entity: "products"};
 
     // FIXME:  no esta implementado en API ni Frontend -> productService.getStatus

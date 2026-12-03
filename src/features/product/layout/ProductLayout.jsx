@@ -37,7 +37,7 @@ export default function ProductLayout({ children }) {
                 <PageLayout.Toolkit>
 
                     {/* -- Modal CRUD-ACTIONS -- */}
-                    <ModalParam param="dialog=action">
+                    <ModalParam param="modal=action">
                         {(close) =>
                             <ProductActions className={"border p-3 island rounded-4 shadow-none"}
                                 close={() => close()}
@@ -45,12 +45,12 @@ export default function ProductLayout({ children }) {
                     </ModalParam>
 
                     {/* -- Modal LIST-FILTER -- */}
-                    <ModalParam param="dialog=filter">
+                    <ModalParam param="modal=filter">
                         {(close) => <ProductFilter className={"border p-3 island rounded-4 shadow-none"}
                             close={() => close()} />}
                     </ModalParam>
 
-                    <ModalParam param="dialog=type">
+                    <ModalParam param="modal=type">
                       {(close) => (
                         <SearchConfig
                           className={"border p-3 island rounded-4 shadow-none"}

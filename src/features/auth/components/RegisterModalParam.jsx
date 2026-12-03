@@ -4,7 +4,7 @@ import RegisterForm from "./RegisterForm";
 
 export default function RegisterModalParam() {
     return (
-        <ModalParam size="md" param="dialog=register">
+        <ModalParam size="md" param="modal=register">
             {(close) =>
                 <RegisterForm className={'bg-light rounded p-5'} style={{ maxWidth: 500 }}>
                     <div className="d-flex align-items-center justify-content-between mb-4">

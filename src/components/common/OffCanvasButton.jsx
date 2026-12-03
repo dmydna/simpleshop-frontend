@@ -2,20 +2,20 @@ import { Card } from "react-bootstrap";
 import { IconTintyColor } from "@/components/common/IconTintyColor";
 import { IconTint, Tintify } from "@/components/common/FloatButtonCollection";
 import { useUrlState } from "@/hooks/useUrlState";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 
 
 export default function OffCanvasButton({icon, className}){
 	
     const { setSearchParams } = useUrlState()
-    const {dialogParam} = useUrlParams()
+    const {modalParam} = useUrlParamsLegacy()
 
 
 	const handle = () => {
-        if(dialogParam && dialogParam == 'offCanvas'){
-            setSearchParams(prev => ({...prev, dialog: null }))
+        if(modalParam && modalParam == 'offCanvas'){
+            setSearchParams(prev => ({...prev, modal: null }))
         }else{
-            setSearchParams(prev => ({...prev, dialog: 'offCanvas' }))
+            setSearchParams(prev => ({...prev, modal: 'offCanvas' }))
 
         }
     }

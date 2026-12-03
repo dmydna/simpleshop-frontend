@@ -24,7 +24,7 @@ export default function ListingLayout({ children }) {
         id: (val) => val != null, // Solo números
         mode: (val) => VALID_PARAM_MODES.includes(val), // Solo valores permitidos
         status: (val) => VALID_PARAM_STATUS.includes(val),
-    }, { redirect: URL_LISTING_LIST });
+    }, { redirect_url: URL_LISTING_LIST });
 
     return (
         <ProtectedRouteAdmin>
@@ -51,18 +51,18 @@ export default function ListingLayout({ children }) {
 
                 <PageLayout.Toolkit>
 
-                    <ModalParam param="dialog=action">
+                    <ModalParam param="modal=action">
                         {(close) =>
                             <ListingActions className={"border p-3 island rounded-4 shadow-none"}
                                 close={() => close()}
                             />}
                     </ModalParam>
-                    <ModalParam param="dialog=filter">
+                    <ModalParam param="modal=filter">
                         {(close) => <ListingFilter className={"border p-3 island rounded-4 shadow-none"}
                             close={() => close()} />}
                     </ModalParam>
 
-                    <ModalParam param="dialog=type">
+                    <ModalParam param="modal=type">
                       {(close) => (
                         <SearchConfig className={"border p-3 island rounded-4 shadow-none"}
                           close={() => close()}

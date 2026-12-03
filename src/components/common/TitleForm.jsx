@@ -1,4 +1,4 @@
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
@@ -7,7 +7,7 @@ export default function TitleForm(){
 	
   	const [title, setTitle] = useState()
   	
-    const { editMode, viewMode, createMode, copyMode } = useUrlParams();
+    const { editMode, viewMode, createMode, copyMode } = useUrlParamsLegacy();
     
     const {setSearchParams} = useUrlState()
 
@@ -33,7 +33,7 @@ export default function TitleForm(){
 	return (
         <div className="d-flex justify-content-between mb-3">
             <p className="fw-medium fs-5 text-capitalize">{ title }</p>
-            <i onClick={() => setSearchParams(prev => ({ ...prev, dialog: "action" }))} 
+            <i onClick={() => setSearchParams(prev => ({ ...prev, modal: "action" }))} 
                 className="d-block d-md-none btn btn-light mb-3 bi bi-gear">
             </i>
         </div>	

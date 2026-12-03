@@ -4,7 +4,7 @@ import LoginForm from "./LoginForm";
 
 export default function LoginModalParam() {
     return (
-        <ModalParam size="md" param="dialog=login">
+        <ModalParam size="md" param="modal=login">
             {(close) =>
                 <LoginForm className={'bg-light rounded p-5'} style={{ maxWidth: 500 }}>
                     <div className="d-flex align-items-center justify-content-between mb-4">

@@ -3,7 +3,7 @@ import { useOrderDetailContext } from "@f/order/contexts/OrderDetailContext";
 import { useEffect, useState } from "react";
 import { useUrlState } from "@/hooks/useUrlState";
 import OrderTable from "@f/order/components/OrderTable";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useNavigate } from "react-router-dom";
 import { IconTint } from "@/components/common/FloatButtonCollection";
 import OverlayMenu from "@common/OverlayMenu"
@@ -14,7 +14,7 @@ export const MyOrderList = ({ className }) => {
   const { searchParams, setSearchParams } = useUrlState();
   const [visibleItems, setVisibleItems] = useState([]);
   const [selectedId, setSelectedId] = useState();
-  const { idParam, pageVersion } = useUrlParams();
+  const { idParam, pageVersion } = useUrlParamsLegacy();
 
   const navigate = useNavigate();
 

@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { Spinner } from "react-bootstrap";
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 
 export default function FavoriteFloatButton({item, style, className}){
 
@@ -15,7 +15,7 @@ export default function FavoriteFloatButton({item, style, className}){
 
 
    const { setSearchParams } = useUrlState()
-   const { actionParam }     = useUrlParams()
+   const { actionParam }     = useUrlParamsLegacy()
 
    const msg_add = "Add to favorites";
    const msg_del = "Remove to favorites";
@@ -31,7 +31,7 @@ export default function FavoriteFloatButton({item, style, className}){
       },
       onError: (err) =>{
          if (err?.code === 'TOKEN_EXPIRED') {
-            setSearchParams(prev => ({...prev, dialog: 'expiredsession'}))
+            setSearchParams(prev => ({...prev, modal: 'expiredsession'}))
             return;
          }
          toast.warning(err?.menssage || "Operacion Error");

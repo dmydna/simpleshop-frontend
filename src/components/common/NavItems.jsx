@@ -33,7 +33,7 @@ function NavItems({items, onSeleccion, className}){
         )}
         <Nav.Link 
             className={className}
-            onClick={()=> navigate(`${window.location.pathname}?dialog=contact`)}
+            onClick={()=> navigate(`${window.location.pathname}?modal=contact`)}
         >
           Contact
         </Nav.Link>

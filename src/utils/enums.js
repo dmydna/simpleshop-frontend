@@ -45,6 +45,28 @@ export const hexColor = {
 }
 
 
+export const MODE = Object.freeze({
+    VIEW: 'view',
+    EDIT: 'edit',
+    CREATE: 'create',
+    DRAFT: 'draft',
+    EDIT_DRAFT: 'edit.draft'
+})
+
+
+export const modalQuery = Object.freeze({
+    SHARE:      "share",
+    LOGIN:      "login",    
+    DELETE:     "delete", 
+    REGISTER:   "register",  
+    ACTIVATE:   "activate",
+    DEACTIVATE: "deactivate",
+    BAN_CREATE: "ban-create",
+    BAN_UPDATE: "ban-update",
+    CART_CLEAR: "clear-cart"
+});
+
+
 export const role = Object.freeze({
     ADMIN: "ADMIN",
     CLIENT: "CLIENT"

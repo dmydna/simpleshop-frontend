@@ -37,7 +37,7 @@ function FetchState({ children, hook, to }) {
     if(loading) {return <PageLoading />};
 
     if (error?.code === 'TOKEN_EXPIRED'){
-      navigate(`${window.location.pathname}?dialog=expiredsession`)
+      navigate(`${window.location.pathname}?modal=expiredsession`)
       return  <>{children}</>
     }
     

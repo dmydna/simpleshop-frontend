@@ -4,7 +4,7 @@ import Pagination from '@features/pagination/components/Pagination.jsx';
 import { useEffect, useMemo } from "react";
 import RemovableListItem from "@/components/common/RemovableListItem";
 import { usePurchases } from "@f/profile/hooks/usePurchases";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import Header from "@/components/layout/Header";
 
 
@@ -18,7 +18,7 @@ function MyPurchases() {
 
     // Lógica de paginación
 
-    const { pageParam } = useUrlParams()
+    const { pageParam } = useUrlParamsLegacy()
 
     useEffect(() => {
         setCurrentPage(pageParam || 0)

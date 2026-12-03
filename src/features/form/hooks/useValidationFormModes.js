@@ -1,4 +1,4 @@
-import { useUrlParams } from '@/hooks/useUrlParams';
+import { useUrlParamsLegacy } from '@/hooks/useUrlParamsLegacy';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -7,7 +7,7 @@ export const useValidationFormModes = (initialData) => {
     
 
     const [selectedFile, setSelectedFile] = useState(null);
-    const { editMode, viewMode, createMode } = useUrlParams();
+    const { editMode, viewMode, createMode } = useUrlParamsLegacy();
     const [enabledFields, setEnabledFields] = useState({});
 
     const dataRef = useRef(initialData);

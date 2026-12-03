@@ -4,7 +4,7 @@ import {Link, useNavigate} from "react-router-dom";
 import {useForm} from "@hooks/useForm.js";
 import { useAuthContext } from "@f/auth/contexts/AuthContext.jsx";
 import PublicRoute from "@/components/common/PublicRoute";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 
 
 function LoginForm({ children, style, className}){
@@ -14,7 +14,7 @@ function LoginForm({ children, style, className}){
 
     const navigate = useNavigate();
 
-    const { redirectParam } = useUrlParams()
+    const { redirectParam } = useUrlParamsLegacy()
 
     useEffect(()=> setReset(true),[])
 

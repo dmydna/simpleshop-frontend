@@ -1,4 +1,4 @@
-import { useUrlParams } from "@hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useEffect } from "react";
 
 /**
@@ -13,7 +13,7 @@ export const useListingSync = ({
 
     const {tagsParam, minPrice, maxPrice ,pageParam, queryParam, filterParam, 
     categoryParam, allParams, searchParam} 
-    = useUrlParams();
+    = useUrlParamsLegacy();
 
     useEffect(() => {
         if(!searchParam)          { setFilters({})}

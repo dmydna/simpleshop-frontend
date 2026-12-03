@@ -34,7 +34,7 @@ const ListingTable = ({ className }) => {
     const openDialogActions = (item) => {
         setSearchParams(prev => ({
             ...prev,
-            dialog: 'action',
+            modal: 'action',
             id: item?.id
         }))
     }

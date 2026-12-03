@@ -1,4 +1,4 @@
-import { useUrlParams } from "@hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 
@@ -17,7 +17,7 @@ export const useListManagerSync = ({ baseHook }) => {
 
     const {availabilityParam, tableVersion, tagsParam, hashParam, pageParam,
        idParam, searchParam, categoryParam, roleParam , statusParam,
-       sortParam, minPrice, maxPrice, queryParam, typeParam } = useUrlParams()
+       sortParam, minPrice, maxPrice, queryParam, typeParam } = useUrlParamsLegacy()
 
 
     useEffect(() => {

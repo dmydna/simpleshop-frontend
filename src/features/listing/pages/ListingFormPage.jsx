@@ -5,7 +5,7 @@ import FormBasic from "@/features/listing/components/ListingForm/FormBasic";
 import FormDetails from "@/features/listing/components/ListingForm/FormDetails";
 import FormSku from "@/features/listing/components/ListingForm/FormSku";
 import { useListingForm } from "@/features/listing/hooks/useListingForm";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useUrlState } from "@/hooks/useUrlState";
 import { URL_LISTING_LIST } from "@/utils/links";
 import CreateButton from "@features/listing/components/ListingForm/CreateButton";
@@ -24,7 +24,7 @@ function ListingFormPage() {
     
     const {searchParams, setSearchParams} = useUrlState()
 
-    const { idParam } = useUrlParams()
+    const { idParam } = useUrlParamsLegacy()
 
     useEffect(()=>{
         if(idParam) setId(idParam)

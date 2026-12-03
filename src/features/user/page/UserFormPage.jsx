@@ -1,7 +1,7 @@
 import FormAccount from "@/features/user/components/UserForm/FormAccount";
 import FormBasic from "@/features/user/components/UserForm/FormBasic";
 import { useUserForm } from "@/features/user/hooks/useUserForm";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useEffect } from "react";
 import FetchState from "@/components/common/FetchState";
 import TitleForm from "@/components/common/TitleForm";
@@ -14,7 +14,7 @@ export default function UserFormPage() {
     const crudHook = useUserForm()
     const { loading, error, setError, success, setSuccess, setId, currentItem } = crudHook
 
-    const { idParam } = useUrlParams()
+    const { idParam } = useUrlParamsLegacy()
 
     useEffect(() => {
         if (idParam) setId(idParam)

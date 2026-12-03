@@ -1,10 +1,11 @@
 import ButtonLink from "@/components/common/ButtonLink";
 import { ConfirmMessage } from "@/components/common/ConfirmMessage";
 import { CrudActions } from "@/components/common/CrudActions";
+import HrParagraph from "@/components/common/HrParagraph";
 import ModalConfirm from "@/components/common/ModalConfirm";
 import { MSG_PRODUCT_INACTIVE } from "@/components/common/MsgConfirm";
 import { useProductForm } from "@/features/product/hooks/useProductForm";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { URL_PRODUCT_CRUD, URL_PRODUCT_LIST } from "@/utils/links";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -28,7 +29,7 @@ export default function ProductActions({ close, className }) {
 
     //Params
     const [searchParams, setSearchParams] = useSearchParams();
-    const {modeParam, idParam} = useUrlParams()
+    const {modeParam, idParam} = useUrlParamsLegacy()
 
     // URLs
     const FORM_URL = URL_PRODUCT_CRUD;
@@ -110,8 +111,10 @@ export default function ProductActions({ close, className }) {
                         Summary
                     </ButtonLink>
 
-                    {modeParam != 'create' && <hr className="my-1"/> }
+                    {modeParam != 'create' && <hr className="my-1 visually-hidden"/> }
 
+
+                    <HrParagraph>Danger Zone</HrParagraph>
 
                     <ButtonLink
                         icon="bi-trash3"
@@ -121,11 +124,12 @@ export default function ProductActions({ close, className }) {
                         Delete
                     </ButtonLink>
 
-                    {modeParam != 'create' && <hr className="my-1"/> }
+                    {modeParam != 'create' && <hr className="my-1 visually-hidden"/> }
 
                     {/** List Actions **/}
 
                     <ButtonLink
+                        visible={false}
                         icon="bi-file-earmark"
                         disabled={true}
                     >
@@ -134,6 +138,7 @@ export default function ProductActions({ close, className }) {
 
 
                     <ButtonLink
+                        visible={false}
                         icon="bi-file-earmark"
                         disabled={true}
                     >

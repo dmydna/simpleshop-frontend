@@ -1,66 +1,34 @@
-import {  useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { URL_PARAMS } from '@utils/urlConstants';
 
-
-
-/** Este componete  declara todos los parametros busquedas que se usaran en la app*/
 export const useUrlParams = () => {
+  const [searchParams] = useSearchParams();
 
-    const [searchParams, setSearchParams] = useSearchParams();
-
-    const itemId = searchParams.get('hash') || searchParams.get('id');
-    const copyMode = searchParams.get('mode') === 'copy';
-
-    const allParams = useMemo(() => searchParams.toString(),[searchParams])
-
-    const redirectParam = searchParams.get('redirect');
-
-    const editMode = searchParams.get('mode') === 'edit';
-    const draftMode = searchParams.get('mode') === 'draft';
-    const viewMode = searchParams.get('mode') === 'view';
-    const createMode = searchParams.get('mode') === 'create';
-    const create_draftMode = searchParams.get('mode') === 'create.draft';
-    const edit_draftMode = searchParams.get('mode') === 'edit.draft';
-    const validate = searchParams.get('validate');
-
-    const availabilityParam = searchParams.get('availability');
-
-    const tableVersion = searchParams.get('tableVersion');
-    const pageVersion = searchParams.get('pageVersion');
-
-    const tagsParam = searchParams.get('tags');
-    const hashParam = searchParams.get('hash');
-    const pageParam = searchParams.get('page');
-    const idParam = searchParams.get('id');
-    const searchParam = searchParams.get('search');
-    const queryParam = searchParams.get('query');
-    const categoryParam = searchParams.get('category');
-    const statusParam = searchParams.get('status');
-    const roleParam = searchParams.get('role');
-    const skuParam = searchParams.get('sku');
-    const sortParam = searchParams.get('sort');
-    const modeParam = searchParams.get('mode');
-    const minPrice =  searchParams.get('minPrice');
-    const maxPrice =  searchParams.get('maxPrice');
-    const dialogParam = searchParams.get('dialog');
-
-    const create_banMode = searchParams.get('dialog') == "ban.create";
-    const update_banMode = searchParams.get('dialog') == "ban.update";
-
-
-    const filterParam = searchParams.get('filter');
-    const showParam = searchParams.get('show');
-
-    const typeParam = searchParams.get('type');
-    const actionParam = searchParams.get('action');
+  return useMemo(() => {
+    const get = (key) => searchParams.get(key);
 
     return {
-       editMode, viewMode, createMode, copyMode, actionParam,
-       draftMode, edit_draftMode,create_draftMode,itemId,
-       availabilityParam, tableVersion, tagsParam, hashParam, pageParam,
-       idParam, searchParam, categoryParam, statusParam, roleParam, skuParam,
-       sortParam, filterParam, allParams, create_banMode, update_banMode,
-       pageVersion, modeParam, minPrice, maxPrice, dialogParam,
-       validate, queryParam, typeParam, redirectParam, showParam, setSearchParams
-    }
-}
+      mode: get(URL_PARAMS.MODE),
+      modal: get(URL_PARAMS.MODAL),
+      id: get(URL_PARAMS.ID),
+      sku: get(URL_PARAMS.SKU),
+      hash: get(URL_PARAMS.HASH),
+      itemId: get(URL_PARAMS.HASH) || get(URL_PARAMS.ID),
+      page: get(URL_PARAMS.PAGE),
+      search: get(URL_PARAMS.SEARCH),
+      query: get(URL_PARAMS.QUERY),
+      category: get(URL_PARAMS.CATEGORY),
+      status: get(URL_PARAMS.STATUS),
+      role: get(URL_PARAMS.ROLE),
+      sort: get(URL_PARAMS.SORT),
+      type: get(URL_PARAMS.TYPE),
+      filter: get(URL_PARAMS.FILTER),
+      show: get(URL_PARAMS.SHOW),
+      min$: get(URL_PARAMS.MIN_$),
+      max$: get(URL_PARAMS.MAX_$),
+      action: get(URL_PARAMS.ACTION),
+      redirectUrl: get(URL_PARAMS.REDIRECT_URL),
+    };
+  }, [searchParams]);
+};

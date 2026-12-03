@@ -8,7 +8,7 @@ export default function CheckoutAction({cancelPay, confirmPay, orderId, clearCar
   const {setSearchParams} = useUrlState()
 
   const handleCancel = () => {
-    setSearchParams(prev => ({...prev, dialog:'cancel-order'}))
+    setSearchParams(prev => ({...prev, modal:'cancel-order'}))
   }
   const handleConfirm = async () => {
     await confirmPay(clearCart);

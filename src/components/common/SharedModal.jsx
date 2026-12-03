@@ -3,6 +3,7 @@ import CopyButton from "./CopyButton";
 import ModalParam, { ModalParamHeader } from "./ModalParam";
 import SocialButton from "@common/SocialButton"
 import { useParams } from "react-router-dom";
+import { modalQuery } from "@/utils/enums";
 
 
 export default function SharedModal() {
@@ -11,7 +12,7 @@ export default function SharedModal() {
 	const { hash } = useParams()
 
 	return (
-			<ModalParam size="md" param="dialog=shared">	
+		<ModalParam size="md" param="modal=shared">
 					<div className="p-3">
 
 						<ModalParamHeader x> Share </ModalParamHeader>
@@ -33,9 +34,9 @@ export default function SharedModal() {
 
 							<span style={{ overflowX: 'auto' }} 
 								className="text-nowrap text-secondary flex-fill ">
-								{BASE_URL}/p/{hash}
+								{window.location.origin}/p/{hash}
 							</span>	
-							<CopyButton showMessage={false} value={`${BASE_URL}/p/${hash}`} className={"text-center"} style={{ width: '40px' }} />
+							<CopyButton showMessage={false} value={`${window.location.origin}/p/${hash}`} className={"text-center"} style={{ width: '40px' }} />
 
 						</div>
 					</div>

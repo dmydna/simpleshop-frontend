@@ -1,10 +1,11 @@
 import ButtonLink from "@/components/common/ButtonLink";
 import { ConfirmMessage } from "@/components/common/ConfirmMessage";
 import { CrudActions } from "@/components/common/CrudActions";
+import HrParagraph from "@/components/common/HrParagraph";
 import ModalConfirm from "@/components/common/ModalConfirm";
 import {  MSG_USER_DELETE } from "@/components/common/MsgConfirm";
 import { useUserForm } from "@/features/user/hooks/useUserForm";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useUrlState } from "@/hooks/useUrlState";
 import { URL_USER_CRUD } from "@/utils/links";
 import { useEffect, useMemo, useState } from "react";
@@ -34,7 +35,7 @@ export default function UserActions({ close, className }) {
 
 
     //Params
-    const { modeParam, idParam } = useUrlParams()
+    const { modeParam, idParam } = useUrlParamsLegacy()
 
     //URLs
     const FORM_URL = URL_USER_CRUD;
@@ -71,8 +72,8 @@ export default function UserActions({ close, className }) {
    }
 
    const handle = useMemo(()=> ({
-        ban:     () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&dialog=ban.create`),
-        unban:   () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&dialog=ban.update`),
+        ban:     () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-create`),
+        unban:   () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-update`),
         clone:   () => navigate(`${FORM_URL}?mode=create&id=${currentItem.id}`),
         edit:    () => navigate(`${FORM_URL}?mode=edit&id=${currentItem.id}`),
         summary: () => navigate(`${FORM_URL}?mode=view&id=${currentItem.id}`),
@@ -107,6 +108,24 @@ export default function UserActions({ close, className }) {
  
                     <hr className="my-1"/> 
 
+                    <ButtonLink
+                        visible={ idParam && modeParam  !== 'create' }
+                        handle={ handle.edit }
+                        icon="bi-pencil"
+                    >
+                        Edit User
+                    </ButtonLink>
+
+                    <ButtonLink
+                        visible={ idParam && modeParam  !== 'create' }
+                        handle={ handle.summary }
+                        icon="bi-three-dots-vertical"
+                    >
+                        Summary
+                    </ButtonLink>
+
+                    <HrParagraph>Danger Zone</HrParagraph>
+
                    <ButtonLink
                         handle={ handle.ban }
                         icon="bi-person-slash"
@@ -132,23 +151,6 @@ export default function UserActions({ close, className }) {
                         Delete
                     </ButtonLink>
 
-                    <hr className="my-1"/> 
-
-                    <ButtonLink
-                        visible={ idParam && modeParam  !== 'create' }
-                        handle={ handle.edit }
-                        icon="bi-pencil"
-                    >
-                        Edit User
-                    </ButtonLink>
-
-                    <ButtonLink
-                        visible={ idParam && modeParam  !== 'create' }
-                        handle={ handle.summary }
-                        icon="bi-three-dots-vertical"
-                    >
-                        Summary
-                    </ButtonLink>
 
                     <ModalConfirm show={showConfirm} >
                         <ConfirmMessage

@@ -7,7 +7,7 @@ import { useOrder } from "@/features/order/hooks/useOrder";
 import FetchStateCart from "@/features/order/layout/FetchStateCart";
 import { useProfile } from "@/features/profile/contexts/ProfileContext";
 import { PurchaseLayout } from "@/features/purchase/layout/PurchaseLayout";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import CheckoutAction from "../components/CheckoutAction";
@@ -19,7 +19,7 @@ import CancelOrderModal from "@/features/order/components/CancelOrderModal";
 export default function CheckoutPage() {
   const { profile } = useProfile();
   const { orderId } = useParams();
-  const { pageVersion } = useUrlParams();
+  const { pageVersion } = useUrlParamsLegacy();
   const { clearCart } = useCart();
 
   const {
@@ -73,7 +73,7 @@ export default function CheckoutPage() {
           />
         </PurchaseLayout.Detail>
         <PurchaseLayout.Toolkit>
-            <ModalParam param="dialog=cancel-order">
+            <ModalParam param="modal=cancel-order">
                 {(close) => <CancelOrderModal close={close}  />}
             </ModalParam>
         </PurchaseLayout.Toolkit>

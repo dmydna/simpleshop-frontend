@@ -1,5 +1,5 @@
 import ButtonCrud from "@/components/common/ButtonCreate";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useUrlParamsLegacy } from "@/hooks/useUrlParamsLegacy";
 import { CRUD } from "@/utils/enums";
 import { ProductDTO } from "@/utils/schemas";
 
@@ -10,7 +10,7 @@ export default function CreateButton({create, handleAction}){
 
 	const validation = null;
 
-    const { createMode } = useUrlParams();
+    const { createMode } = useUrlParamsLegacy();
 
     const handle = async (data) => {
         await create(data.id, data)
