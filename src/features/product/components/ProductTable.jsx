@@ -29,7 +29,7 @@ function ProductTable({ className }) {
     }
 
     const openDialogActions = (item) => {
-        setSearchParams(prev => ({ ...prev, dialog: 'action',  id: item.id }))
+        setSearchParams(prev => ({ ...prev, modal: 'action',  id: item.id }))
     }
 
     return (

@@ -1,16 +1,16 @@
 import CardEntity from "@/components/common/CardEntity";
 import { useMemo, useEffect } from "react";
-import { useUrlParams } from "@/hooks/useUrlParams";
 import { URL_LISTING_LIST } from "@/utils/links";
 import { statsService } from "@/features/stats/services/statsService";
 import StatusPill from "@common/StatusPill"
 import { useAsync } from "@/hooks/useAsync";
 import { listingService } from "@features/listing/services/listingService";
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 export default function ListingCardEntity(){
 	
 
-	const { idParam, modeParam, tableVersion } = useUrlParams()
+	const { id, mode, tableVersion } = useUrlParams()
 
     const stats_config = {field: "status", entity: "listings"};
     const getstatus = useAsync(listingService.getStatus);
@@ -18,37 +18,37 @@ export default function ListingCardEntity(){
 
     useEffect(() => {
         getstats.execute(stats_config)
-        if (idParam) { 
-            getstatus.execute(idParam) 
+        if (id) { 
+            getstatus.execute(id) 
         }
         if (tableVersion) {  
-            getstatus.execute(idParam);  
+            getstatus.execute(id);  
             getstats.execute(stats_config)
         }
-    }, [idParam, tableVersion])
+    }, [id, tableVersion])
 
 
 	const description = useMemo(() => {
-        if (idParam) {  return `# ${idParam}`  }
+        if (id) {  return `# ${id}`  }
         if (Array.isArray(getstats.data)) {
             const { name, count } = getstats.data[0];
             return `${count} (${name.toLowerCase()})`
         }
         return "";
 
-    }, [idParam, getstats.data])
+    }, [id, getstats.data])
 
 
 	return (
         <CardEntity
-            activeBack={modeParam}
+            activeBack={mode}
             to={URL_LISTING_LIST}
-            title={idParam ? "Listing": "Listing List"}
+            title={id ? "Listing": "Listing List"}
             ico={"bi-sticky"}
             description={description}
             variant={"primary"}
         >  
-            {idParam &&
+            {id &&
             <div style={{scale: '.9'}} className="d-inline-block mx-2">
         	   <StatusPill status={getstatus?.data?.status} />
             </div>}

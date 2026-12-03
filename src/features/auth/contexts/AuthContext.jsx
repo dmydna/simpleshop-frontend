@@ -21,7 +21,7 @@ export function AuthProvider({ children }) {
 
     const sessionManager = () => {
        if(expiredDate && Date.now() > expiredDate){
-            setSearchParams(prev => ({...prev, dialog: 'expiredsession'}))
+            setSearchParams(prev => ({...prev, modal: 'expiredsession'}))
        } 
     }
 
@@ -33,7 +33,7 @@ export function AuthProvider({ children }) {
         }}>
             {children}
             {expiredDate && Date.now() > expiredDate && 
-                <ModalParam size="sm" param="dialog=expiredsession">
+                <ModalParam size="sm" param="modal=expiredsession">
                     {(close) =>
                         <div className='p-3f'>
                             <FallbackExpiredSession 

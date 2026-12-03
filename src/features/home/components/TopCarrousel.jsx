@@ -3,14 +3,12 @@ import FetchLoader from '@/components/common/FetchLoader';
 import ListingCard from '@/features/listing/components/ListingCard.jsx';
 import { statsService } from '@/features/stats/services/statsService.js';
 import { useFetchTrigger } from '@/hooks/useFetchTrigger.js';
-import { useWindowsWidth } from '@contexts/useWindowSize.jsx';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 
 
 // TODO: actualizar filtro 
 function TopCarousel({ children, top,maxCols, maxElems, className, imgSize = 180}) {
-
 
   const [limit, setLimit] = useState(maxElems);
   const {data, loading, error} = useFetchTrigger({ 
@@ -19,23 +17,6 @@ function TopCarousel({ children, top,maxCols, maxElems, className, imgSize = 180
   })
 
   const [chunkSize, setChunkSize] = useState(maxCols || 4)
-  const width = useWindowsWidth()
-
-  useEffect(() => {
-    if (width < 576) {
-      setLimit(3)
-      setChunkSize(1);
-    } 
-    else if (width < 992) {
-      setLimit(10)
-      setChunkSize(2)
-    }
-    else { 
-      setLimit(maxElems)
-      setChunkSize(maxCols);
-    }
-
-  }, [width, data, maxCols]);
 
   return (
 
@@ -46,12 +27,12 @@ function TopCarousel({ children, top,maxCols, maxElems, className, imgSize = 180
 
         <CarrouselChunk
             title={children}
-            className={className}
+            className={className + "d-none d-md-block"}
             chunkSize={chunkSize}
             elems={data} >
-            {(item) => (
+            {(item, className) => (
                 <ListingCard
-                    className={"border-0"}
+                    className={`border-0 ${className}`}
                     key={item.id}
                     {...item}
                     imgSize={imgSize}

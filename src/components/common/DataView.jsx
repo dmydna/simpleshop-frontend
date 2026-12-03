@@ -31,7 +31,7 @@ export default function DataView({
     if (loading) return <PageLoading />
 
     if (error?.code === 'TOKEN_EXPIRED') {
-      navigate('/home?dialog=expiredsession')
+      navigate('/home?modal=expiredsession')
       return  <>{children}</>
     }
 

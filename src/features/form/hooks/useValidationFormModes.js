@@ -1,4 +1,5 @@
 import { useUrlParams } from '@/hooks/useUrlParams';
+import { MODE } from '@/utils/enums';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
@@ -7,7 +8,7 @@ export const useValidationFormModes = (initialData) => {
     
 
     const [selectedFile, setSelectedFile] = useState(null);
-    const { editMode, viewMode, createMode } = useUrlParams();
+    const { mode } = useUrlParams();
     const [enabledFields, setEnabledFields] = useState({});
 
     const dataRef = useRef(initialData);
@@ -34,9 +35,9 @@ export const useValidationFormModes = (initialData) => {
 
     // Lógica de Modos y Bloqueos
     const isFieldDisabled = (field) => {
-        if (createMode) return false;
-        if (viewMode) return true;
-        if (editMode) { return !enabledFields[field];}
+        if (mode == MODE.CREATE) return false;
+        if (mode == MODE.VIEW) return true;
+        if (mode == MODE.EDIT) { return !enabledFields[field];}
         return false;
     };
 
@@ -91,8 +92,8 @@ export const useValidationFormModes = (initialData) => {
         isFieldDisabled,
         handleEnableField,
         getValues,
-        showCopyButton: viewMode,
-        showEditButton: editMode,
+        showCopyButton: MODE.VIEW == mode,
+        showEditButton: MODE.EDIT == mode,
         handleAction
     };
 };

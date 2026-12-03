@@ -5,13 +5,11 @@ import TableView from '@/components/common/TableView';
 import { useListManagerSync } from '@/hooks/useListManagerSync';
 import Pagination from '@/features/pagination/components/Pagination.jsx';
 import { useUrlState } from '@/hooks/useUrlState';
-import DataView from '@common/DataView';
 import { useListing } from '@features/listing/hooks/useListing';
 import { placeholderURL } from '@utils/image';
 import { formatDate } from "@utils/mappers";
 import React from 'react';
 import { Badge, Button, Form, Table } from 'react-bootstrap';
-import BadgeCount from '@/components/common/BadgeCount';
 
 
 const ListingTable = ({ className }) => {
@@ -22,19 +20,19 @@ const ListingTable = ({ className }) => {
     const { setSearchParams } = useUrlState()
 
     // sincroniza todos los parametros de busqueda
-    const { idParam } = useListManagerSync({ baseHook: baseHook })
+    const { id } = useListManagerSync({ baseHook: baseHook })
 
     const toggleSelect = (item) => {
         setSearchParams(prev => ({
             ...prev,
-            id: idParam != item?.id ? item?.id : null
+            id: id != item?.id ? item?.id : null
         }))
     }
 
     const openDialogActions = (item) => {
         setSearchParams(prev => ({
             ...prev,
-            dialog: 'action',
+            modal: 'action',
             id: item?.id
         }))
     }
@@ -85,7 +83,7 @@ const ListingTable = ({ className }) => {
                             {content?.map((item) => (
 
                                 <tr className={`onhover
-                                     ${item.id === idParam ? 'selected' : ''}
+                                     ${item.id === id ? 'selected' : ''}
                                      ${item?.meta?.status == "INACTIVE" ? 'secondary' : ''}
                                     `}
                                     key={item.id}
@@ -103,7 +101,7 @@ const ListingTable = ({ className }) => {
                                             type='checkbox'
                                             id={`default-radio`}
                                             className='mt-3 input-tint position-relative'
-                                            checked={idParam == item.id}
+                                            checked={id == item.id}
                                             onChange={(e) => {
                                                 e.stopPropagation();
                                                 toggleSelect(item);

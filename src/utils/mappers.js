@@ -107,9 +107,9 @@ export function toUpdateProduct(data) {
 
 
 export function toCreateListing(data) {
-    const images = data?.images?.length != 0 ? data.images : []
+    const images = Array.isArray(data?.images) ? data.images : []
     // descartar url temporales (preview) antes de enviar.
-    const cleanImages = images.filter(url => !url.startsWith('data:') );
+    const cleanImages = images?.filter(url => !url.startsWith('data:') );
 
     return {
         title: data.title,

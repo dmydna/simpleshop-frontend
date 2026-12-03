@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useCallback } from "react";
+import React, { useEffect } from "react";
 import {Alert, Button, Col, Form} from "react-bootstrap";
 import {Link, useNavigate} from "react-router-dom";
 import {useForm} from "@hooks/useForm.js";
 import { useAuthContext } from "@f/auth/contexts/AuthContext.jsx";
 import PublicRoute from "@/components/common/PublicRoute";
+
 import { useUrlParams } from "@/hooks/useUrlParams";
 
 
@@ -14,7 +15,7 @@ function LoginForm({ children, style, className}){
 
     const navigate = useNavigate();
 
-    const { redirectParam } = useUrlParams()
+    const { redirectUrl } = useUrlParams()
 
     useEffect(()=> setReset(true),[])
 
@@ -22,7 +23,7 @@ function LoginForm({ children, style, className}){
     const handleSubmit = async(e) =>{
         e.preventDefault();
         await login(formData)
-        navigate(redirectParam? decodeURI(redirectParam) : '/user')
+        navigate(redirectUrl? decodeURI(redirectUrl) : '/user')
    }
 
 

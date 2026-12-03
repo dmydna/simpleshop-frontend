@@ -1,6 +1,7 @@
 import ButtonLink from "@/components/common/ButtonLink";
 import { ConfirmMessage } from "@/components/common/ConfirmMessage";
 import { CrudActions } from "@/components/common/CrudActions";
+import HrParagraph from "@/components/common/HrParagraph";
 import ModalConfirm from "@/components/common/ModalConfirm";
 import {  MSG_USER_DELETE } from "@/components/common/MsgConfirm";
 import { useUserForm } from "@/features/user/hooks/useUserForm";
@@ -34,21 +35,21 @@ export default function UserActions({ close, className }) {
 
 
     //Params
-    const { modeParam, idParam } = useUrlParams()
+    const { mode, id } = useUrlParams()
 
     //URLs
     const FORM_URL = URL_USER_CRUD;
     const CURRENT_URL = location.pathname;
 
     useEffect(() => {
-        if (idParam) { setId(idParam) } else { setCurrentItem(null) }
+        if (id) { setId(id) } else { setCurrentItem(null) }
         if (success) { 
             // refrescar elemento (local)
             refreshElem(); 
             // refrescar lista (global)
             setSearchParams(prev => ({...prev, tableVersion: Date.now()}))
        }
-    }, [idParam, success])
+    }, [id, success])
 
 
    // Handles
@@ -71,8 +72,8 @@ export default function UserActions({ close, className }) {
    }
 
    const handle = useMemo(()=> ({
-        ban:     () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&dialog=ban.create`),
-        unban:   () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&dialog=ban.update`),
+        ban:     () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-create`),
+        unban:   () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-update`),
         clone:   () => navigate(`${FORM_URL}?mode=create&id=${currentItem.id}`),
         edit:    () => navigate(`${FORM_URL}?mode=edit&id=${currentItem.id}`),
         summary: () => navigate(`${FORM_URL}?mode=view&id=${currentItem.id}`),
@@ -107,10 +108,28 @@ export default function UserActions({ close, className }) {
  
                     <hr className="my-1"/> 
 
+                    <ButtonLink
+                        visible={ id && mode  !== 'create' }
+                        handle={ handle.edit }
+                        icon="bi-pencil"
+                    >
+                        Edit User
+                    </ButtonLink>
+
+                    <ButtonLink
+                        visible={ id && mode  !== 'create' }
+                        handle={ handle.summary }
+                        icon="bi-three-dots-vertical"
+                    >
+                        Summary
+                    </ButtonLink>
+
+                    <HrParagraph>Danger Zone</HrParagraph>
+
                    <ButtonLink
                         handle={ handle.ban }
                         icon="bi-person-slash"
-                        visible={ status.active && modeParam  !== 'create'}
+                        visible={ status.active && mode  !== 'create'}
                     >
                         Ban user
                     </ButtonLink>
@@ -125,30 +144,13 @@ export default function UserActions({ close, className }) {
 
 
                     <ButtonLink
-                        visible={ modeParam  !== 'create' }
+                        visible={ mode  !== 'create' }
                         handle={ handle.delete }
                         icon="bi-trash3"
                     >
                         Delete
                     </ButtonLink>
 
-                    <hr className="my-1"/> 
-
-                    <ButtonLink
-                        visible={ idParam && modeParam  !== 'create' }
-                        handle={ handle.edit }
-                        icon="bi-pencil"
-                    >
-                        Edit User
-                    </ButtonLink>
-
-                    <ButtonLink
-                        visible={ idParam && modeParam  !== 'create' }
-                        handle={ handle.summary }
-                        icon="bi-three-dots-vertical"
-                    >
-                        Summary
-                    </ButtonLink>
 
                     <ModalConfirm show={showConfirm} >
                         <ConfirmMessage

@@ -3,7 +3,6 @@ import ListingCard from "@/features/listing/components/ListingCard.jsx";
 import { useListingSync } from "@/features/listing/hooks/useCatalogeSync.js";
 import { useListing } from "@/features/listing/hooks/useListing.js";
 import ListingContextLayout from "@/features/listing/layout/ListingContextLayout.jsx";
-import AddToCartButton from "@features/cart/components/AddToCartButton.jsx";
 import AddToCartButtonToggle from "@/features/cart/components/AddToCartButtonToggle.jsx";
 import Pagination from "@features/pagination/components/Pagination.jsx";
 import { ListingPlaceholder } from "@features/placeholder/ListingPlaceholder.jsx";
@@ -14,8 +13,7 @@ import FallbackNotSearchResults from "@features/fallback/components/FallbackNotS
 
 import CatalogeHeader from "@features/listing/components/CatalogeHeader"
 import ModalParam, { ModalParamHeader } from "@/components/common/ModalParam";
-import { useEffect, useMemo, useState } from "react";
-import { useUrlParams } from "@/hooks/useUrlParams";
+import { useEffect, useState } from "react";
 
 
 function Cataloge() {

@@ -1,6 +1,6 @@
 import ButtonCrud from "@/components/common/ButtonCreate";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import { CRUD } from "@/utils/enums";
+import { MODE } from "@/utils/enums";
 import { ListingDTO } from "@/utils/schemas";
 
 
@@ -10,10 +10,10 @@ export default function CreateButton({create, handleAction}){
 
 	const validation = ListingDTO;
 
-    const { createMode } = useUrlParams();
+    const { mode } = useUrlParams();
 
     const handle = async (data, selectedFile = null) => {
-        await create(data.id, data, selectedFile)
+        await create(data, selectedFile)
     }
 
 	return (
@@ -21,7 +21,7 @@ export default function CreateButton({create, handleAction}){
             icon="bi-send"
             title="Send"
             variant="dark"
-            visible={createMode}
+            visible={ mode == MODE.CREATE }
             handle={ () =>  handleAction(handle, validation) }
         />
 	)

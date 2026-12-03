@@ -1,24 +1,24 @@
 import FormAccount from "@/features/user/components/UserForm/FormAccount";
 import FormBasic from "@/features/user/components/UserForm/FormBasic";
 import { useUserForm } from "@/features/user/hooks/useUserForm";
-import { useUrlParams } from "@/hooks/useUrlParams";
 import { useEffect } from "react";
 import FetchState from "@/components/common/FetchState";
 import TitleForm from "@/components/common/TitleForm";
 import CreateButton from "@/features/listing/components/ListingForm/CreateButton";
 import UpdateButton from "@/features/listing/components/ListingForm/UpdateButton";
 import FormUserImage from "../components/UserForm/FormUserImage";
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 export default function UserFormPage() {
 
     const crudHook = useUserForm()
     const { loading, error, setError, success, setSuccess, setId, currentItem } = crudHook
 
-    const { idParam } = useUrlParams()
+    const { id } = useUrlParams()
 
     useEffect(() => {
-        if (idParam) setId(idParam)
-    }, [idParam])
+        if (id) setId(id)
+    }, [id])
 
     return (
         <FetchState.Modal 

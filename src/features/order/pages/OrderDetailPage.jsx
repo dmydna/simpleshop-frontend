@@ -5,17 +5,17 @@ import { OrderDetailProvider } from "@/features/order/contexts/OrderDetailContex
 import { useOrder } from "@/features/order/hooks/useOrder";
 import { PurchaseLayout } from "@/features/purchase/layout/PurchaseLayout";
 import FormReview from "@/features/review/components/FormReview";
-import { useUrlParams } from "@/hooks/useUrlParams";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import MyOrderStatus from "../components/MyOrderStatus";
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 export default function OrderDetailPage() {
   const { hash } = useParams();
   const { setOrderHash, currentOrder, refreshElem, setCurrentOrder } =
     useOrder();
-  const { idParam, pageVersion } = useUrlParams();
+  const { id, pageVersion } = useUrlParams();
   const [showReview, setShowReview] = useState(false);
   const { searchParams, setSearchParams } = useUrlState();
   const navigate = useNavigate();
@@ -48,9 +48,9 @@ export default function OrderDetailPage() {
           <MyOrderList />
         </PurchaseLayout.Main>
         <PurchaseLayout.Detail>
-          { !idParam && <MyOrderDetail currentOrder={currentOrder} /> }
-          { !idParam && <MyOrderStatus status={currentOrder?.status}  /> }
-          { idParam  && <FormReview close={closeReview} /> }
+          { !id && <MyOrderDetail currentOrder={currentOrder} /> }
+          { !id && <MyOrderStatus status={currentOrder?.status}  /> }
+          { id  && <FormReview close={closeReview} /> }
         </PurchaseLayout.Detail>
       </PurchaseLayout>
     </OrderDetailProvider>

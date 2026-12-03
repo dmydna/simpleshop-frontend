@@ -42,7 +42,7 @@ export default function ModalParam({ className, children, param, inverse = false
     if (expectedValues.length > 0) {
         matches = expectedValues.includes(currentUrlValue);
     } else if (key) {
-        // Caso especial: param="dialog" (sin valor) -> mostrar si existe la clave
+        // Caso especial: param="modal" (sin valor) -> mostrar si existe la clave
         matches = currentUrlValue !== null;
     }
 

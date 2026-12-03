@@ -1,7 +1,7 @@
 import PageLoading from "@/features/fallback/pages/PageLoading.jsx";
-import { useUrlParams } from "@/hooks/useUrlParams.js";
+import { useUrlParams } from "@/hooks/useUrlParams";
 import { AppStatus } from "@common/AppStatus.jsx";
-import { useEffect,useMemo } from "react";
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 

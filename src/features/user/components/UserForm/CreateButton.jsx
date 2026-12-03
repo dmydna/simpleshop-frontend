@@ -1,7 +1,6 @@
 import ButtonCrud from "@/components/common/ButtonCreate";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import { CRUD } from "@/utils/enums";
-import { ProductDTO } from "@/utils/schemas";
+import { MODE } from "@/utils/urlConstants";
 
 
 
@@ -10,7 +9,7 @@ export default function CreateButton({create, handleAction}){
 
 	const validation = null;
 
-    const { createMode } = useUrlParams();
+    const { mode } = useUrlParams();
 
     const handle = async (data) => {
         await create(data.id, data)
@@ -21,7 +20,7 @@ export default function CreateButton({create, handleAction}){
             icon="bi-send"
             title="Send"
             variant="dark"
-            visible={ createMode }
+            visible={ mode == MODE.CREATE }
             handle={ () =>  handleAction(handle, validation) }
         />
 	)

@@ -1,7 +1,6 @@
 import ButtonCrud from "@/components/common/ButtonCreate";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import { CRUD } from "@/utils/enums";
-import { ProductDTO } from "@/utils/schemas";
+import { MODE } from "@/utils/enums";
 
 
 
@@ -10,7 +9,7 @@ export default function UpdateButton({create, handleAction}){
 
 	const validation = null;
 
-    const { editMode } = useUrlParams();
+    const { mode } = useUrlParams();
 
     const handle = async (data) => {
         await create(data.id, data)
@@ -21,7 +20,7 @@ export default function UpdateButton({create, handleAction}){
             icon="bi-send"
             title="Save Changes"
             variant="dark"
-            visible={ editMode }
+            visible={ mode == MODE.EDIT }
             handle={ () =>  handleAction(handle, validation) }
         />
 	)

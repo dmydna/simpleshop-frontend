@@ -24,11 +24,11 @@ function ListingFormPage() {
     
     const {searchParams, setSearchParams} = useUrlState()
 
-    const { idParam } = useUrlParams()
+    const { id } = useUrlParams()
 
     useEffect(()=>{
-        if(idParam) setId(idParam)
-    },[idParam])
+        if(id) setId(id)
+    },[id])
 
     const handleSuccess=()=>{
         navigate(URL_LISTING_LIST)

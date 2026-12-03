@@ -1,23 +1,29 @@
-import { useWindowsWidth } from "@contexts/useWindowSize.jsx";
-import Search from "@f/search/Search.jsx";
-import { useEffect, useState } from "react";
+
+import { useUrlState } from "@/hooks/useUrlState";
+import Search from "./Search";
+import SearchToggle from "./SearchToggle";
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 function SearchOverlay(){
+    const {show} = useUrlParams()
+    const {setSearchParams} = useUrlState()
 
-    const width = useWindowsWidth()
-  
-    const [isActive, setIsActive] = useState(false);
-
-    useEffect(() => {
-      if (width >= 1300 && isActive) {
-        setIsActive(false);
-      }
-    }, [width, isActive]);
-
+    const handleHide = (e) => {
+        if (e.target !== e.currentTarget) return;
+        e.preventDefault();
+        if(show == 'searchbar'){
+            setSearchParams(prev => ({...prev, show: null}))
+        }
+    }
     return (
-     <div className={`${isActive ? 'header-search-overlay' : ''}`}>
-      <Search toggle={isActive} setToggle={setIsActive} />
-     </div>
+    <div onClick={handleHide} className={`${show == 'searchbar' ? 'header-search-overlay' : ''}`}>
+        <div className="d-flex w-100">
+            <div className="d-block d-md-none w-100">
+              {show == 'searchbar' && <Search /> }
+            </div>
+            <SearchToggle />
+        </div>
+    </div>
     )
 }
 

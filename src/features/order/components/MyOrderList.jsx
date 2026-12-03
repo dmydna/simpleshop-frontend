@@ -1,12 +1,10 @@
-import { Alert, Card } from "react-bootstrap";
+import { Card } from "react-bootstrap";
 import { useOrderDetailContext } from "@f/order/contexts/OrderDetailContext";
 import { useEffect, useState } from "react";
 import { useUrlState } from "@/hooks/useUrlState";
 import OrderTable from "@f/order/components/OrderTable";
-import { useUrlParams } from "@/hooks/useUrlParams";
-import { useNavigate } from "react-router-dom";
-import { IconTint } from "@/components/common/FloatButtonCollection";
 import OverlayMenu from "@common/OverlayMenu"
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 
 export const MyOrderList = ({ className }) => {
@@ -14,17 +12,15 @@ export const MyOrderList = ({ className }) => {
   const { searchParams, setSearchParams } = useUrlState();
   const [visibleItems, setVisibleItems] = useState([]);
   const [selectedId, setSelectedId] = useState();
-  const { idParam, pageVersion } = useUrlParams();
-
-  const navigate = useNavigate();
+  const { id, pageVersion } = useUrlParams();
 
   useEffect(() => {
     if (currentOrder) {
       setVisibleItems(currentOrder?.items || []);
     }
-    if (idParam) {
+    if (id) {
       setVisibleItems(
-        currentOrder?.items?.filter((item) => idParam == item.reviewId),
+        currentOrder?.items?.filter((item) => id == item.reviewId),
       );
     } else {
       setSelectedId(null);
@@ -33,7 +29,7 @@ export const MyOrderList = ({ className }) => {
     if (pageVersion) {
       setSearchParams((prev) => ({ ...prev, id: null }));
     }
-  }, [idParam, selectedId, currentOrder]);
+  }, [id, selectedId, currentOrder]);
 
   return (
     <>

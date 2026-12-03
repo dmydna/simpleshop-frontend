@@ -46,7 +46,7 @@ export function ProfileProvider({ children }) {
             setError(null)
             nprogress.start();
             await userService.imageUploadProfile(selectedFile);
-            toast.success("Imagen subida con éxito");
+/*            toast.success("Imagen subida con éxito");*/
             fetchData();
         } catch (err) {
             alert("Error al subir: " + error.message);
@@ -63,12 +63,12 @@ export function ProfileProvider({ children }) {
         setError(null)
         try {
             await userService.updateMyProfile({...profile, ...data});
-            toast.success("Se actualizo profile!");
+/*            toast.success("Se actualizo profile!");*/
             setSuccess(true)
         } catch (err) {
             console.error("Error de carga de API", err);
             setError("No se realizo ninguna accion.")
-            toast.error("Error No se realizo ninguna accion.");
+/*            toast.error("Error No se realizo ninguna accion.");*/
         } finally {
             setLoading(false)
             nprogress.done();

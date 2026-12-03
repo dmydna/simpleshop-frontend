@@ -17,7 +17,7 @@ function AddToCartButtonToggle({product, className = '',variant='success', child
     return (
       <>
          { !showInput &&
-          <ButtonSoft variant="success" onClick={() => setShowInput(true)} >
+          <ButtonSoft variant={variant} onClick={() => setShowInput(true)} >
               <i className="bi bi-cart2 me-3 fs-5"></i>
               {children ? children : <span className="me-3">Add to Cart</span>}
               {cartItems.map((item) => item?.id === product?.id && 
@@ -28,7 +28,7 @@ function AddToCartButtonToggle({product, className = '',variant='success', child
                     <BadgeCount
                       className={"mx-3"}
                       quantity={item?.cantidad}
-                      variant="success"
+                      variant={variant}
                     />
 
                   </div> 
@@ -36,7 +36,12 @@ function AddToCartButtonToggle({product, className = '',variant='success', child
           </ButtonSoft>
 
          }
-         {showInput && <CartControl2 variant={variant} className="flex-fill" producto={product}/>}
+         {showInput && <CartControl2 
+          variant={variant} 
+          className="flex-fill" 
+          producto={product}
+          afterRemove={()=>setShowInput(false)}
+        />}
       </>
     )
 }
