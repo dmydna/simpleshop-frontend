@@ -21,11 +21,11 @@ const UserTable = ({  className }) => {
     const { content, loading,  totalPages,refreshData,error } = baseHook
 
     const { setSearchParams } = useUrlState()
-    const { idParam } = useListManagerSync({ baseHook: baseHook })
+    const { id } = useListManagerSync({ baseHook: baseHook })
 
     const toggleSelect = (item) => {
         setSearchParams(prev => ({...prev,
-            id: idParam != item?.id ? item?.id : null
+            id: id != item?.id ? item?.id : null
         }))
     }
 
@@ -68,7 +68,7 @@ const UserTable = ({  className }) => {
                         { content?.map((item) => (
 
 
-                                <tr className={`onhover ${item?.id === idParam ? 'selected' : ''}`}
+                                <tr className={`onhover ${item?.id === id ? 'selected' : ''}`}
                                     style={{ overflow: "visible", height: "70px" }} key={item.id}>
 
                                     {/* Selection */}
@@ -81,7 +81,7 @@ const UserTable = ({  className }) => {
                                             type='checkbox'
                                             id={`default-radio`}
                                             className='mt-3 input-tint'
-                                            checked={idParam == item.id}
+                                            checked={id == item.id}
                                             onChange={(e) => {
                                                 e.stopPropagation();
                                                 toggleSelect(item);
@@ -140,7 +140,7 @@ const UserTable = ({  className }) => {
                                         <td className='small d-table-cell d-md-none'
                                             style={{ lineHeight: '4.2', textAlign: 'end' }}  >
                                             <Button
-                                                variant="border-0 ligth"
+                                                variant="border-0 btn-light"
                                                 size="sm"
                                                 onClick={ () => openDialogActions(item) }
                                             >

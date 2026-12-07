@@ -33,7 +33,7 @@ const ListingTable = ({ className }) => {
         setSearchParams(prev => ({
             ...prev,
             modal: 'action',
-            id: item?.id
+            id: item?.id,
         }))
     }
 
@@ -73,7 +73,7 @@ const ListingTable = ({ className }) => {
                                     <SortByParam name='availabilityStatus'>Availability</SortByParam>
                                 </th>
                                 <th style={{ width: '150px' }} className='text-secondary'>
-                                    Stock
+                                    <SortByParam>Stock</SortByParam>
                                 </th>
 
                                 <th style={{ width: '150px' }} className='d-block d-table-cell d-md-none text-secondary'></th>
@@ -110,7 +110,7 @@ const ListingTable = ({ className }) => {
                                     </td>
 
                                     {/* Thumbnail & Title */}
-                                    <td>
+                                    <td style={{maxWidth: '170px'}}>
                                         
                                         <img
                                             style={{ objectFit: 'contain', width: '60px', height: '60px' }} // Altura fija igual al texto
@@ -118,7 +118,7 @@ const ListingTable = ({ className }) => {
                                             src={item?.thumbnail || placeholderURL.listing(item?.id)}
                                         />
                                         
-                                        <span id={"title-item-table"} className={`mx-2 fw-medium ${item?.meta?.status == "INACTIVE"? '' : ''}`}>
+                                        <span  id={"title-item-table"} className={`mx-2 fw-medium ${item?.meta?.status == "INACTIVE"? '' : ''}`}>
                                             {item?.title}</span>
                                     </td>
 
@@ -170,7 +170,7 @@ const ListingTable = ({ className }) => {
                                         style={{ lineHeight: '4.2', textAlign: 'end' }}  >
                                         <Button
                                             size="sm"
-                                            variant="border-0 ligth"
+                                            variant="border-0 btn-light"
                                             onClick={() => openDialogActions(item)}
                                         >
                                             <i className="bi bi-three-dots h5"></i>

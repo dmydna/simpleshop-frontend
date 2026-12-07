@@ -57,13 +57,13 @@ function PaymentForm({ validateForm }) {
                 <FloatingInputValidation
                   placeholder="Germany"
                   name={"state"}
-                  label={"State:"}
+                  label={"State / Province:"}
                   {...validateForm}
                 />
               </div>
               <div>
                 <FloatingInputValidation
-                  placeholder="123 456"
+                  placeholder="12456"
                   name={"zipcode"}
                   label={"Zip Code:"}
                   {...validateForm}
@@ -88,29 +88,31 @@ function PaymentForm({ validateForm }) {
             </div>
             <div className="my-3">
               <FloatingInputValidation
-                placeholder="1111 2222 3333 ****"
-                name={"cardNumber"}
-                label={"Credit Card Number:"}
+                placeholder="5679*****"
+                name={"personId"}
+                label={"Titular Id:"}
                 {...validateForm}
               />
             </div>
             <div className="my-3">
               <FloatingInputValidation
-                placeholder="August"
-                name={"cardExpMonth"}
-                label={"Exp. Month:"}
+                placeholder="1111 2222 3333 ****"
+                name={"cardNumber"}
+                label={"Credit Card Number:"}
                 {...validateForm}
+                mask="card"
               />
             </div>
 
             <div className="d-flex gap-3">
               <div className="">
                 <FloatingInputValidation
-                  type="number"
-                  placeholder="2020"
+                  type="text"
+                  placeholder="06/20"
                   name={"cardExpYear"}
                   label={"Exp. Year:"}
                   {...validateForm}
+                  mask="dateShort"
                 />
               </div>
               <div className="">

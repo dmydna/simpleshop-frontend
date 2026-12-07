@@ -19,12 +19,12 @@ function ProductTable({ className }) {
     const { content, loading, totalPages, refreshData, error } = baseHook;
 
     const { setSearchParams } = useUrlState()
-    const { idParam } = useListManagerSync({ baseHook: baseHook })
+    const { id } = useListManagerSync({ baseHook: baseHook })
 
     const toggleSelect = (item) => {
         setSearchParams(prev => ({
             ...prev, id:
-                idParam != item?.id ? item?.id : null
+                id != item?.id ? item?.id : null
         }))
     }
 
@@ -55,7 +55,7 @@ function ProductTable({ className }) {
                                 </th>
                                 <th style={{ width: '200px' }} className='text-secondary'>Sku</th>
                                 <th style={{ width: '150px' }} className='text-secondary'>
-                                    <SortByParam name="date"> Created at </SortByParam>
+                                    <SortByParam name="createdAt"> Created at </SortByParam>
                                 </th>
                                 <th style={{ width: '150px' }} className='text-secondary'>Brand</th>
                                 <th style={{ width: '150px' }} className='text-secondary'>Status</th>
@@ -67,7 +67,7 @@ function ProductTable({ className }) {
                             {content?.map((item) => (
 
                                 <tr key={item.id}
-                                    className={`onhover ${item?.id === idParam ? 'selected' : ''}`}
+                                    className={`onhover ${item?.id === id ? 'selected' : ''}`}
                                     style={{ overflow: "visible", height: "70px" }}>
                                     {/* Selection */}
                                     <td
@@ -78,7 +78,7 @@ function ProductTable({ className }) {
                                             type='checkbox'
                                             id={`default-radio`}
                                             className='mt-3 input-tint'
-                                            checked={idParam == item.id}
+                                            checked={id == item.id}
                                             onChange={(e) => {
                                                 e.stopPropagation();
                                                 toggleSelect(item);
@@ -130,7 +130,7 @@ function ProductTable({ className }) {
                                         style={{ lineHeight: '4.2', textAlign: 'end' }}  >
                                         <Button
                                             size="sm"
-                                            variant="border-0 ligth"
+                                            variant="border-0 btn-light"
                                             onClick={() => openDialogActions(item)}
                                         >
                                             <i className="bi bi-three-dots h5"></i>

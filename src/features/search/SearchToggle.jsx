@@ -24,7 +24,7 @@ export default function SearchToggle(){
          '' :
         <Button
           onClick={()=> toggle(show)}
-          variant="ligth"
+          variant="btn-light"
           className={`bg-transparent  d-xl-none border-0 bi
               ${ show == 'searchbar' ? "bi-x-lg" : "bi-search"} `}>
         </Button>

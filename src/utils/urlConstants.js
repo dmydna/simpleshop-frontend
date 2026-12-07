@@ -12,6 +12,7 @@ export const LIST_PARAMS = {
 
 
 export const URL_PARAMS = {
+  VIEWPORT: 'viewport',
   REDIRECT_URL: 'redirect_url',
   VALIDATE: 'validate',
   TABLE_VERSION: 'tableVersion',

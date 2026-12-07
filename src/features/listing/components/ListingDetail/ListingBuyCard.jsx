@@ -1,5 +1,4 @@
 import StarRating from "@/components/common/StarRating.jsx";
-import StatusPill from "@/components/common/StatusPill";
 import { useAuthContext } from "@/features/auth/contexts/AuthContext.jsx";
 import AdminFloatButton from "@/features/listing/components/Button/AdminFloatButton.jsx";
 import BuyNowButton from "@common/BuyNowButton.jsx";
@@ -8,7 +7,6 @@ import { Card, InputGroup } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import ListingDetailStatus from "@/features/listing/components/ListingDetail/ListingDetailStatus"
 import Pill from "@/components/common/Pill";
-import CartControl3 from "@/features/cart/components/CartControl3"
 import AddToCartButtonToggle from "@/features/cart/components/AddToCartButtonToggle";
 import NoticeStock from "../NoticeStock";
 
@@ -46,7 +44,10 @@ export default function ListingBuyCard({ className, ...item }) {
           <p style={{overflowX: 'auto'}}  className="mb-1">
             {/*<StatusPill icon={"bi-box-seam"} status={item.availabilityStatus} />*/}
             <NoticeStock  stock={item?.stock} />
-            <Pill className={"mx-2"} icon={"bi-truck"} variant={"pill-primary"} children={"Free Shipping"} />
+            <Pill icon={"bi-truck"} 
+              className={"mx-2"} 
+              variant={"pill-primary"} 
+              children={"Free Shipping"} />
           </p>)}
 
         {(isAdmin &&
@@ -55,7 +56,7 @@ export default function ListingBuyCard({ className, ...item }) {
 
           <Pill icon={"bi-truck"}
             className={"mx-2"}
-            variant={"pill-success"}
+            variant={"pill-primary"}
             children={"Free Shipping"} />
           </p>
         )}
@@ -81,16 +82,12 @@ export default function ListingBuyCard({ className, ...item }) {
       </Card.Body>
       <InputGroup className="w-100 align-items-center gap-2 flex-wrap">
 
-          <ListingDetailStatus status={item?.meta?.status}>
-
-{/*              <CartControl3 className="flex-fill" producto={item}/>
-*/}
+          <ListingDetailStatus  {...item} showNotice>
 
               <AddToCartButtonToggle
                 className={`m-2 ${item?.meta?.status !== "ACTIVE" ? 'disabled' : ''}`} 
                 variant="primary" 
                 product={item} />
-
 
               <BuyNowButton
                 className={`m-0 w-100 ${item?.stock ? '': 'disabled'} p-2 fw-medium`}

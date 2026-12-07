@@ -10,6 +10,7 @@ import ListingCardEntity from "@/features/listing/components/ListingCardEntity"
 import { Outlet } from 'react-router-dom';
 import SearchConfig from "@/features/user/components/SearchConfig";
 import SelectParams from "@/features/filters/components/SelectParams";
+import MobileModalParam from "@/components/common/MobileModalParam";
 
 
 export default function ListingLayout({ children }) {
@@ -51,12 +52,12 @@ export default function ListingLayout({ children }) {
 
                 <PageLayout.Toolkit>
 
-                    <ModalParam param="modal=action">
+                    <MobileModalParam param="modal=action">
                         {(close) =>
                             <ListingActions className={"border p-3 island rounded-4 shadow-none"}
                                 close={() => close()}
                             />}
-                    </ModalParam>
+                    </MobileModalParam>
                     <ModalParam param="modal=filter">
                         {(close) => <ListingFilter className={"border p-3 island rounded-4 shadow-none"}
                             close={() => close()} />}

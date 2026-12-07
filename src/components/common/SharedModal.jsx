@@ -4,12 +4,17 @@ import ModalParam, { ModalParamHeader } from "./ModalParam";
 import SocialButton from "@common/SocialButton"
 import { useParams } from "react-router-dom";
 import { modalQuery } from "@/utils/enums";
+import { buildShareLinks } from "@/utils/links";
 
 
 export default function SharedModal() {
 
 
 	const { hash } = useParams()
+
+	const BASE_URL = `${window.location.origin}/p/${hash}`
+
+	const SHARE_URL = buildShareLinks(BASE_URL);
 
 	return (
 		<ModalParam size="md" param="modal=shared">
@@ -19,11 +24,23 @@ export default function SharedModal() {
 
 						<div style={{maxWidth: '360px'}} className="mx-auto d-flex flex-wrap justify-content-between mb-3">
 
-							<SocialButton social="facebook" visibleName />
+							<SocialButton 
+								social="facebook" 
+								visibleName 
+								to={SHARE_URL.facebook}
+							/>
 
-							<SocialButton variant="success" social="whatsapp" visibleName />
+							<SocialButton 
+								variant="success" 
+								social="whatsapp"
+								to={SHARE_URL.whatsapp}
+								visibleName />
 
-							<SocialButton social="telegram" visibleName />
+							<SocialButton 
+								social="telegram" 
+								visibleName 
+								to={SHARE_URL.telegram}
+							/>
 
 							<SocialButton variant="dark" social="discord" visibleName />
                 	

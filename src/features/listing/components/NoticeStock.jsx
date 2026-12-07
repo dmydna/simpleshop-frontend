@@ -8,7 +8,11 @@ export default function NoticeStock({stock}){
   	
 			let variant = "danger";
 
-    	if (!stock) return "not availabity"
+    	if (!stock) return {
+    		message: "out of stock", 
+    		variant: "dark"
+    	}
+
     	let quantity = 0;
     	if (stock > 10) {
     		quantity = "10";

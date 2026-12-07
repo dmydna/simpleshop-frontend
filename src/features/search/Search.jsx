@@ -1,13 +1,14 @@
 import { useListing } from "@f/listing/hooks/useListing.js";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Button, Dropdown, Form, InputGroup } from "react-bootstrap";
+import { useEffect, useRef, useState } from "react";
+import { Button, Dropdown, Form, InputGroup, Spinner } from "react-bootstrap";
 import { Link, useNavigate } from "react-router-dom";
 import { useUrlState } from "@hooks/useUrlState"
 import { useUrlParams } from "@/hooks/useUrlParams";
 
-export default function Search({}){
+export default function Search({float=true}){
 
-   const inputRef = useRef(null);
+    const BASE_URL = "/products/search"
+    const inputRef = useRef(null);
 
 
     const navigate = useNavigate();
@@ -16,11 +17,9 @@ export default function Search({}){
 
 
     const [query, setQuery] = useState(""); 
-    const {listings, setFilters, totalElements} = useListing({autofetch: true});
+    const {listings, setFilters, totalElements, loading} = useListing({autofetch: true});
 
     const [show, setShow] = useState(false);
-
-    const BASE_URL = "/products/search"
 
 
     function handleChange(e) {
@@ -100,12 +99,12 @@ export default function Search({}){
             {/** FILTER BUTTON */}
             <Button
               style={{opacity: .4}}
-              variant="ligth"
+              variant="btn-light"
               className={`bi bi-sliders border-0 fade-hover`}
               onClick={(e)=> handleFilter(e)} >
             </Button>
             {!(inputRef?.current?.value) &&
-                <Button variant="ligth" 
+                <Button variant="btn-light" 
                   style={{opacity: .4}}
                   className={`bi-search border-0 fade-hover`}
                   onClick={(e)=> handleSubmit(e)} >
@@ -113,7 +112,7 @@ export default function Search({}){
             }
             {/** SEARCH BUTTON*/}
             { (inputRef?.current?.value) &&
-              <Button variant="ligth" 
+              <Button variant="btn-light" 
                 style={{opacity: .4, zIndex: 999}}
                 className={`bi-x-lg border-0 fade-hover`}
                 onClick={handleClose} >
@@ -125,9 +124,14 @@ export default function Search({}){
             onToggle={(isOpen) => setShow(isOpen)}
             style={{zIndex: 99999 }}
           >
-            {/* !! convierte a booleano cualquier expresion */}
-            <Dropdown.Menu className={`w-100 position-absolute mt-2`}>
-              {listings?.slice(0,6).map((p) => (
+
+            <Dropdown.Menu 
+              className={`w-100 position-${float ? 'absolute':'static border-0 shadow-none'}  mt-2`}>
+              {loading && 
+                <div className="w-100 py-2 d-flex justify-content-center">
+                  <Spinner variant="primary" size="md" />
+                </div> }
+              {!loading && listings?.slice(0,6).map((p) => (
                 <Dropdown.Item
                   onClick={() => {
                     setShow(false);
@@ -139,26 +143,26 @@ export default function Search({}){
                   to={`/products/${p.id}/${p.title}`}
                   key={p.id}
                 > 
-                  <img src={p.thumbnail} width={45} className="border roudned" />
+                  <img src={p.thumbnail} width={45} className="border rounded" />
                   <span className="mx-2">{p.title}</span>
                 </Dropdown.Item>
               ))}
+              {!loading &&
                   <Dropdown.Item
                   onClick={() => {
                     setShow(false);
                     setQuery("");
-                    //setToggle(false);
                   }}
-
-                  className="text-truncate overflow-hidden mt-2 py-2 border-top"
+                  className="overflow-hidden m-0 bg-white"
                   as={Link}
-                  to={totalElements != 0 ? `${BASE_URL}?query=${query}` : "#"}
+                  to={totalElements == 0 ? "#" : `${BASE_URL}?query=${query}` }
                   key={99}
                 >
-                  {totalElements != 0 ? "Show all results" : "Not search found" 
+                  <p className="bg-primary text-primary fw-medium text-truncate  text-center bg-opacity-10 rounded-3 w-100 m-0 p-2 ">
+                  {totalElements != 0 ? "Show more results" : "No results found" 
                   }
-                 
-                </Dropdown.Item>
+                 </p>
+                </Dropdown.Item>}
             </Dropdown.Menu>
           </Dropdown>
         </Form>
