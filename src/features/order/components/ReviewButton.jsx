@@ -1,3 +1,4 @@
+import BadgeSoft from "@/components/common/BadgeSoft"
 import { useUrlState } from "@/hooks/useUrlState"
 
 
@@ -10,12 +11,11 @@ export default function ReviewButton({reviewId}){
 	}
 
 	return (
-	  <span 
-        	onClick={handle}
-            style={{ fontSize: '11px', width: '50px' }} 
-            className="small pill-base pill-primary pointer">
-            <i className="bi bi-star mx-2"></i>
-                  valorar producto
-        </span>
+	  <div onClick={handle}>		
+	  	<BadgeSoft style={{lineHeight: '20px'}} className={"fw-medium"} variant={"primary"}>
+	  		<i className="bi bi-star mx-2"></i>
+        	    valorar producto
+	  	</BadgeSoft>	
+	  </div>
       )
 }

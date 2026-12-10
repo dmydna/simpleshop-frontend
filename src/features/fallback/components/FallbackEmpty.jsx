@@ -1,7 +1,7 @@
 import { FeedbackMessage } from "@common/FeedbackMessage.jsx";
 import { useNavigate } from "react-router-dom";
 
-function FallbackEmpty({ico, message, variant, className, fixes}){
+function FallbackEmpty({ico, title, message, variant, className }){
 
     const navigate = useNavigate();
 
@@ -11,7 +11,7 @@ function FallbackEmpty({ico, message, variant, className, fixes}){
 
     return (
         <FeedbackMessage
-            title="Sin contenido"
+            title={title || "Sin contenido"}
             message={message || defaultMsg}
             icon={ico || "bi-journal-plus"}
             variant={variant}

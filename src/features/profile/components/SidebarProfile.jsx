@@ -1,9 +1,27 @@
-
-import { Tintify } from "@/components/common/FloatButtonCollection";
-import { URL_DASHBOARD, URL_USER_ACCOUNT, URL_USER_FAVORITE, URL_USER_PROFILE, URL_USER_PURCHASES } from "@/utils/links";
 import { useNavigate } from "react-router-dom";
+import { 
+  URL_DASHBOARD, 
+  URL_USER_ACCOUNT, 
+  URL_USER_FAVORITE, 
+  URL_USER_PROFILE, 
+  URL_USER_PURCHASES 
+} from "@/utils/links";
 
-function SidebarProfile({ role, border = false }) {
+
+
+export const SidebarItem = ({handle, icon, title}) => {
+
+    return (
+        <div
+            className={`bg-hover px-2 py-1 rounded-2 w-100`} 
+            onClick={handle}>
+            <i className={`bi ${icon} fs-5 ps-0 p-2`} />
+            <span> {title} </span>     
+        </div>  
+    )
+}
+
+export default function SidebarProfile({ role }) {
 
     const navigate = useNavigate()
 
@@ -12,47 +30,38 @@ function SidebarProfile({ role, border = false }) {
  
 
                 {role === 'ADMIN' && (
-                    <Tintify 
-                        className={`${border ? '' : 'border-0'} text-normalize w-100 justify-content-start`} 
-                        action={() => navigate(URL_DASHBOARD)}>
-                        <i className="bi bi-gear fs-5 ps-0 p-2"></i>
-                        <span> Dashboard </span>     
-                    </Tintify> 
+                    <SidebarItem
+                        icon={"bi-gear"}
+                        title="Dashboard"
+                        onClick={() => navigate(URL_DASHBOARD)}
+                    />
                 )}
 
+                <SidebarItem
+                    icon={"bi-person-check"}
+                    title="Profile"
+                    onClick={() => navigate(URL_USER_PROFILE)}
+                />
 
-                <Tintify 
-                    className={`${border ? '' : 'border-0'} text-normalize w-100 justify-content-start`} 
-                    action={() => navigate(URL_USER_PROFILE)}>
-                    <i className="bi bi-person-check fs-5 ps-0 p-2"></i>
-                    <span> Profile </span>     
-                </Tintify> 
+                <SidebarItem
+                    icon={"bi-person"}
+                    title="Account"
+                    onClick={() => navigate(URL_USER_ACCOUNT)}
+                />
 
+                <SidebarItem
+                    icon={"bi-handbag"}
+                    title="Purchases"
+                    onClick={() => navigate(URL_USER_PURCHASES)}
+                />
 
-                <Tintify 
-                    className={`${border ? '' : 'border-0'} text-normalize w-100 justify-content-start`} 
-                    action={() => navigate(URL_USER_ACCOUNT)}>
-                    <i className="bi bi-person fs-5 ps-0 p-2"></i>
-                    <span> Account </span>     
-                </Tintify>  
-
-                <Tintify 
-                    className={`${border ? '' : 'border-0'} text-normalize w-100 justify-content-start`} 
-                    action={() => navigate(URL_USER_PURCHASES)}>
-                    <i className="bi bi-handbag fs-5 ps-0 p-2"></i>
-                    <span> Purchases </span>     
-                </Tintify>                   
-              
-                <Tintify 
-                    className={`${border ? '' : 'border-0'} text-normalize w-100 justify-content-start`} 
-                    action={() => navigate(URL_USER_FAVORITE)}>
-                    <i className="bi bi-heart fs-5 ps-0 p-2"></i>
-                    <span> Favorites </span>     
-                </Tintify>                  
-
+                <SidebarItem
+                    icon={"bi-heart"}
+                    title="Favorites"
+                    onClick={() => navigate(URL_USER_FAVORITE)}
+                />
+                
             </ul>
 
     )
 }
-
-export default SidebarProfile;

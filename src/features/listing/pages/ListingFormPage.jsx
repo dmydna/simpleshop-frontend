@@ -1,12 +1,10 @@
 import FetchState from "@/components/common/FetchState";
-import TitleForm from "@/components/common/TitleForm";
 import MultiImageUploaderCrud from "@/features/form/components/MultiImageUploaderCrud";
 import FormBasic from "@/features/listing/components/ListingForm/FormBasic";
 import FormDetails from "@/features/listing/components/ListingForm/FormDetails";
 import FormSku from "@/features/listing/components/ListingForm/FormSku";
 import { useListingForm } from "@/features/listing/hooks/useListingForm";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import { useUrlState } from "@/hooks/useUrlState";
 import { URL_LISTING_LIST } from "@/utils/links";
 import CreateButton from "@features/listing/components/ListingForm/CreateButton";
 import DraftButton from "@features/listing/components/ListingForm/DraftButton";
@@ -18,12 +16,10 @@ import { useNavigate } from "react-router-dom";
 function ListingFormPage() {
 
     const baseHook = useListingForm()
-    const { loading, error, setError, success, setSuccess, setId, currentItem } = baseHook
+    const { loading, error, setError, success, setSuccess, setId } = baseHook
 
     const navigate = useNavigate()
     
-    const {searchParams, setSearchParams} = useUrlState()
-
     const { id } = useUrlParams()
 
     useEffect(()=>{
@@ -41,24 +37,27 @@ function ListingFormPage() {
             hook={{ loading, error, setError, success, setSuccess }} 
         >
             <>
-                <TitleForm/>
-
                 <FormBasic className={"mb-4"} baseHook={baseHook}>
-                    General
+                    <span className="mx-2">General</span>
+                    <hr className="text-secondary"/>
                 </FormBasic>
                 <FormDetails className={"mb-4"} baseHook={baseHook}>
-                    Details
+                    <span className="mx-2">Details</span>
+                    <hr className="text-secondary"/>
                 </FormDetails>
                 <FormSku className={"mb-4"} baseHook={baseHook}>
-                    Specs
+                    <span className="mx-2">Specs</span>
+                    <hr className="text-secondary"/>
                 </FormSku>
 
                 <MultiImageUploaderCrud className={"mb-4"} baseHook={baseHook}>
-                    Images
+                    <span className="mx-2">Images</span>
+                    <hr className="text-secondary"/>
                 </MultiImageUploaderCrud>    
 
 
-                <div className="d-flex mt-5 justify-content-center gap-3">
+                <hr className="text-secondary mb-0" />
+                <div className="d-flex mt-5 justify-content-center flex-wrap">
                     
                     <CreateButton      {...baseHook} />
                     <UpdateButton      {...baseHook} />

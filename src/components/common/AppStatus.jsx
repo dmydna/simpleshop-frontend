@@ -55,7 +55,7 @@ export const AppStatus = (
       )
     // 2. -- Error de carga de contenido
     if (error?.code === 'TOKEN_EXPIRED') {
-      navigate('/home?modal=expiredsession')
+      navigate(`${window.location.path}?modal=expiredsession&redirect_url=${window.location.path}`)
       return  <>{children}</>
     }
 

@@ -24,7 +24,7 @@ export default function OrderTable({ className, content }) {
                     <tbody>
                         {content?.map((item) => (
 
-                            <tr className={`onhover`}
+                            <tr className={`pointer`}
                                 style={{ overflow: "visible", height: "70px" }} key={item.id}>
                                 
                                 {/* IMAGE */}

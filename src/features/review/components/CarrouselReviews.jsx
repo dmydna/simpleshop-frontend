@@ -1,4 +1,4 @@
-import CardReview from "@/components/common/CardReviews";
+import CardReview from "@features/review/components/CardReviews";
 import CarouselItems from "@/components/common/CarrouselItems";
 
 export default function CarrouselReviews({title, size, reviews}) {

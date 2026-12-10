@@ -3,14 +3,10 @@ import InputCrudFloating from "@/features/form/components/InputCrudFloating";
 function FormProduct({ children, className, crudHook }) {
 
   return (
-    <>
-      {/* Producto */}
-
-      {children}
-
-      <>
+    <div className="mb-4">
 
         <p className='fw-medium'>General</p>
+        <hr className="text-secondary"/>
 
         <div className="d-flex gap-2 flex-column flex-lg-row">
         <InputCrudFloating
@@ -41,9 +37,8 @@ function FormProduct({ children, className, crudHook }) {
             {...crudHook}
           />
 
-      </>
+      </div>
 
-    </>
   )
 }
 export default FormProduct

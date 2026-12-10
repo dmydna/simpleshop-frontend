@@ -8,7 +8,7 @@ import Pagination from "@features/pagination/components/Pagination.jsx";
 import { ListingPlaceholder } from "@features/placeholder/ListingPlaceholder.jsx";
 
 import { Container, Row, Spinner } from "react-bootstrap";
-import ListingDetailStatus from "../components/ListingDetail/ListingDetailStatus";
+import ListingAvailabilityGate from "../components/ListingDetail/ListingDetailStatus";
 import FallbackNotSearchResults from "@features/fallback/components/FallbackNotSearchResults.jsx"
 
 import CatalogeHeader from "@features/listing/components/CatalogeHeader"
@@ -52,9 +52,9 @@ function Cataloge() {
                   {...p}
                   key={p.id}
                 > 
-                  <ListingDetailStatus 
+                  <ListingAvailabilityGate 
                     {...p}
-                    className={"p-2 text-center text-uppercase my-2"} 
+                    className={"text-center my-2 flex-fill"} 
                   >
                     
                     <AddToCartButtonToggle 
@@ -62,7 +62,7 @@ function Cataloge() {
                       variant="success" 
                       product={p} />
 
-                  </ListingDetailStatus>  
+                  </ListingAvailabilityGate>  
                 </ListingCard>
               ))}
               {!baseHook?.loading && totalElements == 0 &&

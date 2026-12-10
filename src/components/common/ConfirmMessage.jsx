@@ -23,18 +23,6 @@ export const ConfirmMessage = ({
                     </p>
 
                     <div className='mt-5 d-flex gap-3 justify-content-center'>
-                        {onAction && (
-                            <Button
-                                variant='btn-light'
-                                className="btn-sm px-2 py-2 border-secondary-subtle rounded-4 text-secondary fw-medium shadow-sm"
-                                style={{ fontSize: '0.75rem', letterSpacing: '0.05rem' }}
-                                onClick={onAction}
-
-                            >
-                                Continuar
-                                <i className='bi bi-chevron-right'></i>
-                            </Button>
-                        )}
 
                         {onClose && (
                             <Button
@@ -45,6 +33,18 @@ export const ConfirmMessage = ({
                             >
                                 Cancelar
                                 <i className='bi bi-x-lg ms-1'></i>
+                            </Button>
+                        )}
+                        {onAction && (
+                            <Button
+                                variant='btn-light'
+                                className="btn-sm px-2 py-2 border-secondary-subtle rounded-4 text-secondary fw-medium shadow-sm"
+                                style={{ fontSize: '0.75rem', letterSpacing: '0.05rem' }}
+                                onClick={onAction}
+
+                            >
+                                Continuar
+                                <i className='bi bi-chevron-right'></i>
                             </Button>
                         )}
                     </div>

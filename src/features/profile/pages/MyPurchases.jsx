@@ -1,15 +1,16 @@
 import { formatDate } from "@utils/mappers";
-import DataView from "@common/DataView";
+import DataState from "@/components/common/DataState";
 import Pagination from '@features/pagination/components/Pagination.jsx';
 import { useEffect, useMemo } from "react";
 import RemovableListItem from "@/components/common/RemovableListItem";
 import { usePurchases } from "@f/profile/hooks/usePurchases";
 import Header from "@/components/layout/Header";
 import { useUrlParams } from "@/hooks/useUrlParams";
+import PurchasesEmpty from "@/features/order/components/PurchasesEmpty";
 
 
 
-function MyPurchases() {
+export default function MyPurchases() {
 
     // TODO: refactorizar para mostrar detalles (items de cada orden) en otra vista separada.
 
@@ -58,14 +59,12 @@ function MyPurchases() {
 
 
     return (
-        <DataView
+        <DataState
             data={content}
             loading={loading}
-            emptyMessage={"No tienes compras aún"}
-            emptyIcon="bi bi-handbag"
-            emptyVariant={"success"}
             error={error}
             onRetry={refreshData}
+            emptyComponent={<PurchasesEmpty/>}
         >
             <>
                 <Header
@@ -99,8 +98,6 @@ function MyPurchases() {
                     totalPages={totalPages}
                 />
             </>
-        </DataView>    
+        </DataState>    
     )
 };
-
-export default MyPurchases;

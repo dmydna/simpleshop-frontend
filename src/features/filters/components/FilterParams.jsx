@@ -2,6 +2,7 @@ import InputSelectParam from "@features/filters/components/InputSelectParam"
 import BadgeParams from "@features/filters/components/BadgeParams"
 import { useSearchParams } from "react-router-dom";
 import { Button } from 'react-bootstrap';
+import ButtonCircle from "@/components/common/ButtonCircle";
 
 
 function FilterParams({children, close, badgeParams = false, className}){
@@ -21,9 +22,9 @@ function FilterParams({children, close, badgeParams = false, className}){
 				</p>
 				<div className='d-flex gap-3'>
 					{close && (
-						<Button style={{ lineHeight: '1.25rem' }} onClick={close} variant="light" className="p-1">
-							<i className="bi-x-lg "></i>
-						</Button>
+						<ButtonCircle className="border-0" onClick={close}>
+							<i className="bi-x-lg "/>
+						</ButtonCircle>	
 					)}
 				</div>	
 			</div>
@@ -40,9 +41,9 @@ function FilterParams({children, close, badgeParams = false, className}){
 			
 					{!close && allParams && (
 					<div className="w-100 mt-3 text-center">	
-						<small style={{ height: '30px', lineHeight: '1.25rem'}} 
+						<small style={{ lineHeight: '1.25rem'}} 
 							  className="
-							  btn bg-primary bg-opacity-10 text-primary w-100 p-1" onClick={clearParams}>
+							  btn bg-primary bg-opacity-10 text-primary w-100 p-2" onClick={clearParams}>
 							<i className="bi bi-x-circle"/>
 							<span className="mx-2">clear filters</span>
 						</small>

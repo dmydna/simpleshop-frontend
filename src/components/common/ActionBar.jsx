@@ -24,7 +24,7 @@ function ActionBar(){
           <UserDropdown />
           <div className="d-none d-md-block">
               <ProtectedAction redirect={"/cart"}>
-                <CartButton/>
+                <CartButton size={35}/>
               </ProtectedAction>
           </div>
           <Button className='d-block d-md-none' onClick={()=> setShowMenu(prev=>!prev)} variant='light'>

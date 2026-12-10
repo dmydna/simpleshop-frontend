@@ -10,6 +10,8 @@ import { useUrlState } from "@/hooks/useUrlState";
 import { URL_USER_CRUD } from "@/utils/links";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import UserDangerAction from "./UserDangerActions";
+import { modalQuery } from "@/utils/enums";
 
 
 
@@ -22,17 +24,6 @@ export default function UserActions({ close, className }) {
     const location = useLocation();
 
     const {setSearchParams} = useUrlState();
-
-    // ModalConfirm
-    const [showConfirm, setShowConfirm] = useState(false);
-    const [dataConfirm, setDataConfirm] = useState([]);
-    const [msgConfirm, setMsgConfirm ] = useState();
-
-   const handleConfirm = () => {
-       updateStatus(...dataConfirm)
-       setShowConfirm(false)
-   }
-
 
     //Params
     const { mode, id } = useUrlParams()
@@ -61,25 +52,14 @@ export default function UserActions({ close, className }) {
    }),[currentItem])
 
 
-   // ModalConfirm
-   const handleStatus = (...args) => {
-       const [id, status, ...xargs] = args;
-       if(status == "DELETED") {
-        setMsgConfirm(<MSG_USER_DELETE id={id} />)
-       }
-       setDataConfirm([...args])
-       setShowConfirm(true)    
-   }
-
    const handle = useMemo(()=> ({
         ban:     () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-create`),
         unban:   () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-update`),
         clone:   () => navigate(`${FORM_URL}?mode=create&id=${currentItem.id}`),
         edit:    () => navigate(`${FORM_URL}?mode=edit&id=${currentItem.id}`),
         summary: () => navigate(`${FORM_URL}?mode=view&id=${currentItem.id}`),
-        delete:  () => handleStatus(currentItem.id, "DELETED"),
+        delete:    () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE}   ) ),
    }),[currentItem])
-
 
 
     return (
@@ -106,7 +86,7 @@ export default function UserActions({ close, className }) {
                     </ButtonLink>
 
  
-                    <hr className="my-1"/> 
+                    <hr className="text-secondary my-1"/> 
 
                     <ButtonLink
                         visible={ id && mode  !== 'create' }
@@ -151,16 +131,8 @@ export default function UserActions({ close, className }) {
                         Delete
                     </ButtonLink>
 
-
-                    <ModalConfirm show={showConfirm} >
-                        <ConfirmMessage
-                            title={"Confirmar Accion"}
-                            message={msgConfirm}
-                            onClose={()=>setShowConfirm(false)} 
-                            onAction={()=>handleConfirm()}
-                        />
-                    </ModalConfirm>  
-
+                    <UserDangerAction />
+                    
 
             </CrudActions>
         </div>    

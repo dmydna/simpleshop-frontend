@@ -1,7 +1,7 @@
 import { Form } from "react-bootstrap";
 import userDefault from "/user-default-xs.png";
 import ImageWithFallback from "@/components/common/ImageWithFallback";
-import StatusPill from "@/components/common/StatusPill";
+import StatusBadge from "@/components/common/StatusBadge";
 import { IconTint } from "@/components/common/FloatButtonCollection";
 import FormBanTime from "./FormBanTime";
 import InputCrudFloating from "@/features/form/components/InputBaseFloating";

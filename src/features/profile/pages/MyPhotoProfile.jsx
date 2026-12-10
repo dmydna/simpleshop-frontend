@@ -6,7 +6,7 @@ import { useProfile } from "@f/profile/contexts/ProfileContext.jsx";
 import Header from '@/components/layout/Header';
 import { useUrlState } from "@/hooks/useUrlState";
 
-const MyPhotoProfile = ({ title, className }) => {
+const MyPhotoProfile = () => {
 
   const [preview, setPreview] = useState(null);
   const { setSearchParams } = useUrlState();

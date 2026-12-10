@@ -1,4 +1,4 @@
-import ButtonCrud from "@/components/common/ButtonCreate";
+import ButtonSoft from "@/components/common/ButtonSoft";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { MODE } from "@/utils/enums";
 import { ListingDraftDTO } from "@/utils/schemas";
@@ -16,11 +16,16 @@ export default function DraftButton({create, handleAction}){
     }
 
 	return (
-	    <ButtonCrud
-            icon="bi-plus"
-            title="Draft"
-            visible={mode == MODE.CREATE}
-            handle={ () =>  handleAction(handle, validation) }
-        />
+        <>
+            {mode == MODE.CREATE && 
+                <div style={{ width: '200px' }} className="m-2">
+                    <ButtonSoft onClick={() => handleAction(handle, validation)}>
+                        <i className="bi-plus" />
+                        <span className="mx-3">Save as draft</span>
+                    </ButtonSoft>
+                </div>    
+            }
+        </>
+
 	)
 }

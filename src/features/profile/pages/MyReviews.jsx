@@ -1,6 +1,6 @@
 import RemovableListItem from "@/components/common/RemovableListItem";
 import { useReview } from "@/features/review/hooks/useReview";
-import DataView from "@common/DataView";
+import DataState from "@/components/common/DataState";
 import Pagination from '@features/pagination/components/Pagination.jsx';
 import { useEffect } from "react";
 import Header from "@/components/layout/Header";
@@ -25,7 +25,7 @@ function MyReviews({ children }) {
 
     return (
 
-        <DataView
+        <DataState
             data={content}
             loading={loading}
             emptyMessage={"No tienes reseñas pendientes aún"}
@@ -54,7 +54,7 @@ function MyReviews({ children }) {
                 totalPages={totalPages}
             />
         </>
-    </DataView>
+    </DataState>
     )
 }
 

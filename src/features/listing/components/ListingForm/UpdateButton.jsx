@@ -1,12 +1,12 @@
-import ButtonCrud from "@/components/common/ButtonCreate";
+import ButtonSoft from "@/components/common/ButtonSoft";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { MODE } from "@/utils/enums";
 import { ListingDTO } from "@/utils/schemas";
 
 
-export default function UpdateButton({update, handleAction}){
+export default function UpdateButton({ update, handleAction }) {
 	
-	const validation = ListingDTO;
+    const validation = ListingDTO;
 
     const { mode } = useUrlParams();
 
@@ -14,12 +14,16 @@ export default function UpdateButton({update, handleAction}){
         await update(data.id, data, selectedFile)
     }
 
-	return (
-	    <ButtonCrud
-            icon="bi-pencil"
-            title="Save Changes"
-            visible={ mode == MODE.EDIT }
-            handle={ () => handleAction(handle, validation) }
-        />
-	)
+    return (
+        <>
+            {mode == MODE.EDIT && 
+                <div style={{ width: '200px' }} className="m-2">
+                    <ButtonSoft onClick={() => handleAction(handle, validation)}>
+                        <i className="bi-floppy" />
+                        <span className="mx-3">Save Changes</span>
+                    </ButtonSoft>
+                </div>    
+            }
+        </>
+    )
 }

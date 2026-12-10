@@ -3,14 +3,11 @@ import InputCrudFloating from "@/features/form/components/InputCrudFloating";
 function FormDimentions({ children, className, crudHook }) {
 
   return (
-    <>
-      {/* Producto */}
 
-      {children}
-
-      <>
+      <div className="mb-4">
 
        <p className='fw-medium'>Dimentions</p>
+       <hr className="text-secondary" />
 
         <div className="d-flex gap-2 flex-column flex-lg-row">
 
@@ -33,11 +30,7 @@ function FormDimentions({ children, className, crudHook }) {
 
         </div>
 
-
-
-      </>
-
-    </>
+    </div>
   )
 }
 export default FormDimentions

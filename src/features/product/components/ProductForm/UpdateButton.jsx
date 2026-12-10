@@ -1,4 +1,4 @@
-import ButtonCrud from "@/components/common/ButtonCreate";
+import ButtonSoft from "@/components/common/ButtonSoft";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { ListingDTO } from "@/utils/schemas";
 import { MODE } from "@/utils/urlConstants";
@@ -15,11 +15,15 @@ export default function UpdateButton({update, handleAction}){
     }
 
 	return (
-	    <ButtonCrud
-            icon="bi-pencil"
-            title="Save Changes"
-            visible={ mode == MODE.EDIT }
-            handle={ () => handleAction(handle, validation) }
-        />
+        <>
+            {mode == MODE.EDIT && 
+                <div style={{ width: '200px' }} className="m-2">
+                    <ButtonSoft onClick={() => handleAction(handle, validation)}>
+                        <i className="bi-floppy" />
+                        <span className="mx-3">Save Changes</span>
+                    </ButtonSoft>
+                </div>    
+            }
+        </>
 	)
 }

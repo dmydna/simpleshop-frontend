@@ -1,5 +1,8 @@
 import { Badge } from "react-bootstrap";
 
+
+// TODO[0]: icono tint
+
 export function IconTintyColor({className, ico="bi-image", variant="secondary", fs="3", size=65 }){
 	
 	return (

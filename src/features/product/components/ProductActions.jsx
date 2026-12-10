@@ -6,10 +6,13 @@ import ModalConfirm from "@/components/common/ModalConfirm";
 import { MSG_PRODUCT_INACTIVE } from "@/components/common/MsgConfirm";
 import { useProductForm } from "@/features/product/hooks/useProductForm";
 import { useUrlParams } from "@/hooks/useUrlParams";
+import { modalQuery } from "@/utils/enums";
 import { URL_PRODUCT_CRUD, URL_PRODUCT_LIST } from "@/utils/links";
-import { MODE } from "@/utils/urlConstants";
+import { MODAL, MODE } from "@/utils/urlConstants";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import ProductDangerAction from "./ProductDangerAction";
+import { useUrlState } from "@/hooks/useUrlState";
 
 
   // TODO: manejar rutas muertas de ProductList/ProductForm.
@@ -17,19 +20,13 @@ export default function ProductActions({ close, className }) {
 
 
     const crudHook = useProductForm()
-    const { setId, currentItem, setCurrentItem, success, refreshElem, updateStatus }  
-    = crudHook;
-
-    // ModalConfirm
-    const [showConfirm, setShowConfirm] = useState(false);
-    const [dataConfirm, setDataConfirm] = useState([]);
-    const [msgConfirm, setMsgConfirm ] = useState();
-
+    const { setId, currentItem, setCurrentItem, success, refreshElem } = crudHook;
+ 
     // Navigation
     const navigate = useNavigate();
 
     //Params
-    const [searchParams, setSearchParams] = useSearchParams();
+    const { setSearchParams } = useUrlState();
     const {mode, id} = useUrlParams()
 
     // URLs
@@ -47,21 +44,6 @@ export default function ProductActions({ close, className }) {
     }, [id, success])
 
 
-   // ModalConfirm
-   const handleStatus = (...args) => {
-       const [id, status, ...xargs] = args;
-       if(status == "DELETED") {
-        setMsgConfirm(<MSG_PRODUCT_INACTIVE id={id} />)
-       }
-       setDataConfirm([...args])
-       setShowConfirm(true)    
-   }
-
-   const handleConfirm = () => {
-       updateStatus(...dataConfirm)
-       setShowConfirm(false)
-   }
-
    const status = useMemo(()=> ({
         draft:    currentItem?.meta?.status == "DRAFT",
         active:   currentItem?.meta?.status == "ACTIVE",
@@ -69,12 +51,12 @@ export default function ProductActions({ close, className }) {
    }),[currentItem])
 
    const handle = useMemo(()=> ({
-        clone:   () => navigate(`${FORM_URL}?mode=create&id=${currentItem.id}`),
-        edit:    () => navigate(`${FORM_URL}?mode=edit&id=${currentItem.id}`),
-        summary: () => navigate(`${FORM_URL}?mode=view&id=${currentItem.id}`),
-        deactive:() => handleStatus(currentItem.id, "INACTIVE"),
-        activate:() => handleStatus(currentItem.id, "ACTIVE"),
-        delete:  () => handleStatus(currentItem.id, "DELETED"),
+        clone:    () => navigate(`${FORM_URL}?mode=create&id=${currentItem.id}`),
+        edit:     () => navigate(`${FORM_URL}?mode=edit&id=${currentItem.id}`),
+        summary:  () => navigate(`${FORM_URL}?mode=view&id=${currentItem.id}`),
+        deactive: () => setSearchParams(prev => ({...prev, modal: modalQuery.DEACTIVATE})),
+        activate: () => setSearchParams(prev => ({...prev, modal: modalQuery.ACTIVATE})),
+        delete:   () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE})),
    }),[currentItem])
 
 
@@ -146,16 +128,6 @@ export default function ProductActions({ close, className }) {
                         Export File
                     </ButtonLink>
 
-
-                    <ModalConfirm show={showConfirm} >
-                        <ConfirmMessage
-                            title={"Confirmar Accion"}
-                            message={msgConfirm}
-                            onClose={()=>setShowConfirm(false)} 
-                            onAction={()=>handleConfirm()}
-                        />
-                    </ModalConfirm>  
-
                     <ButtonLink
                         className={'mt-3'}
                         visible={ window.location.pathname != LIST_URL && false }
@@ -164,6 +136,8 @@ export default function ProductActions({ close, className }) {
                     >
                         Volver a lista
                     </ButtonLink>
+
+                    <ProductDangerAction />
 
             </CrudActions>
 

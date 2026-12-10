@@ -6,7 +6,7 @@ import { URL_LISTING_CRUD, URL_LISTING_LIST, URL_PRODUCT_CRUD } from "@/utils/li
 import { useEffect, useMemo } from "react";
 import {  useNavigate } from "react-router-dom";
 import HrParagraph from "@/components/common/HrParagraph";
-import ListingUpdateStatus from "./ListingUpdateStatus";
+import ListingDangerActions from "./ListingDangerActions";
 import { modalQuery, MODE } from "@/utils/enums";
 import { useUrlParams } from "@/hooks/useUrlParams";
 
@@ -90,7 +90,7 @@ export default function ListingActions({ close, className }) {
                         Change thumbnail
                     </ButtonLink>
 
-                    <hr style={{opacity: '0.2'}} className="my-1"/> 
+                    <hr className="text-secondary my-1"/> 
                     
                     <ButtonLink
                         visible={mode != MODE.CREATE}
@@ -164,7 +164,7 @@ export default function ListingActions({ close, className }) {
                         Export File
                     </ButtonLink> 
         
-                    <ListingUpdateStatus/>
+                    <ListingDangerActions/>
 
 
             </CrudActions>

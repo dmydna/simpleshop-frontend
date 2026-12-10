@@ -24,14 +24,14 @@ export default function CardEntity({
         	</div>
 
             <Card.Body className="rounded mt-2 ps-1 overflow-hidden me-3">
-                <Card.Title  className='fs-6 mb-0'>
+                <Card.Title  className='fs-6 mb-0 text-capitalize'>
                     { title || "entity" }
                 </Card.Title>
                 <Card.Text className="mb-0 d-inline-block">
                 <span style={{whiteSpace: 'nowrap', maxWidth:'100%'}} 
                     className="text-secondary mb-0 small d-inline-block text-truncate">
-                    { description || '30 (active)' }
                     { children }
+                    { description || '30 (active)' }
                 </span>
                 </Card.Text>
             </Card.Body>

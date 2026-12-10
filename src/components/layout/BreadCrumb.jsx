@@ -7,8 +7,9 @@ function BreadCrumb({ category, tags }) {
     const migasDePan = tags.length >= 2 ? tags.slice(0, 1) : tags
     const BASE_URL = '/products/filter'
     return (
-        <Breadcrumb className='small'>
+        <Breadcrumb className='small '>
             <Breadcrumb.Item
+                className='mx-2'
                 linkAs={Link} 
                 linkProps={{ to: '/' }}
             >

@@ -1,16 +1,16 @@
 import CopyButton from '@/components/common/CopyButton';
 import SortByParam from '@/components/common/SortButton';
-import StatusPill from '@/components/common/StatusPill';
+import StatusBadge from '@/components/common/StatusBadge';
 import { useListManagerSync } from '@/hooks/useListManagerSync';
 import { useUrlState } from '@/hooks/useUrlState';
-import DataView from '@common/DataView';
+import DataState from '@/components/common/DataState';
 import PlaceholderIcon from "@common/PlaceholderIcon";
 import Pagination from '@features/pagination/components/Pagination.jsx';
 import { formatDate } from "@utils/mappers";
 import React from 'react';
 import { Button, Form, Table } from 'react-bootstrap';
 import { useProduct } from '../hooks/useProduct';
-import TableView from '@/components/common/TableView';
+import ProductEmpty from './ProductEmpty';
 
 function ProductTable({ className }) {
 
@@ -33,11 +33,12 @@ function ProductTable({ className }) {
     }
 
     return (
-        <TableView
+        <DataState
             loading={loading}
             error={error}
             data={content}
             onRetry={ refreshData }
+            emptyComponent={<ProductEmpty/>}
         >
             <>
                 <div className={`${className} small w-100`}>
@@ -67,7 +68,7 @@ function ProductTable({ className }) {
                             {content?.map((item) => (
 
                                 <tr key={item.id}
-                                    className={`onhover ${item?.id === id ? 'selected' : ''}`}
+                                    className={`pointer ${item?.id === id ? 'selected' : ''}`}
                                     style={{ overflow: "visible", height: "70px" }}>
                                     {/* Selection */}
                                     <td
@@ -122,7 +123,7 @@ function ProductTable({ className }) {
 
                                     {/* Status */}
                                     <td style={{ lineHeight: '4.2', textAlign: 'start' }}  >
-                                        <StatusPill status={item?.meta?.status} />
+                                        <StatusBadge style={{lineHeight: '20px'}} status={item?.meta?.status} />
                                     </td>
 
                                     {/**Action */}
@@ -152,7 +153,7 @@ function ProductTable({ className }) {
                 />
 
             </>
-        </TableView>
+        </DataState>
     );
 }
 

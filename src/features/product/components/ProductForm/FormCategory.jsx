@@ -9,12 +9,13 @@ function FormCategory({ children, className, crudHook }) {
     const isDisabled = isFieldDisabled("category");
 
     return (
-        <>
+        <div className="mb-4">
             {/* Producto.Category */}
 
             <div className="mb-4">
 
                 <p className="fw-medium"> Category </p>
+                < hr className="text-secondary" />
 
 
                {!isDisabled && (
@@ -34,7 +35,7 @@ function FormCategory({ children, className, crudHook }) {
                 />)}
             </div>
 
-        </>
+        </div>
     )
 }
 export default FormCategory

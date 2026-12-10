@@ -1,9 +1,7 @@
-import { BASE_URL } from "@/utils/api";
 import CopyButton from "./CopyButton";
 import ModalParam, { ModalParamHeader } from "./ModalParam";
 import SocialButton from "@common/SocialButton"
 import { useParams } from "react-router-dom";
-import { modalQuery } from "@/utils/enums";
 import { buildShareLinks } from "@/utils/links";
 
 

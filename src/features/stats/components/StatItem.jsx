@@ -1,4 +1,4 @@
-import Pill from "@/components/common/Pill";
+import BadgeSoft from "@/components/common/BadgeSoft";
 
 export default function StatItem({
 	icon = "bi-image", 
@@ -33,9 +33,9 @@ export default function StatItem({
 							</p>
 						</div>
 					</span>
-					<Pill variant={"pill-" + variantStatus}>
+					<BadgeSoft variant={"pill-" + variantStatus}>
 						{status}
-					</Pill>	
+					</BadgeSoft>	
 {/*					<span className={`pill-${variantStatus}`} 
 						style={{ fontSize: "0.675em" }}>
 					</span>*/}

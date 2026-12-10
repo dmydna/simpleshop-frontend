@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Button, Form, InputGroup } from "react-bootstrap";
 import { useCart } from "@f/cart/contexts/CartContext.jsx";
 import { toast } from "react-toastify";
-import NoticeStock from "@/features/listing/components/NoticeStock";
+import StockBadge from "@/features/listing/components/StockBadge";
 import ButtonSoft from "@/components/common/ButtonSoft";
 import CartInput from "./CartInput";
 
@@ -75,7 +75,7 @@ export default function CartControl3({ producto, className, style, size = "md", 
             />
         </div>
 
-        <NoticeStock  stock={producto?.stock} />
+        <StockBadge  stock={producto?.stock} />
 
       </div>
 

@@ -2,6 +2,7 @@ import { useUrlParams } from "@/hooks/useUrlParams";
 import { useUrlState } from "@/hooks/useUrlState";
 import { createContext, useContext, useMemo } from "react";
 import { Modal } from "react-bootstrap";
+import ButtonCircle from "./ButtonCircle";
 
 
 
@@ -150,11 +151,9 @@ export const ModalParamHeader = ({ children, close=false}) => {
     return (
         <div className="d-flex align-items-center justify-content-between mb-4">
             <h1 className="fs-4 m-0">{children}</h1>
-            <span className="d-flex justify-content-center 
-                align-items-center rounded-circle bg-hover fade-hover" 
-                style={{ width: '40px', height: '40px' }}>
-              <i onClick={() => handleClose()} className="h3 bi bi-x p-0 m-0"></i>
-            </span> 
+            <ButtonCircle className="border-0" onClick={handleClose}>
+                <i className="bi-x-lg"></i>
+            </ButtonCircle>
         </div>
     )
 }

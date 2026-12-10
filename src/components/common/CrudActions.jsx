@@ -1,5 +1,6 @@
 import FetchState from "@/components/common/FetchState";
 import { Button } from "react-bootstrap";
+import ButtonCircle from "./ButtonCircle";
 
 export function CrudActions ({children , close, className, loading, error, setError, success, setSuccess}){
 	
@@ -17,9 +18,9 @@ export function CrudActions ({children , close, className, loading, error, setEr
                             <span className="m-0">Config</span>
                         </p>
                         {close && (
-                            <Button style={{ lineHeight: '1.25rem' }}  onClick={close} variant="light" className="p-1">
-                                <i className="bi-x-lg "></i>
-                            </Button>
+                            <ButtonCircle className="border-0" onClick={close}>
+                                 <i className="bi-x-lg "></i>
+                            </ButtonCircle>
                         )}
 
                     </div>
