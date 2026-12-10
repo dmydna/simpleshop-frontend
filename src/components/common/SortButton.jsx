@@ -20,11 +20,11 @@ export default function SortByParam({ children, name }) {
 
     return (
         <div onClick={handleToggle} className='d-flex pointer'>
-            <div style={{ marginTop: '-4px', height: '0px' }} className="d-flex flex-column me-2">
-                <i className={`bi bi-caret-up${isActive ? '-fill' : ''}`}></i>
+            {children}
+            <div style={{ marginTop: '-4px', height: '0px' }} className="d-flex flex-column mx-2 small">
+                <i style={{ marginBottom: '2px'}} className={`bi bi-caret-up${isActive ? '-fill' : ''}`}></i>
                 <i style={{ marginTop: '-12px' }} className={`bi bi-caret-down${!isActive ? '-fill' : ''}`}></i>
             </div>
-            {children}
         </div>
     );
 }

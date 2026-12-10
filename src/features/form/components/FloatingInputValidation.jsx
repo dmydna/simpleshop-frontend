@@ -1,3 +1,4 @@
+import { FORMATTERS } from "@/utils/string";
 import { FloatingLabel } from "react-bootstrap";
 import Form from "react-bootstrap/Form";
 // O también:
@@ -17,7 +18,29 @@ export default function FloatingInputValidation({
   errors = {},
   register,
   isDisabled = false,
+  mask,
+  setValue
 }) {
+
+    const registered = register(name);
+    const formatter = typeof mask === "function" ? mask : FORMATTERS[mask];
+
+    const handleChange = (e) => {
+        if (!formatter) {
+            registered.onChange(e);
+            return;
+        }
+
+        const formatted = formatter(e.target.value);
+        e.target.value = formatted;
+        registered.onChange(e);
+
+        if (setValue) {
+            setValue(name, formatted, { shouldValidate: true, shouldDirty: true });
+        }
+    };
+
+
   return (
     <Form.Group className="mb-3">
       <FloatingLabel
@@ -31,6 +54,7 @@ export default function FloatingInputValidation({
           placeholder={placeholder || `Ingrese ${name}`}
           // React Hook Form maneja el valor y el onChange automáticamente
           {...register(name)}
+          onChange={handleChange}
           disabled={isDisabled}
           spellCheck="false"
           style={

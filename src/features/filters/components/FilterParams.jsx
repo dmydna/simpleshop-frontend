@@ -20,12 +20,6 @@ function FilterParams({children, close, badgeParams = false, className}){
 					Filter by
 				</p>
 				<div className='d-flex gap-3'>
-					{!close && (
-					<span style={{padding: '2px 5px', height: '30px', lineHeight: '1.25rem'}} 
-						  className="btn btn-light small text-primary fw-lighter p-1" onClick={clearParams}>
-						clear
-					</span>
-				    )}
 					{close && (
 						<Button style={{ lineHeight: '1.25rem' }} onClick={close} variant="light" className="p-1">
 							<i className="bi-x-lg "></i>
@@ -38,19 +32,32 @@ function FilterParams({children, close, badgeParams = false, className}){
 			{children}
 
 
+
+
 			<div className={`my-3 ${!allParams ? '': 'border-top'}`}>
+				
 				<BadgeParams blacklist = {['page', 'modal', 'query','tableVersion']} />
+			
+					{!close && allParams && (
+					<div className="w-100 mt-3 text-center">	
+						<small style={{ height: '30px', lineHeight: '1.25rem'}} 
+							  className="
+							  btn bg-primary bg-opacity-10 text-primary w-100 p-1" onClick={clearParams}>
+							<i className="bi bi-x-circle"/>
+							<span className="mx-2">clear filters</span>
+						</small>
+					</div>	
+				    )}
+
+
 			</div>
 			
 			{close && (
 				<div className='d-flex justify-content-center gap-3'>
 					<span onClick={clearParams}
-						className="btn btn-sm  border rounded-3" >
-						<i className='bi bi-trash3 me-2'> </i>clear filters
-					</span>
-					<span onClick={close}
-						className="btn btn-sm btn-dark  border rounded-3 fw-lighter">
-						<i className='bi bi-check me-2'> </i>apply filters
+						className="btn  bg-primary bg-opacity-10  text-primary rounded-3" >
+						<i className='bi bi-x-circle me-2'> </i>
+						<span> clear filters </span>
 					</span>
 				</div>
 			)}

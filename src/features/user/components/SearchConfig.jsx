@@ -34,7 +34,7 @@ export default function SearchConfig({children, close, className}) {
 
 			<div className='d-flex justify-content-center gap-4 mt-4'>
 				<span onClick={()=>{clearParams(); close()}}
-					className="btn btn-sm border rounded-3 fw-lighter">
+					className="btn btn-sm border rounded-3">
 					<i className='bi bi-x me-2'> </i>cancelar
 				</span>
 				<span onClick={close}

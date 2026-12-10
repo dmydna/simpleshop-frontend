@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {Alert, Button, Col, Form} from "react-bootstrap";
 import {Link, useNavigate} from "react-router-dom";
 import {useForm} from "@hooks/useForm.js";
@@ -12,20 +12,23 @@ function LoginForm({ children, style, className}){
 
     const { login, loading, error,  setReset } = useAuthContext();
     const { onChange, formData} = useForm()
-
     const navigate = useNavigate();
-
     const { redirectUrl } = useUrlParams()
+
+
+    const [hidePassword, setHidePassword] = useState(true)
 
     useEffect(()=> setReset(true),[])
 
- 
     const handleSubmit = async(e) =>{
         e.preventDefault();
         await login(formData)
         navigate(redirectUrl? decodeURI(redirectUrl) : '/user')
    }
 
+   const showPassword = () => {
+        setHidePassword(prev => !prev)
+   }
 
 
     return (
@@ -43,15 +46,19 @@ function LoginForm({ children, style, className}){
                         onChange={onChange}
                     />
                 </Form.Group>
-                <Form.Group className="mb-3">
+                <Form.Group className="mb-3 position-relative w-100">
                     <Form.Label>Contraseña</Form.Label>
                     <Form.Control
-                        type="password"
+                        type={hidePassword ? "password" : "text"}
                         name="password"
                         placeholder="password"
                         value={formData.password}
                         onChange={onChange}
                     />
+                    <i 
+                     onClick={showPassword}   
+                     style={{ bottom: 7, right: 10, opacity: '.7' }}
+                     className={`pointer bi bi-eye${hidePassword? '':'-slash'} position-absolute`}/>
                 </Form.Group>
                 <div className={`${  error?.message || error?.error || "" ? 'opacity-100' : 'opacity-0'}`} >
                     <Alert variant="danger">{error?.message || error?.error || ""}</Alert>

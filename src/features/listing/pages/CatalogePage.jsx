@@ -12,8 +12,7 @@ import ListingDetailStatus from "../components/ListingDetail/ListingDetailStatus
 import FallbackNotSearchResults from "@features/fallback/components/FallbackNotSearchResults.jsx"
 
 import CatalogeHeader from "@features/listing/components/CatalogeHeader"
-import ModalParam, { ModalParamHeader } from "@/components/common/ModalParam";
-import { useEffect, useState } from "react";
+import CatalogeFilterModal from "../components/CatalogeFilterModal";
 
 
 function Cataloge() {
@@ -23,13 +22,6 @@ function Cataloge() {
 
   // Maneja los parametros de busqueda
   useListingSync({ ...baseHook });
-
-
-  const [isMd, setMd] = useState(false)
-
-  useEffect(()=>{
-    setMd(window.innerWidth < 768) 
-  },[window.innerWidth])
 
   return (
     <>
@@ -61,7 +53,7 @@ function Cataloge() {
                   key={p.id}
                 > 
                   <ListingDetailStatus 
-                    status={p.meta.status}
+                    {...p}
                     className={"p-2 text-center text-uppercase my-2"} 
                   >
                     
@@ -86,22 +78,7 @@ function Cataloge() {
               totalPages={totalPages}
             />}
 
-        <ModalParam className={"d-md-none"} size="md" param='show=filter'>
-          
-          <style>{`
-            .fade.modal-backdrop.show {display:none}
-            @media (max-width: 767.98px)  {  
-              .fade.modal-backdrop.show {
-                display: block;
-              }
-            }
-            `}</style>
-
-          <div className="p-3">
-            <ModalParamHeader x>filter</ModalParamHeader>
-            <CatalogeFilter />
-          </div>
-        </ModalParam>       
+        <CatalogeFilterModal />    
         </>
       </ListingContextLayout>
     </>

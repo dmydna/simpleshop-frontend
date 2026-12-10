@@ -34,11 +34,6 @@ export default function  ProductButtonBar({className, item}){
                 <div className='d-flex gap-2'>
                     {hide && (
                         <>
-                            {/* <IconFill
-                               className="border rounded-circle bg-wh01" 
-                               action={handleAddFavorite}
-                               icon="heart"
-                            />*/}
                             {item?.meta?.status !== "ACTIVE" && (
                                 <StatusPill status={item?.meta?.status} />
                             )}

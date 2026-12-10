@@ -82,7 +82,7 @@ export default function CartControl2({
 
 
   return (
-    <div style={style} className={`d-flex gap-2 my-2 ${className}`}>
+    <div style={style} className={`d-flex gap-2 my-1 ${className}`}>
 
       <CartInput
         disabled={disabled}

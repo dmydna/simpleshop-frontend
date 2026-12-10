@@ -11,6 +11,22 @@ export const URL_USER_LIST = `${URL_ADMIN}/user-list`
 export const URL_USER_CRUD = `${URL_ADMIN}/user-form`
 export const URL_DEV       = `${URL_ADMIN}/dev`
 
+export const FACEBOOK_SHARE_URL = (url) =>{ 
+	const encodeUrl = encodeURIComponent(url);
+	return `https://www.facebook.com/sharer/sharer.php?u=${encodeUrl}`
+}
+
+export function buildShareLinks(url, text = "") {
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(text);
+
+  return {
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    whatsapp: `https://wa.me/?text=${t ? `${t}%20` : ""}${u}`,
+    telegram: `https://t.me/share/url?url=${u}${t ? `&text=${t}` : ""}`,
+  };
+}
+
 export const URL_USER_HOME = `/user`
 export const URL_USER_FAVORITE = `${URL_USER_HOME}/favorites`
 export const URL_USER_PURCHASES = `${URL_USER_HOME}/purchases`

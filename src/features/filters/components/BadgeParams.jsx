@@ -68,7 +68,7 @@ const BadgeParams = ({ className, style, blacklist = [] }) => {
 
             {window.innerWidth < 768 && expandedParams.length > 1 &&
                 <small className="w-100">
-                    <Alert style={{maxWidth: '768px'}} className="my-2 p-2">
+                    <Alert style={{maxWidth: '768px'}} className="mb-4 p-1">
                         <i className="bi bi-check-circle" />
                         <span className="mx-3">filter applied</span>
                     </Alert>

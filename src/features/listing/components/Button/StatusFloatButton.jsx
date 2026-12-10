@@ -15,8 +15,8 @@ export default function StatusFloatButton({ item, style, className }) {
 
    const { setSearchParams } = useUrlState()
 
-   const msg_show = "producto visible"
-   const msg_hide = "producto oculto"
+   const msg_show = "Listing now visible"
+   const msg_hide = "Listing hidden"
 
    const onSuccess = (data) => {
 
