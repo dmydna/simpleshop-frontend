@@ -1,10 +1,7 @@
-import { Tintify } from "@/components/common/FloatButtonCollection";
+import ButtonCircle from "@/components/common/ButtonCircle";
 import { useUrlState } from "@/hooks/useUrlState";
-import CartClearModal from "@f/cart/components/CartClearModal.jsx";
 import MyCartTable from "@f/cart/components/MyCartTable.jsx";
-import { useState } from "react";
 import { Card } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
 
 
 export const MyCart = ({ children, className, clearCart, cartItems }) => {
@@ -25,10 +22,10 @@ export const MyCart = ({ children, className, clearCart, cartItems }) => {
                       My cart({cartItems.length})
                     </p>
 
-                    <Tintify style={{padding: "4px"}} className="rounded-circle">
+                    <ButtonCircle style={{padding: "4px"}} className="border-0 fade-hover">
                     <i onClick={ handleClear }
-                        style={{ fontSize: "xx-large" }} className="bi bi-x fade-hover"></i>
-                    </Tintify>
+                        style={{ fontSize: "xx-large" }} className="bi bi-x"></i>
+                    </ButtonCircle>
                 </div>
                 <hr />
                 <MyCartTable content={cartItems} />

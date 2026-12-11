@@ -31,7 +31,7 @@ export function PageLayout ({ children }){
 
 
 	return (
-            <Container fluid="xl" className="px-4 px-lg-5 align-self-baseline">
+            <Container fluid="xl" className="align-self-baseline">
                 <Row>
 
                     <Col lg={3} style={{ top: '60px' }}
@@ -55,7 +55,7 @@ export function PageLayout ({ children }){
                         <div className="island border rounded-4 overflow-hidden d-md-none mb-2">
                         	{cardNode}
                     	</div>
-                        <div className="island border rounded-4 overflow-hidden mx-0 mx-lg-2 h-fix-100 p-4">
+                        <div className="island border rounded-4 overflow-hidden mx-0 mx-lg-2 h-fix-100 p-3">
                             {mainContentNodes}
                         </div>
                     </Col>

@@ -1,7 +1,7 @@
-import ButtonCrud from "@/components/common/ButtonCreate";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { MODE } from "@/utils/enums";
 import { ListingDTO } from "@/utils/schemas";
+import { Button } from "react-bootstrap";
 
 
 
@@ -17,12 +17,17 @@ export default function CreateButton({create, handleAction}){
     }
 
 	return (
-	    <ButtonCrud
-            icon="bi-send"
-            title="Send"
-            variant="dark"
-            visible={ mode == MODE.CREATE }
-            handle={ () =>  handleAction(handle, validation) }
-        />
+
+        <>
+            {mode == MODE.CREATE && 
+                <div style={{ width: '200px' }} className="m-2">
+                    <Button  className="w-100" variant={"primary"} onClick={() => handleAction(handle, validation)}>
+                        <i className="bi-sticky" />
+                        <span className="mx-3">Create New</span>
+                    </Button>
+                </div>    
+            }
+        </>
+
 	)
 }

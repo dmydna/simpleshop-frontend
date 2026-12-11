@@ -8,7 +8,6 @@ import { useEffect } from "react";
 import CreateButton from "@/features/product/components/ProductForm/CreateButton";
 import UpdateButton from "@/features/product/components/ProductForm/UpdateButton";
 import FetchState from "@/components/common/FetchState";
-import TitleForm from "@/components/common/TitleForm";
 import { useUrlParams } from "@/hooks/useUrlParams";
 
 
@@ -30,7 +29,6 @@ export default function ProductFormPage(){
         <FetchState.Modal hook={{ loading, error, setError, success, setSuccess }}  >
                 
             <>    
-                <TitleForm />
 
                 <div className="mb-3">
                     
@@ -43,6 +41,8 @@ export default function ProductFormPage(){
                     <FormTags crudHook={crudHook}/>
                 </div>
 
+
+                <hr className="text-secondary" />
                 <div className="d-flex mt-5 justify-content-center gap-3">
                     <CreateButton {...crudHook} />
                     <UpdateButton {...crudHook} />

@@ -1,12 +1,9 @@
-import StatusPill from "@/components/common/StatusPill";
 import ProductButtonBar from "@/features/listing/components/ProductButtonBar";
 import { Card, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
-import CarrouselReviews from "@/features/review/components/CarrouselReviews.jsx";
+import StockBadge from "./StockBadge";
 
 function ListingCard({ children, className, cols, imgSize, ...item}){
-
-
 
     return(
         <Col className={`d-flex flex-column p-0  
@@ -55,8 +52,8 @@ function ListingCard({ children, className, cols, imgSize, ...item}){
                     {item?.discountPercentage ? item.discountPercentage + '% OFF' : ''}
                   </span>
                 </Card.Text>
-                <div className="small fw-medium text-secondary">
-                  <StatusPill status={item?.availabilityStatus} />
+                <div className="fw-medium text-secondary">
+                  <StockBadge  stock={item?.stock} />
                   {/*{item.availabilityStatus || "N/A"}*/}
                 </div>
               </Card.Body>

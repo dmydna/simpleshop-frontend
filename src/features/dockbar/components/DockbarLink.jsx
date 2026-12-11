@@ -1,4 +1,4 @@
-import { Tintify } from "@/components/common/FloatButtonCollection";
+import ButtonCircle from "@/components/common/ButtonCircle";
 import { Link } from "react-router-dom";
 
 
@@ -30,9 +30,9 @@ export default function DockbarLink({ label, icon, to, className, style, variant
     >
       <Link className="text-center text-normalize px-2 d-flex flex-column" to={to}>
 
-        <Tintify className="rounded-circle">
+        <ButtonCircle size={45} style={{padding: '10px'}} className="border-0">
           <i className={`bi ${icon} fs-4 ${classes.color}`} ></i>
-        </Tintify>  
+        </ButtonCircle>  
         <span 
           className={`${classes.color}`} 
           style={{ fontSize: fs || '.7rem' }}

@@ -1,7 +1,6 @@
 import CopyButton from '@/components/common/CopyButton';
 import SortByParam from '@/components/common/SortButton';
-import StatusPill from '@/components/common/StatusPill';
-import TableView from '@/components/common/TableView';
+import StatusBadge from '@/components/common/StatusBadge';
 import { useListManagerSync } from '@/hooks/useListManagerSync';
 import Pagination from '@/features/pagination/components/Pagination.jsx';
 import { useUrlState } from '@/hooks/useUrlState';
@@ -10,6 +9,8 @@ import { placeholderURL } from '@utils/image';
 import { formatDate } from "@utils/mappers";
 import React from 'react';
 import { Badge, Button, Form, Table } from 'react-bootstrap';
+import DataState from '@/components/common/DataState';
+import ListingEmpty from './ListingEmpty';
 
 
 const ListingTable = ({ className }) => {
@@ -23,11 +24,13 @@ const ListingTable = ({ className }) => {
     const { id } = useListManagerSync({ baseHook: baseHook })
 
     const toggleSelect = (item) => {
-        setSearchParams(prev => ({
+        setSearchParams(prev => {  
+            return {
             ...prev,
             id: id != item?.id ? item?.id : null
-        }))
-    }
+            }
+        })
+    };    
 
     const openDialogActions = (item) => {
         setSearchParams(prev => ({
@@ -39,13 +42,17 @@ const ListingTable = ({ className }) => {
 
 
     return (
-        <TableView
+        <DataState
             loading={loading}
             error={error}
             data={content}
             onRetry={ refreshData }
+            emptyComponent={<ListingEmpty />}
         >
             <>
+                <style>{`
+                .secondary td:last-child  { background-color:  #f3f3f3!important } 
+                `}</style>
                 <div className={`${className} small w-100`}>
 
                     <Table style={{ overflowX: 'auto' }} className="mb-0 w-100" striped={false} bordered={false} hover={true}>
@@ -82,10 +89,11 @@ const ListingTable = ({ className }) => {
                         <tbody>
                             {content?.map((item) => (
 
-                                <tr className={`onhover
+                                <tr className={`pointer
                                      ${item.id === id ? 'selected' : ''}
                                      ${item?.meta?.status == "INACTIVE" ? 'secondary' : ''}
                                     `}
+                                    id={item.id}
                                     key={item.id}
                                     style={{
                                         overflow: "visible",
@@ -137,7 +145,7 @@ const ListingTable = ({ className }) => {
 
                                     {/* Status */}
                                     <td style={{ lineHeight: '4.2', textAlign: 'start' }}  >
-                                        <StatusPill status={item?.meta?.status} />
+                                        <StatusBadge style={{lineHeight: '20px'}} status={item?.meta?.status} />
                                     </td>
 
                                     {/* Price */}
@@ -149,28 +157,21 @@ const ListingTable = ({ className }) => {
                                     {/* Availability */}
                                     <td style={{ lineHeight: '4.2', textAlign: 'start' }} >
 
-                                        <StatusPill status={item?.availabilityStatus} />
+                                        <StatusBadge style={{lineHeight: '20px'}} status={item?.availabilityStatus} />
 
                                     </td>
 
-                                    {/* Stock */}
-{/*                                    <td className='fw-medium' style={{ lineHeight: '4.2', textAlign: 'start' }}  >
-                                        <span class="">
-                                            <i className='bi bi-box-seam me-2 text-secondary'></i>
-                                            {item?.stock || 0}
-                                        </span>
-                                    </td>*/}
-                                    {/**Stock */}
+                                     {/* STOCK */}
                                     <td style={{ lineHeight: '4.2', textAlign: 'start' }} >
                                         <Badge className="text-white" bg={"dark"} >{item?.stock || 0}</Badge>
                                     </td>
 
                                     {/**Action */}
-                                    <td className='small d-table-cell d-md-none'
+                                    <td className='small d-table-cell d-md-none bg-gray'
                                         style={{ lineHeight: '4.2', textAlign: 'end' }}  >
                                         <Button
                                             size="sm"
-                                            variant="border-0 btn-light"
+                                            variant="border-0"
                                             onClick={() => openDialogActions(item)}
                                         >
                                             <i className="bi bi-three-dots h5"></i>
@@ -194,7 +195,7 @@ const ListingTable = ({ className }) => {
                 />
 
             </>
-        </TableView>
+        </DataState>
     );
 }
 

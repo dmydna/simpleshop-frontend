@@ -1,11 +1,12 @@
-import DataView from "@/components/common/DataView";
+import DataState from "@/components/common/DataState";
+import FavoriteEmpty from "@/features/favorite/components/FavoriteEmpty";
 import RemovableListItem from "@/components/common/RemovableListItem";
 import { useFavorite } from '@/features/favorite/hooks/useFavorite.js';
 import Pagination from '@features/pagination/components/Pagination.jsx';
 import { useEffect } from "react";
 import Header from "@/components/layout/Header";
 
-function MyFavorites({ children }) {
+function MyFavorites() {
 
     const { content, loading, currentPage, setCurrentPage, totalPages, 
     deleteFavorite, refreshData, error } = useFavorite({autofetch: true})
@@ -24,15 +25,13 @@ function MyFavorites({ children }) {
         }
     }
 
-    return (
-        <DataView
-            emptyVariant="danger"
+    return(
+        <DataState
             data={content}
             error={error}
             loading={loading}
             onRetry={refreshData}
-            emptyIcon="bi bi-heart"
-            emptyMessage={"No tienes favoritos aún"}
+            emptyComponent={<FavoriteEmpty />}
         >
             <>
                 <Header
@@ -58,7 +57,7 @@ function MyFavorites({ children }) {
                 />
 
             </>
-        </DataView>
+        </DataState>
     )
 
 }

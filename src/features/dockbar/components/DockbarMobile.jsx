@@ -58,7 +58,7 @@ export default function DockbarMobile({ onShow, expandable = true }) {
             <div className="flex-fill text-center">
                 <div className="mx-auto" style={{width: '60px'}}>   
                 <CartButton style={{padding: "10px"}}/> 
-                    <p style={{fontSize: ".700rem"}} className="m-0 text-center">cart</p>
+                <p className="mb-0" style={{fontSize:'.7rem' }}>Cart</p>
                 </div>
             </div>
 

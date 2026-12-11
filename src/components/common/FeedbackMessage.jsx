@@ -32,12 +32,8 @@ export const FeedbackMessage = ({
             <div className={`row justify-content-center align-items-center flex-fill h-100 ${ listFix ? 'min-vh-md-70' : ''} `}>
                 <div className="col-12 text-center">
                     <div className="mb-4">
-                    {/* Icono sutil */}
-                     {children?.icon ||
 
-                   // <div className="mb-3 text-secondary" style={{ opacity: 0.3 }}>
-                    //    <i className={`bi ${icon}`} style={{ fontSize: "3.5rem" }}></i> 
-                    // </div> 
+                     {children?.icon ||
                     
                      <IconTint 
                         variant={variant} 

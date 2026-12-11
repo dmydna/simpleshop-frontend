@@ -183,7 +183,7 @@ export function useAuth() {
     }
   }
 
-  const logout = () => {
+  const logout = (redirectUrl) => {
     const args = ["token", "username", "role", "expiredAt"]
     setLoading(true)
     setError(null)
@@ -193,7 +193,7 @@ export function useAuth() {
         setAuth(null);
         setLogged(false)
         removeLocalStorage(...args)
-        navigate('/login')
+        navigate(redirectUrl || '/login')
       })
       .catch((err)=> {
         setAuth(null)

@@ -2,10 +2,11 @@ import CardEntity from "@/components/common/CardEntity";
 import { useMemo, useEffect } from "react";
 import { URL_PRODUCT_LIST } from "@/utils/links";
 import { statsService } from "@/features/stats/services/statsService";
-import StatusPill from "@common/StatusPill"
+import StatusBadge from "@/components/common/StatusBadge"
 import { useAsync } from "@/hooks/useAsync";
 import { productService } from "@features/product/services/productService";
 import { useUrlParams } from "@/hooks/useUrlParams";
+import { MODE } from "@/utils/enums";
 
 export default function ProductCardEntity(){
 	
@@ -39,19 +40,26 @@ export default function ProductCardEntity(){
 
     }, [id, getstats])
 
+    const title = useMemo(()=>{
+        const entity = "Product"
+        if(mode) return `${MODE[mode.toUpperCase()]} ${entity}`
+        if(!id) return `${entity} List`
+        if(id) return `Selected ${entity}`
+        return `${entity}`
+    },[id, mode])
 
 	return (
         <CardEntity
             activeBack={mode}
             to={URL_PRODUCT_LIST}
-            title={id ? "Product": "Product List"}
+            title={title}
             ico={"bi-box-seam"}
             description={description}
             variant={"success"}
         >
             {id &&
-            <div style={{scale: '.9'}} className="d-inline-block mx-2">
-        	   <StatusPill status={getstatus?.data?.status} />
+            <div style={{scale: '.9', marginLeft: '-2px'}} className="d-inline-block">
+               <StatusBadge status={getstatus?.data?.status} />
             </div>}
         </CardEntity>
 	)

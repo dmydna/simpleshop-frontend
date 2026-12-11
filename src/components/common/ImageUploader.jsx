@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import CircleButton from '@common/CircleButton'
+import ButtonCircle from '@common/ButtonCircle'
 
 function ImageUploader({ image, setImage, setPreview, preview }) {
 
@@ -99,19 +99,19 @@ function ImageUploader({ image, setImage, setPreview, preview }) {
               alt="Vista previa"
               style={{ width: '170px', height: '170px', objectFit: 'contain' }}
             />
-            <div className="flex-column">
-                <CircleButton 
-                   className="mb-1 shadow-xs bg-white" 
+            <div className="d-flex flex-column">
+                <ButtonCircle 
+                   className="mb-1 shadow-xs bg-hover" 
                    onClick={handleRemove}
                  >
                   <i className="bi bi-x-lg text-danger" />
-                </CircleButton>  
-                <CircleButton  
+                </ButtonCircle>  
+                <ButtonCircle  
                   className="shadow-sm bg-white"
                   onClick={handleClick}
                 >
                   <i className="bi bi-pencil" />
-                </CircleButton> 
+                </ButtonCircle> 
             </div>
             </div>
             <div className="mt-3 d-none">

@@ -5,10 +5,10 @@ import BuyNowButton from "@common/BuyNowButton.jsx";
 import { useCart } from "@f/cart/contexts/CartContext.jsx";
 import { Card, InputGroup } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import ListingDetailStatus from "@/features/listing/components/ListingDetail/ListingDetailStatus"
-import Pill from "@/components/common/Pill";
+import ListingAvailabilityGate from "@/features/listing/components/ListingDetail/ListingDetailStatus"
+import BadgeSoft from "@/components/common/BadgeSoft";
 import AddToCartButtonToggle from "@/features/cart/components/AddToCartButtonToggle";
-import NoticeStock from "../NoticeStock";
+import StockBadge from "../StockBadge";
 
 
 export default function ListingBuyCard({ className, ...item }) {
@@ -40,26 +40,18 @@ export default function ListingBuyCard({ className, ...item }) {
 
       <Card.Body className="p-0">
 
-        {(!isAdmin &&
-          <p style={{overflowX: 'auto'}}  className="mb-1">
-            {/*<StatusPill icon={"bi-box-seam"} status={item.availabilityStatus} />*/}
-            <NoticeStock  stock={item?.stock} />
-            <Pill icon={"bi-truck"} 
-              className={"mx-2"} 
-              variant={"pill-primary"} 
-              children={"Free Shipping"} />
-          </p>)}
-
-        {(isAdmin &&
-          <p className="mb-1">
-          <NoticeStock  stock={item?.stock} /> 
-
-          <Pill icon={"bi-truck"}
-            className={"mx-2"}
-            variant={"pill-primary"}
-            children={"Free Shipping"} />
+          <p style={{height: '40px', marginTop: '-15px',overflowX: 'auto'}}  
+            className="mb-1 w-100 d-flex align-items-center gap-1 flex-nowrap">
+            <StockBadge  stock={item?.stock} />
+            <BadgeSoft 
+              variant={"primary"}
+              style={{minWidth: '120px'}}
+              className={"mx-2 d-inline-block"}
+              >
+              <i className="bi-truck"/>
+              <span className="ms-1 small">Free Shipping</span>
+            </BadgeSoft>
           </p>
-        )}
 
         <div className="d-flex justify-content-between w-100">
           <Card.Title>
@@ -82,7 +74,10 @@ export default function ListingBuyCard({ className, ...item }) {
       </Card.Body>
       <InputGroup className="w-100 align-items-center gap-2 flex-wrap">
 
-          <ListingDetailStatus  {...item} showNotice>
+          <ListingAvailabilityGate  
+            className={"text-center my-2 flex-fill"} 
+            {...item} 
+            showNotice>
 
               <AddToCartButtonToggle
                 className={`m-2 ${item?.meta?.status !== "ACTIVE" ? 'disabled' : ''}`} 
@@ -90,12 +85,12 @@ export default function ListingBuyCard({ className, ...item }) {
                 product={item} />
 
               <BuyNowButton
-                className={`m-0 w-100 ${item?.stock ? '': 'disabled'} p-2 fw-medium`}
+                className={`m-0 my-2 w-100 ${item?.stock ? '': 'disabled'} p-2 fw-medium`}
                 variante='primary'
                 handle={handleClick}
               />
               
-          </ListingDetailStatus>
+          </ListingAvailabilityGate>
 
       </InputGroup>
     </Card>

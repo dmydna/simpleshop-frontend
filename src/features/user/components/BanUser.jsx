@@ -8,7 +8,7 @@ import { useUrlState } from "@/hooks/useUrlState";
 import FetchState from "@/components/common/FetchState";
 import userDefault from "/user-default-xs.png";
 import ImageWithFallback from "@/components/common/ImageWithFallback";
-import StatusPill from "@/components/common/StatusPill";
+import StatusBadge from "@/components/common/StatusBadge";
 import FormCreateBan from "./FormCreateBan";
 import FormBanInfo from "./FormBanInfo";
 import { useUrlParams } from "@/hooks/useUrlParams";
@@ -100,7 +100,7 @@ function BanUser({ close }) {
                                 # {currentItem?.id}
                             </span>
                             <span className='small text-lowercase'>
-                                <StatusPill status={currentItem?.meta?.status} />
+                                <StatusBadge status={currentItem?.meta?.status} />
                             </span>
                         </div>
 

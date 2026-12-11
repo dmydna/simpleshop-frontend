@@ -1,8 +1,5 @@
-import { useState, useRef } from 'react';
 import Button from 'react-bootstrap/Button';
-import Overlay from 'react-bootstrap/Overlay';
 import Tooltip from 'react-bootstrap/Tooltip';
-import { IconTint } from "@/components/common/FloatButtonCollection";
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import { useNavigate } from "react-router-dom";
 
@@ -17,7 +14,7 @@ export default function OverlayMenu() {
           key={placement}
           placement={placement}
           overlay={
-            <Tooltip id={`tooltip-${placement}`}>
+            <Tooltip variant={"light"} id={`tooltip-${placement}`}>
               ir a <strong>historial de compras</strong>.
             </Tooltip>
           }

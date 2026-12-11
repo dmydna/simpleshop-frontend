@@ -7,6 +7,7 @@ import { createContext, useContext, useState } from "react";
 import { useNavigate } from 'react-router-dom';
 import ModalParam from '@/components/common/ModalParam';
 import { useUrlState } from "@/hooks/useUrlState";
+import { useUrlParams } from '@/hooks/useUrlParams';
 
 
 export const AuthContext = createContext(null)
@@ -14,8 +15,9 @@ export const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
 
     const navigate = useNavigate();
-    const authHook = useAuth()
-    const { setSearchParams } = useUrlState()
+    const authHook = useAuth();
+    const { setSearchParams } = useUrlState();
+    const { redirectUrl } = useUrlParams();
 
     const { logout, expiredDate } = authHook;
 
@@ -37,7 +39,9 @@ export function AuthProvider({ children }) {
                     {(close) =>
                         <div className='p-3f'>
                             <FallbackExpiredSession 
-                                handle={ () => { close(); logout(); navigate('/') }} 
+                                handle={ () => { close(); 
+                                logout(`/login?redirect_url${redirectUrl}`)
+                                ; }} 
                             />
                         </div>
                     }

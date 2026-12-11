@@ -81,7 +81,7 @@ export default function Search({float=true}){
         <Form
 /*          ref={inputRef}*/
           onSubmit={handleSubmit}
-          className={`w-100 bg-white border mx-2 rounded custom-input-group`}
+          className={`w-100 bg-white border mx-0 mx-sm-2 rounded custom-input-group`}
         >
           
           <InputGroup>

@@ -24,7 +24,7 @@ export default function MyCartTable({ className, content }) {
                     <tbody>
                         {content?.map((item) => (
 
-                            <tr className={`onhover`}
+                            <tr className={`pointer`}
                                 style={{ border: 'transparent', overflow: "visible", height: "70px" }} key={item.id}>
                                 
                                 {/* IMAGE */}

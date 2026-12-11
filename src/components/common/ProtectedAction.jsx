@@ -1,8 +1,10 @@
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
 import { useUrlState } from "@/hooks/useUrlState";
-import { URL_LOGIN, URL_CART } from "@utils/links"
+import { URL_LOGIN } from "@utils/links"
 
 
+
+// Permite ejecutar una accion siempre y cuando se este logeado
 export default function ProtectedAction({redirect, children}){
 
     const { isAuth, loading } = useAuthContext()

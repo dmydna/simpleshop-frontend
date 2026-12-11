@@ -1,4 +1,3 @@
-import ButtonCrud from "@/components/common/ButtonCreate";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { ListingDraftDTO } from "@/utils/schemas";
 import { MODE } from "@/utils/urlConstants";
@@ -15,11 +14,16 @@ export default function UpdateDraftButton({update, handleAction, currentItem}){
     }
 
 	return (
-	    <ButtonCrud
-            icon="bi-pencil"
-            title="Save Changes"
-            visible={ mode == MODE.EDIT && currentItem.status == "DRAFT" }
-            handle={ () => handleAction(handle, validation) }
-        />
+        <>
+            {mode == MODE.EDIT && currentItem.status == "DRAFT"  && 
+                <div style={{ width: '200px' }} className="m-2">
+                    <ButtonSoft onClick={() => handleAction(handle, validation)}>
+                        <i className="bi-floppy" />
+                        <span className="mx-3">Save Changes</span>
+                    </ButtonSoft>
+                </div>    
+            }
+        </>
+
 	)
 }

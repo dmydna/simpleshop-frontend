@@ -1,16 +1,14 @@
 import PlaceholderIcon from '@/components/common/PlaceholderIcon';
-import RolePill from '@/components/common/RolePill';
 import SortByParam from '@/components/common/SortButton';
-import StatusPill from '@/components/common/StatusPill';
+import StatusBadge from '@/components/common/StatusBadge';
 import { useListManagerSync } from '@/hooks/useListManagerSync';
 import Pagination from '@/features/pagination/components/Pagination.jsx';
 import { useUrlState } from '@/hooks/useUrlState';
-import DataView from '@common/DataView';
-import { pillColor } from '@utils/enums';
 import React from 'react';
 import { Button, Form, Table } from 'react-bootstrap';
 import { useUser } from '../hooks/useUser';
-import TableView from '@/components/common/TableView';
+import DataState from '@/components/common/DataState';
+import UserEmpty from './UserEmpty';
 
 
 // TODO: resolver filtro crud de usuarios
@@ -34,11 +32,12 @@ const UserTable = ({  className }) => {
     }
 
     return (
-        <TableView
+        <DataState
             loading={loading}
             error={error}
             data={content}
             onRetry={refreshData}
+            emptyComponent={<UserEmpty />}
         >
         <>
             <div className={`${className} small w-100`}>
@@ -68,12 +67,10 @@ const UserTable = ({  className }) => {
                         { content?.map((item) => (
 
 
-                                <tr className={`onhover ${item?.id === id ? 'selected' : ''}`}
+                                <tr className={`pointer ${item?.id === id ? 'selected' : ''}`}
                                     style={{ overflow: "visible", height: "70px" }} key={item.id}>
 
                                     {/* Selection */}
-
-
                                     <td
                                         onClick={() => toggleSelect(item)}
                                         className='text-secondary d-none p-0 d-md-table-cell'>
@@ -91,14 +88,9 @@ const UserTable = ({  className }) => {
 
                                     {/* Item */}
 
+                                    {/* USERNAME + PIC */}
                                     {item?.username && (
                                         <td>
-
-                                            {/*<img
-                                                style={{ objectFit: 'contain', width: '60px', height: '60px' }} // Altura fija igual al texto
-                                                className="border border-1 rounded flex-shrink-0"
-                                                src={item?.image || placeholderURL.user(item?.id) }
-                                            />*/}
                                             {item?.image ?
                                             <>
                                                 <img
@@ -121,33 +113,33 @@ const UserTable = ({  className }) => {
                                     )}
 
 
-
+                                    {/* ROLE */}
                                     <td style={{ lineHeight: '4.2', textAlign: 'start' }}  >
-                                        <StatusPill status={item?.role} />
+                                        <StatusBadge style={{lineHeight: '20px'}} status={item?.role} />
                                     </td>
 
+                                     {/* EMAIL */}
                                     <td className='fw-medium' style={{ lineHeight: '4.2', textAlign: 'start' }}  >
                                         <i className='bi bi-email'></i>
                                         {item?.email}
                                     </td>
 
-
+                                     {/* STATUS */}    
                                     <td style={{ lineHeight: '4.2', textAlign: 'start' }} >
-                                        <StatusPill status={item?.meta?.status}/ >
+                                        <StatusBadge style={{lineHeight: '20px'}} status={item?.meta?.status}/ >
                                     </td>
 
-                                        {/**Action */}
-                                        <td className='small d-table-cell d-md-none'
-                                            style={{ lineHeight: '4.2', textAlign: 'end' }}  >
-                                            <Button
-                                                variant="border-0 btn-light"
-                                                size="sm"
-                                                onClick={ () => openDialogActions(item) }
-                                            >
-                                                <i className="bi bi-three-dots h5"></i>
-                                            </Button>
-
-                                        </td>
+                                    {/** ACTION */}
+                                    <td className='small d-table-cell d-md-none'
+                                        style={{ lineHeight: '4.2', textAlign: 'end' }}  >
+                                        <Button
+                                            variant="border-0 btn-light"
+                                            size="sm"
+                                            onClick={ () => openDialogActions(item) }
+                                        >
+                                            <i className="bi bi-three-dots h5"></i>
+                                        </Button>
+                                    </td>
                                 </tr>
                             )
                         )}
@@ -163,7 +155,7 @@ const UserTable = ({  className }) => {
             />
 
         </>
-     </TableView>
+     </DataState>
     );
 }
 

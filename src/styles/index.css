@@ -23,30 +23,8 @@
 }
 
 
-/*
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
-
-* {
-    font-family: 'Poppins', sans-serif;
-}
-
-*/
-
 
 /*fix*/
-
-.react-datepicker-popper{
-    z-index: 9999!important;
-}
-
-.onhover:hover {
-    cursor: pointer;
-}
-
-
-.accordion-button{
-    background-color: transparent!important;
-}
 
 .normalize-breadcrumb a {
     text-decoration: none;
@@ -59,15 +37,21 @@
     cursor: pointer;
 }
 
+.text-warning-2 {
+    color: #856404!important;  
+}
+
+.bg-warning-2 {
+    --bs-bg-opacity: 1;
+    background-color: rgba(var(--bs-warning-rgb), var(--bs-bg-opacity)) !important;
+}
 
 
 hr { opacity: .15; }
+
 .disabled { opacity: .6}
 
-td #default-radio {
-    margin: 15px;
-}
-
+td #default-radio { margin: 15px; }
 
 
 .input-tint, .btn-input-tint {
@@ -225,9 +209,7 @@ td #default-radio {
     background-size: auto;
 }
 
-.bg-soft-primary {
-    background-color: rgba(13 110 253 / 19%) !important
-}
+
 
 .bg-full-heaven {
     background: 
@@ -238,14 +220,6 @@ td #default-radio {
     height: 100vh;
 }
 
-.bg-to-rect{
-    background-position: right;
-    background: linear-gradient(to bottom, #a2d9ff 65%, white 60%);
-}
-
-.bg-deg-rect{
-    background: linear-gradient(45deg, #a2d9ff 60%, white 60%);
-}
 
 .bg-wave-0{
     background: url('./bg-wave.svg');
@@ -346,7 +320,7 @@ td #default-radio {
                 var(--bs-backdrop-bg, #000) calc(var(--bs-backdrop-opacity, 0.5) * 100%), transparent);
     }
     
-/*    .header-search-overlay::after {
+    .header-search-overlay::after {
         content: "";
         position: absolute;
         inset: 0;
@@ -354,7 +328,7 @@ td #default-radio {
         backdrop-filter: blur(1px);
         z-index: -1;
         pointer-events: none;
-    }*/
+    }
 
 }
 
@@ -438,11 +412,6 @@ td #default-radio {
     margin-top: 12px;
 }
 
-.cardReview{
-    background: #f9f9f9;
-    border: 1px solid #eee !important;
-    border-radius: 12px;
-}
 
 .page404,
 .page403 {
@@ -470,22 +439,6 @@ td #default-radio {
 }
 
 
-.role-pill::before {
-    content: '';
-    display: inline-block;
-    width: 13px;
-    height: 13px;
-    background: green;
-    border-radius: 100%;
-    margin-right: 5px;
-}
-
-
-
-
-
-
-
 @media (max-width: 1399.98px) { /* xl */ }
 @media (max-width: 1199.98px) { /* lg */ }
 @media (max-width: 991.98px)  { /* md */ }
@@ -493,6 +446,15 @@ td #default-radio {
     .multi-col-dropdown-menu{ column-count: 2; }
 }
 @media (max-width: 575.98px)  { /* xs */ 
+
+
+/*    .px-fix-xs {
+        padding-inline: 0!important;
+    }*/
+    .container-xl {
+      padding-inline: 5pt !important;
+    }
+
 
     .bg-wave-0{
         background: url('./bg-wave-sm.svg');
@@ -508,33 +470,6 @@ td #default-radio {
 @media (min-width: 1200px) {
     .h4-5 { font-size: 1.375rem; }
 }
-
-.tail-dark-2,
-.tail-dark,
-.tail {
-  position: relative;
-  display: inline-block;
-  padding: 10px;
-  background: #f0f0f0;
-  border-radius: 5px;
-}
-
-.tail-dark::after,
-.tail::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 10px solid transparent;
-  border-right: 10px solid transparent;
-  border-top: 10px solid #f0f0f0;
-}
-
-.tail-dark { background: transparent; }
-.tail-dark::after {border-top: 10px solid #212529; bottom: 6px;}
 
 .active-fix:active p {
    color: #fff;
@@ -595,130 +530,6 @@ tr:last-child {
     border-bottom: transparent;
 }
 
-
-
-.accordion-button {
-    padding: 5px;
-}
-
-
-
-/* Pills */
-
-.pill-base {
-    padding: .0rem .5rem !important;
-    padding-bottom: .1rem !important;
-    border-radius: 0.5rem;
-    font-weight: 500 !important;
-    font-size: .80rem !important;
-    height: 1rem;
-}
-
-.pill-primary {
-    background-color: #0d6efd29;
-    color: #0d6efd;
-}
-
-.pill-secondary {
-    background-color: #6c757d29;
-    color: #6c757d;
-}
-
-.pill-success {
-    background-color: #19875429;
-    color: #198754;
-}
-
-.pill-danger {
-    background-color: #dc354529;
-    color: #dc3545;
-}
-
-
-.pill-warning {
-    background-color: #ffc10729;
-    color: #856404;
-}
-
-.pill-info {
-    background-color: #0dcaf029;
-    color: #055160;
-}
-
-.pill-light {
-    background-color: #f8f9fa29;
-    color: #6c757d;
-}
-
-.pill-dark {
-    background-color: #21252929;
-    color: #212529;
-}
-
-
-.pill-success-solid {
-    background-color: #198754;
-    color: #fff;
-}
-
-.pill-dark-solid {
-    background-color: #212529;
-    color: #fff;
-}
-
-.pill-danger-solid {
-    background-color: #dc3545;
-    color: #fff;
-}
-
-.pill-warning-solid {
-    background-color: #856404;
-    color: #fff;
-}
-
-
-.pill-primary-solid {
-    background-color: #0d6efd;
-    color: #fff;
-}
-
-
-/* Badge Tails*/
-
-.badge-tooltip {
-  position: relative;
-  background-color: white;
-  border: 1px solid #dee2e6;
-  color: black;
-  padding: 5px 10px;
-  border-radius: 5px;
-  display: inline-block;
-}
-
-.badge-tooltip::before {
-  content: '';
-  position: absolute;
-  top: 51px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 0 8px 11px 8px;
-  border-style: solid;
-  border-color: transparent transparent #dee2e6 transparent; /* color del borde */
-  z-index: 10000000;
-}
-
-/* Relleno de la cola (tapa el borde de abajo) */
-.badge-tooltip::after {
-  content: '';
-  position: absolute;
-  top: 54px;
-  left: 50%;
-  transform: translateX(-50%);
-  border-width: 0 8px 10px 8px;
-  border-style: solid;
-  border-color: transparent transparent white transparent; /* color del badge */
-  z-index: 10000000;
-}
 
 .pointer {
    cursor: pointer;
@@ -786,6 +597,7 @@ tr:last-child {
 .bg-tint{
     background-color: rgba(0, 0, 0, 0.1)!important; 
 }
+
 .bg-hover:hover { 
     background-color: rgba(0, 0, 0, 0.1)!important; 
     cursor: pointer;

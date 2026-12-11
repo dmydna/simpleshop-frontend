@@ -3,8 +3,8 @@ import { Col, Container, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
 import ListingSection from "@/features/home/components/ListingSection.jsx";
-import CardFeature from "@common/CardFeature";
-import CardPromo from "@common/CardPromo";
+import CardFeature from "@/features/home/components/CardFeature";
+import CardPromo from "@/features/home/components/CardPromo";
 import CouponModal from "@common/CouponModal";
 
 import TopCarousel from "@/features/home/components/TopCarrousel";
@@ -19,7 +19,7 @@ import Img10 from "@assets/online-store.png";
 import Img4 from '@assets/open-store.png';
 import Img5 from "@assets/purchasing.png";
 import Img3 from "@assets/snowman.png";
-import BannerAds from "@common/BannerAds";
+import BannerAds from "@features/home/components/BannerAds";
 import { FeaturesPlaceholder } from "@features/placeholder/FeaturesPlaceholder.jsx";
 import { PATHS } from "@utils/paths";
 
@@ -98,7 +98,7 @@ function HomePage() {
                         <TopSection
                             maxElems={4}
                             maxCols={4}
-                            className="mb-3 p-3f island border rounded-4"
+                            className="bg-white mb-3 p-3f island border rounded-4"
                             top="visits"
                         >
                             <p className="fs-5 fw-medium pb-0 m-0">Lo mas visto</p>

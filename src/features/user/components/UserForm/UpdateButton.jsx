@@ -1,6 +1,6 @@
-import ButtonCrud from "@/components/common/ButtonCreate";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { MODE } from "@/utils/enums";
+import { Button } from "react-bootstrap";
 
 
 
@@ -16,12 +16,15 @@ export default function UpdateButton({create, handleAction}){
     }
 
 	return (
-	    <ButtonCrud
-            icon="bi-send"
-            title="Save Changes"
-            variant="dark"
-            visible={ mode == MODE.EDIT }
-            handle={ () =>  handleAction(handle, validation) }
-        />
+        <>
+            { mode == MODE.EDIT &&
+                <div style={{ width: '200px' }} className="m-2">
+                    <Button variant="primary" onClick={() => handleAction(handle, validation)}>
+                        <i className="bi-floppy" />
+                        <span className="mx-3">Save Changes</span>
+                    </Button>
+                </div>    
+            }
+        </>
 	)
 }

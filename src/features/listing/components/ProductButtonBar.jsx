@@ -1,5 +1,5 @@
 import { IconTint } from "@/components/common/FloatButtonCollection";
-import StatusPill from "@/components/common/StatusPill";
+import StatusBadge from "@/components/common/StatusBadge";
 import DeleteFloatButton from "@/features/listing/components/Button/DeleteFloatButton";
 import EditFloatButton from "@/features/listing/components/Button/EditFloatButton";
 import StatusFloatButton from "@/features/listing/components/Button/StatusFloatButton";
@@ -35,7 +35,7 @@ export default function  ProductButtonBar({className, item}){
                     {hide && (
                         <>
                             {item?.meta?.status !== "ACTIVE" && (
-                                <StatusPill status={item?.meta?.status} />
+                                <StatusBadge className="my-1 small" status={item?.meta?.status} />
                             )}
 
                         </>

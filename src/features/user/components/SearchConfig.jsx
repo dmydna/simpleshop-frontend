@@ -1,3 +1,4 @@
+import ButtonCircle from "@/components/common/ButtonCircle";
 import SelectParams from "@/features/filters/components/SelectParams";
 import { useUrlState } from "@/hooks/useUrlState";
 import { Button } from "react-bootstrap";
@@ -22,9 +23,9 @@ export default function SearchConfig({children, close, className}) {
 				</p>
 				<div className='d-flex gap-3'>
 					{close && (
-						<Button style={{ lineHeight: '1.25rem' }} onClick={close} variant="light" className="p-1">
-							<i className="bi-x-lg "></i>
-						</Button>
+						<ButtonCircle className="border-0" onClick={close}>
+							<i className="bi-x-lg "/>
+						</ButtonCircle>	
 					)}
 				</div>
 			</div>

@@ -3,7 +3,6 @@ import FormBasic from "@/features/user/components/UserForm/FormBasic";
 import { useUserForm } from "@/features/user/hooks/useUserForm";
 import { useEffect } from "react";
 import FetchState from "@/components/common/FetchState";
-import TitleForm from "@/components/common/TitleForm";
 import CreateButton from "@/features/listing/components/ListingForm/CreateButton";
 import UpdateButton from "@/features/listing/components/ListingForm/UpdateButton";
 import FormUserImage from "../components/UserForm/FormUserImage";
@@ -26,20 +25,22 @@ export default function UserFormPage() {
         >
             <>
 
-                <TitleForm />
-
                 <FormBasic className={"mb-2"} crudHook={crudHook} >
                     User Information
+                    <hr className="text-secondary" />
                 </FormBasic>
             
                 <FormAccount className={"mb-4"} crudHook={crudHook} >
                     Personal Information
+                    <hr className="text-secondary" />
                 </FormAccount>
             
                 <FormUserImage  crudHook={crudHook}>
                     User Image
+                    <hr className="text-secondary" />
                 </FormUserImage>
 
+                <hr className="text-secondary" />
                 <div className="d-flex mt-5 justify-content-center gap-3">
                     <CreateButton {...crudHook} />
                     <UpdateButton {...crudHook} />
