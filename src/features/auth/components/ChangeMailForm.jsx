@@ -1,34 +1,26 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Alert, Button, Col, Form } from "react-bootstrap";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useForm } from "@/hooks/useForm.js";
 import { useAuthContext } from "@f/auth/contexts/AuthContext.jsx";
 import FetchState from "@/components/common/FetchState";
-import ProtectedRoute from "@/components/common/ProtectedRoute";
 import { URL_USER_HOME } from "@/utils/links";
-import PublicRoute from "@/components/common/PublicRoute";
-
+import { useUrlState } from "@/hooks/useUrlState";
+// import { success } from "zod";
 
 function ChangeMailForm({ children, style, className }) {
 
-    const { loading, error, changeEmail, setReset, fetchStatus } = useAuthContext();
+    const { loading, error, changeEmail, fetchStatus } = useAuthContext();
     const { onChange, formData } = useForm()
 
- 
-    useEffect(()=>{
-        setReset(true)
-    },[])
-
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        await changeEmail(formData)
+        changeEmail(formData)
     };
 
     return (
-        <PublicRoute>
             <Col className={`${className} mx-auto`} style={style}>
             <FetchState 
-                to={URL_USER_HOME}
                 hook={fetchStatus} >
                 {children}
                 <Form onSubmit={handleSubmit}>
@@ -81,7 +73,6 @@ function ChangeMailForm({ children, style, className }) {
                 </Form>
             </FetchState>
             </Col>
-        </PublicRoute>
     )
 
 

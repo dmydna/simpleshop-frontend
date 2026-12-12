@@ -35,7 +35,8 @@ export const useUrlParams = () => {
       tableVersion: get(URL_PARAMS.TABLE_VERSION),
       redirectUrl: get(URL_PARAMS.REDIRECT_URL),
       tags: get(URL_PARAMS.TAGS),
-      viewport: get(URL_PARAMS.VIEWPORT) 
+      viewport: get(URL_PARAMS.VIEWPORT), 
+      source: get(URL_PARAMS.SOURCE)
     };
   }, [searchParams]);
 };

@@ -1,5 +1,4 @@
-import { Container, Row } from "react-bootstrap";
-import React, { useEffect } from "react";
+import React from "react";
 
 import LoginForm from "@f/auth/components/LoginForm.jsx";
 import PageFormLayout from "@/components/layout/PageFormLayout";

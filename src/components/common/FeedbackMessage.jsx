@@ -1,6 +1,8 @@
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
 import FeedbackError from "@common/FeedbackError"
 import { IconTint, IconTintyColor } from "./IconTintyColor";
+import { useUrlParams } from "@/hooks/useUrlParams";
+import {  useNavigate } from "react-router-dom";
 
 
 export const FeedbackMessage = ({
@@ -20,12 +22,21 @@ export const FeedbackMessage = ({
 
 
     const {isAdmin} = useAuthContext()
+    const { redirectUrl, source } = useUrlParams()
+    const navigate = useNavigate()
 
     const detailedMessage = error?.message || error?.error || "Ocurrió un error desconocido.";
     const genericMessage = "Hubo un error al procesar la solicitud. Intente nuevamente.";
     
     const displayMessage = isAdmin ? detailedMessage : genericMessage;
     const hasDetails = isAdmin && detailedMessage !== genericMessage;
+
+    const handleAction = (onAction, redirectUrl, source) => {
+        if(typeof onAction == 'function'){ onAction();}
+        if(error) return; // solo redirije si no hay error!
+        if(redirectUrl){navigate(redirectUrl); return}
+        if(source){navigate(source);}
+    }
 
     return (
         <div style={{maxWidth: '600px'}} className={`d-block mx-3 mx-md-auto my-auto h-100`}>
@@ -56,11 +67,11 @@ export const FeedbackMessage = ({
                         />
                     )}
                     {/* Botón condicional (solo aparece si hay una acción) */}
-                    {onAction && (
+                    {(onAction || redirectUrl || source) && (
                         <button
                             className="btn btn-sm btn-light px-4 py-2 border-secondary-subtle fw-medium shadow-sm"
                             style={{ fontSize: '0.55rem', letterSpacing: '0.05rem', borderRadius: '20px' }}
-                            onClick={onAction}
+                            onClick={() => handleAction(onAction, redirectUrl, source)}
                         >
                             {actionLabel?.toUpperCase()}
                         </button>

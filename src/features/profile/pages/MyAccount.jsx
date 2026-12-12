@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
-import { useProfile } from "@f/profile/contexts/ProfileContext";
 import { URL_CHANGE_MAIL, URL_CHANGE_PASSWORD, URL_USER_PICTURE, URL_VERIFY_ACCOUNT } from "@/utils/links";
 import ArrowLink from "@/components/common/ArrowLink";
 import Header from "@/components/layout/Header";
+import { useProfile } from "../hooks/useProfile";
 
 
 function MyAccount({ children }) {
@@ -23,29 +23,29 @@ function MyAccount({ children }) {
         <div className="">
 
             <Header
-                title="Cuenta"
-                subtitle="Aquí puedes gestionar todo lo relacionado con tu cuenta."
+                title="Account"
+                subtitle="Here you can manage everything related to your account."
             />
 
 
             <ArrowLink to={URL_USER_PICTURE}>
-               Cambiar imagen de perfil
+               Change profile image 
             </ArrowLink>  
 
-            <ArrowLink to={URL_VERIFY_ACCOUNT}>
-               Proteger cuenta
-            </ArrowLink>  
-
-            <ArrowLink to={URL_CHANGE_PASSWORD}>
-               Cambiar mi contraseña
+            <ArrowLink to={`${URL_CHANGE_PASSWORD}?source=${window.location.pathname}`}>
+               Change password
             </ArrowLink> 
            
-            <ArrowLink to={URL_CHANGE_MAIL}>
-               Cambiar correo electronico
+            <ArrowLink to={`${URL_CHANGE_MAIL}?source=${window.location.pathname}`}>
+               Change email
+            </ArrowLink> 
+
+           <ArrowLink to={'#'}>
+               Help & Technical assistance 
             </ArrowLink> 
 
             <ArrowLink variant="danger" to={'#'}>
-               Eliminar mi cuenta
+               Delete account
             </ArrowLink> 
 
 

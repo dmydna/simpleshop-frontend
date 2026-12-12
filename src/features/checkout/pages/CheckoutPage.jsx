@@ -5,7 +5,6 @@ import { useValidationForm } from "@/features/form/hooks/useValidationForm";
 import { MyOrderDetail } from "@/features/order/components/MyOrderDetail";
 import { useOrder } from "@/features/order/hooks/useOrder";
 import FetchStateCart from "@/features/order/layout/FetchStateCart";
-import { useProfile } from "@/features/profile/contexts/ProfileContext";
 import { PurchaseLayout } from "@/features/purchase/layout/PurchaseLayout";
 import { useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
@@ -13,6 +12,7 @@ import CheckoutAction from "../components/CheckoutAction";
 import ModalParam from "@/components/common/ModalParam";
 import CancelOrderModal from "@/features/order/components/CancelOrderModal";
 import { useUrlParams } from "@/hooks/useUrlParams";
+import { useProfile } from "@/features/profile/hooks/useProfile";
 
 
 export default function CheckoutPage() {

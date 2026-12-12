@@ -1,23 +1,32 @@
 import ImgAction from "@/components/common/ImgAction";
 import OffCanvasToggle from "@/components/common/OffCanvasToggle";
-import { useProfile } from "@features/profile/contexts/ProfileContext.jsx";
 import { Card } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import userDefaultXL from "/user-default-xl.png";
 import StatusBadge from "@/components/common/StatusBadge";
+import { useProfile } from "../hooks/useProfile";
+import { useEffect } from "react";
+import { useUrlParams } from "@/hooks/useUrlParams";
+
+
+export const baseImg = {
+    dimension: "150x150",
+    icon:"bi-person-fill",
+    background: ".celeste",
+    fontSize: "70",
+    textColor: "fff"
+}
+
 
 function CardProfile({ name, image, children, className, imgSize }) {
 
-    const { profile, fetchData } = useProfile()
+    const { profile,fetchData } = useProfile()
     const navigate = useNavigate()
+    const { pageVersion } = useUrlParams()
 
-    const baseImg = {
-        dimension: "150x150",
-        icon:"bi-person-fill",
-        background: ".celeste",
-        fontSize: "70",
-        textColor: "fff"
-    }
+    useEffect(()=>{
+        fetchData()
+    },[pageVersion])
 
     return (
         <Card  className={`p-0 border-0 text-start flex-row`}>

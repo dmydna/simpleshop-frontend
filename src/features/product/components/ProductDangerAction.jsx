@@ -9,13 +9,25 @@ import { useUrlParams } from "@/hooks/useUrlParams"
 import { productService } from "../services/productService"
 
 
+const Message = ({id, url}) => {
+	const action = {delete: "eliminacion"}
+	return (
+		<div style={{fontSize: '14px'}} className="p-1">
+			<p className="mb-0">Esta accion es <b>permanente</b>.</p>
+			<span>Desea continuar con la       <b> {action[url]} </b>
+			 del producto <b>#{id} </b></span>?
+		</div>
+	)   
+}
+
+const options = {
+	onSuccess: () => toast.success("Exito en la operacion!"),
+	onError: () => toast.warning("Hubo un Error")
+}
+
+
 export default function ProductDangerAction(){
 	
-	const options = {
-		onSuccess: () => toast.success("Exito en la operacion!"),
-		onError: () => toast.warning("Hubo un Error")
-	}
-
 	const updateStatus = useAsync(productService.updateStatus, options)
 
 	const { id, modal } = useUrlParams();
@@ -36,20 +48,6 @@ export default function ProductDangerAction(){
 		setSearchParams(prev => ({ ...prev, modal: null }))
 	} 
 
-	const message = useMemo(() => {
-		const action = { 
-			delete: "eliminacion", 
-		}
-		return (
-			<div style={{fontSize: '14px'}} className="p-1">
-				<p className="mb-0">Esta accion es <b>permanente</b>.</p>
-				<span>Desea continuar con la       <b> {action[modal]} </b>
-				 del producto <b>#{id} </b></span>?
-			</div>
-		)   
-	}, [id, modal])
-
-
 	return (
 		<>	
 			<ModalParam param={"modal=delete"}>
@@ -64,7 +62,7 @@ export default function ProductDangerAction(){
 					<div className="p-2 small">
 						<ConfirmMessage 
 							title={"Confirmacion Requerida"}
-							message={message}
+							message={<Message id={id} url={modal} />}
 							onClose={onClose} 
 							onAction={() => onAction()}
 						/>

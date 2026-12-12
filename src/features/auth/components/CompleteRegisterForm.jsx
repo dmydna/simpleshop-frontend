@@ -1,23 +1,20 @@
 
-import FetchStateToast from "@/components/common/FetchStateToast";
+import FetchState from "@/components/common/FetchState";
 import PublicRoute from "@/components/common/PublicRoute";
 import FormProfile from "@/features/profile/components/FormProfile";
+import { useProfile } from "@/features/profile/hooks/useProfile";
 import { UpdateProfileDTO } from "@/utils/schemas";
-import { useProfile } from "@features/profile/contexts/ProfileContext.jsx";
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect } from 'react';
 import { Button, Col } from "react-bootstrap";
 import { useForm } from 'react-hook-form';
-import { useNavigate } from "react-router-dom";
 
 
 function CompleteRegisterForm({ children, className, style }) {
 
-    const navigate = useNavigate();
+    const { profile, updatePerfil, loading, setError, error, success, setSuccess, fetchData  } = useProfile()
 
-    const { profile, updatePerfil, loading, setError, error, success, setSuccess } = useProfile()
-
-    const { reset, register, handleSubmit, formState: { errors } } 
+    const { register, reset, handleSubmit, formState: { errors } } 
         = useForm({ 
             resolver: zodResolver(UpdateProfileDTO), 
             defaultValues: profile,
@@ -25,23 +22,25 @@ function CompleteRegisterForm({ children, className, style }) {
             // reValidateMode: 'onChange'
         });
 
+
+    useEffect(()=>{
+        fetchData()
+    },[])
+
     useEffect(() => {
-        // setea valores iniciales
-        reset(profile)
-    }, [profile])
+        if (profile) reset({ ...profile})
+    }, [profile, reset]);
 
     const onSubmit = async (data) => {
-        console.log(data)
         await updatePerfil(data)
     };
-
 
     return (
         
         <PublicRoute>
             <Col className={`${className} mx-auto`} style={{ ...style, minHeight: '400px' }}>
 
-                <FetchStateToast
+                <FetchState
                     hook={{ loading, error, setError, success, setSuccess }}
                 >
                     <>
@@ -62,7 +61,7 @@ function CompleteRegisterForm({ children, className, style }) {
                             Actualizar
                         </Button>
                     </>    
-                </FetchStateToast>
+                </FetchState>
 
             </Col>
         </PublicRoute>

@@ -9,9 +9,11 @@ export default function FormProfile({children, className="", id, formHook, submi
 	return (
 		<Form className={className} id={id} onSubmit={submit} >
 
+			<div className="d-flex gap-0 gap-md-3 flex-wrap flex-md-nowrap mb-0">
 			<InputFloating
 				placeholder="Ingrese Nombre"
 				type="text"
+				className={'mb-0 w-100'}
 				name="firstName"
 				register={register}
 				errors={errors}
@@ -21,7 +23,19 @@ export default function FormProfile({children, className="", id, formHook, submi
 			<InputFloating
 				placeholder="Ingrese Apellido"
 				type="text"
+				className={'mb-0 w-100'}
 				name="lastName"
+				register={register}
+				errors={errors}
+				disabled={loading}
+			/>
+			</div>
+
+
+			<InputFloating
+				placeholder="Ingrese Email"
+				type="email"
+				name="email"
 				register={register}
 				errors={errors}
 				disabled={loading}

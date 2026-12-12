@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Alert, Button, Col, Form } from "react-bootstrap";
 import {Link, useNavigate} from "react-router-dom";
 import {useForm} from "@hooks/useForm.js";
@@ -10,21 +10,21 @@ import { URL_VERIFY_ACCOUNT } from "@/utils/links";
 function RegisterForm({ children, style, className}){
 
     const navigate = useNavigate();
-    const [ registerSuccess,  setRegisterSuccess ] = useState(null);
-    const { login, loading, error,  register } = useAuthContext();
+    const { loading, error, setReset, success, register } = useAuthContext();
     const { onChange, formData} = useForm()
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         await register(formData)
-        setRegisterSuccess(true);
-        navigate(URL_VERIFY_ACCOUNT);
-
     }
 
+    useEffect(()=> setReset(true),[])
+
     useEffect(()=>{
-        if(error){setRegisterSuccess(false)}
-    },[error])
+        if(success){
+            navigate(`${URL_VERIFY_ACCOUNT}?redirect_url=/user`);   
+        }    
+    },[error, navigate, success])
 
 
     return (
@@ -67,9 +67,11 @@ function RegisterForm({ children, style, className}){
                         onChange={onChange}
                     />
                 </Form.Group>
-               {!registerSuccess && (
+
+
+               {error && (
                 <div className={`${error ? 'opacity-100' : 'opacity-0'}`} >
-                    <Alert variant="danger">{error}</Alert>
+                    <Alert variant="danger">{error?.message}</Alert>
                 </div>
                 )}
 
@@ -86,6 +88,7 @@ function RegisterForm({ children, style, className}){
                      Registrar
                   </Button> 
                  }
+
 
                 <div className="d-flex justify-content-center m-2">
                     <p className="me-2">¿Ya tienes una cuenta?</p>

@@ -9,6 +9,24 @@ import { toast } from "react-toastify";
 import { useUrlParams } from "@/hooks/useUrlParams"
 
 
+const Message = ({id, url}) => {
+
+	const state = { 
+		delete:     ["eliminacion", "permanente"],
+		deactivate: ["deshabilitacion", "temporal" ],
+		activate:   ["activacion" , "temporal"]
+	}
+
+	return (
+		<div style={{fontSize: '14px', lineHeight: '20px'}} className="p-1">
+			<p className="mb-0">Esta accion es <b>{state[url][1]} </b>.</p>
+			<span>Desea continuar con la <b> {state[url][0]} </b>
+			 del producto <b>#{id} </b></span>?
+		</div>
+	)   
+}
+
+
 export default function ListingDangerActions() {
 
 	const options = {
@@ -37,18 +55,6 @@ export default function ListingDangerActions() {
 		setSearchParams(prev => ({ ...prev, modal: null }))
 	} 
 
-	const message = useMemo(() => {
-		const action = { 
-			delete:     "eliminar", 
-			deactivate: "pausar", 
-			activate:   "activar" 
-		}
-		return <>
-			<span>Se procedera a <i><b>{action[modal]}</b>
-			</i> la publicacion <b>#{id} </b></span>
-			<span>.Desea continuar con la operacion?</span>
-		</>   
-	}, [id, modal])
 
 	return (
 		<>	
@@ -64,7 +70,7 @@ export default function ListingDangerActions() {
 					<div className="p-2 small">
 						<ConfirmMessage 
 							title={"Confirmacion Requerida"}
-							message={message}
+							message={<Message id={id} url={modal} />}
 							onClose={onClose} 
 							onAction={() => onAction()}
 						/>

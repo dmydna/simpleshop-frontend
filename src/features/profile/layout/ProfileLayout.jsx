@@ -3,9 +3,9 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
 import CardProfile from "@f/profile/components/CardProfile";
 import SidebarProfile from "@f/profile/components/SidebarProfile";
-import { useProfile } from "@f/profile/contexts/ProfileContext";
-import { Col, Container, Row } from "react-bootstrap";
 import { Outlet } from 'react-router-dom';
+import { useProfile } from "../hooks/useProfile";
+import VerifiedProfile from "../components/VerifiedProfile";
 
 
 
@@ -20,8 +20,6 @@ const ProfileLayout = () => {
 
     return (
         <PageLayout>
-            
-
             {/** -- CARD --- */}
             <PageLayout.Card>
                 <CardProfile name={user} />

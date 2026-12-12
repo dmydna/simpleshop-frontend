@@ -14,7 +14,6 @@ export const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
 
-    const navigate = useNavigate();
     const authHook = useAuth();
     const { setSearchParams } = useUrlState();
     const { redirectUrl } = useUrlParams();

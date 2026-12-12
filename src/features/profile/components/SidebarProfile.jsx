@@ -9,12 +9,12 @@ import {
 
 
 
-export const SidebarItem = ({handle, icon, title}) => {
+export const SidebarItem = ({onClick, icon, title}) => {
 
     return (
         <div
             className={`bg-hover px-2 py-1 rounded-2 w-100`} 
-            onClick={handle}>
+            onClick={onClick}>
             <i className={`bi ${icon} fs-5 ps-0 p-2`} />
             <span> {title} </span>     
         </div>  
