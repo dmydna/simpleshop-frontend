@@ -3,7 +3,7 @@ import FallbackSuccess from "@/features/fallback/components/FallbackSuccess";
 import PageLoading from "@/features/fallback/pages/PageLoading";
 import FetchStateModal from "@common/FetchStateModal";
 import FetchStateToast from "@common/FetchStateToast";
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from "react-router-dom";
 
 /**
@@ -23,15 +23,15 @@ import { useNavigate } from "react-router-dom";
  *
  * @returns {React.ReactElement} El componente renderizado.
  */
-function FetchState({ children, hook, to }) {
+function FetchState({ children, hook }) {
     
     const { loading, error, setError, success, setSuccess } = hook;
     const navigate = useNavigate();
 
-    useEffect(()=>{
+/*    useEffect(()=>{
         setSuccess(false);
         setError(null);
-    },[])
+    },[])*/
 
 
     if(loading) {return <PageLoading />};
@@ -42,19 +42,10 @@ function FetchState({ children, hook, to }) {
     }
     
     if(error)   {
-        return (
-            <FallbackError error={error}  handle={() => setError(null)} />
-        )
+        return (<FallbackError error={error}  handle={() => setError(null)} />)
     }
     if(success) {
-        return (
-            <FallbackSuccess handle={() =>{
-                if(to){navigate(to)}
-                setSuccess(null)
-              } 
-           } />
-        )
-
+        return (<FallbackSuccess handle={() => setSuccess(null)}/>) 
     }
 
     return <>{children}</>;

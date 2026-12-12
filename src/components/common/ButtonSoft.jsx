@@ -4,12 +4,16 @@ export default function ButtonSoft({
 	children, 
 	onClick=()=>{}, 
 	variant="primary",
+  form,
 	disabled=false, 
-	style={}}
-){
+	style={},
+  type
+}){
 
 	return(
       <Button
+        type={type}
+        form={form}
         disabled={disabled}
         style={style}
         className={`p-2 w-100 

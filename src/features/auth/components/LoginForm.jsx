@@ -8,6 +8,7 @@ import PublicRoute from "@/components/common/PublicRoute";
 import { useUrlParams } from "@/hooks/useUrlParams";
 
 
+
 function LoginForm({ children, style, className}){
 
     const { login, loading, error,  setReset } = useAuthContext();
@@ -20,10 +21,11 @@ function LoginForm({ children, style, className}){
 
     useEffect(()=> setReset(true),[])
 
-    const handleSubmit = async(e) =>{
+    const handleSubmit = (e) =>{
         e.preventDefault();
-        await login(formData)
-        navigate(redirectUrl? decodeURI(redirectUrl) : '/user')
+        login(formData)
+          .then(() => { navigate(redirectUrl? decodeURI(redirectUrl) : '/user')})
+          .catch();    
    }
 
    const showPassword = () => {

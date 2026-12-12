@@ -1,9 +1,7 @@
 import nprogress from "nprogress";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { authService } from "@f/auth/services/authService.js";
-import { userService } from "@/features/user/service/userService.js";
 import { useNavigate } from "react-router-dom";
-import { useUrlState } from "@/hooks/useUrlState.js";
 import { useFetch } from "@/hooks/useFetch";
 
 
@@ -20,18 +18,32 @@ export function useAuth() {
   const [auth, setAuth] = useState(null) // @ex [user, setUser] 
 
   useEffect(() => {
-    authService.getMe()
-      .then(response => {
-        setAuth(response) // @ deprecado
-        setLocalStorage({...response})
-      })
-      .catch(() => setAuth(null)) // Si responde 401, no está autenticado
-      .finally(() => setLoading(false));
+    isAuth()
   },[]);
 
-  const isAuth = useMemo(() => {
-    return auth ? true : false
-  }, [auth])
+  
+  const isAuth = useCallback(() => {
+      if (auth) {
+          setLoading(false);
+          return;
+      }
+  
+      setLoading(true);
+      setError(null);
+      authService
+          .getMe()
+          .then((response) => {setAuth(response);})
+          .catch((err) => {
+              setAuth(null);
+              if (err?.status !== 401) {
+                  setError(err);
+              }
+          })
+          .finally(() => {
+              setLoading(false);
+          });
+  }, [auth]);
+  
 
   const isAdmin = useMemo(() => {
     return auth?.role == 'ADMIN' ? true : false
@@ -73,7 +85,6 @@ export function useAuth() {
   }, [localStorage]);
 
 
-  // DONE: implementar changePassword
   const changePassword = async (passwData) => {
     nprogress.start();
     setLoading(true)
@@ -167,16 +178,18 @@ export function useAuth() {
   const register = async (userData) => {
     nprogress.start();
     setLoading(true)
+    setSuccess(false)
     setError(null)
     try {
       // registrar API (logea si es correcto)
       await authService.register(userData);
       // login Frontend
       await authentication()
+      setSuccess(true)
     } catch (err) {
       console.error("Error de carga de API", err);
       setError(err)
-      throw err;
+/*      throw err;*/
     } finally {
       setLoading(false)
       nprogress.done();
@@ -204,6 +217,7 @@ export function useAuth() {
   };
 
   return ({ 
+    setLoading,
     isAdmin, 
     expiredDate,
     isAuth,

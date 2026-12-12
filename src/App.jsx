@@ -60,6 +60,8 @@ import ProductListPage from "@/features/product/pages/ProductListPage";
 import UserLayout from "@/features/user/layout/UserLayout";
 import UserFormPage from "@/features/user/page/UserFormPage";
 import UserListPage from "@/features/user/page/UserListPage";
+import VerifiedProfile from "./features/profile/components/VerifiedProfile";
+import GuestRoute from "./components/common/GuestRoute";
 
 
 // DONE: update listing
@@ -85,10 +87,26 @@ function App() {
 
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/change-password" element={<ChangePassword />} />
-            <Route path="/change-email" element={<ChangeMail />} />
+            <Route path="/login" element={
+              <GuestRoute>
+                <Login />
+              </GuestRoute>
+            } />
+            <Route path="/register" element={
+              <GuestRoute>
+                <Register />
+              </GuestRoute>
+            } />
+            <Route path="/change-password" element={
+              <ProtectedRoute>
+                <ChangePassword />
+              </ProtectedRoute>
+            } />
+            <Route path="/change-email" element={
+              <ProtectedRoute>
+                <ChangeMail />
+              </ProtectedRoute>
+            } />
             <Route path="/home" element={<HomePage />} />
             <Route path="/order/:hash"  element={
             <ProtectedRoute>
@@ -97,9 +115,11 @@ function App() {
             } />
             <Route path="/contact" element={<Contact />} />
             <Route path="/complete-registration" element={
-              <ProfileProvider>
-                <CompleteRegister />
-              </ProfileProvider>
+              <ProtectedRoute>
+                <ProfileProvider>
+                  <CompleteRegister />
+                </ProfileProvider>
+              </ProtectedRoute>
             }></Route>
             <Route path="/test/uploader" element={<DemoUploader />} />
             <Route path="/faqs" element={<PageWip />} />
@@ -117,9 +137,9 @@ function App() {
             <Route path="/user" element={
               <ProtectedRoute>
                 <UserProvider>
-                  <ProfileProvider>
+                   <VerifiedProfile>
                     <ProfileLayout />
-                  </ProfileProvider>
+                   </VerifiedProfile> 
                 </UserProvider>
               </ProtectedRoute>
             }>
@@ -192,9 +212,9 @@ function App() {
 
             <Route path="/cart" element={
               <ProtectedRoute>
-                <ProfileProvider>
+                <VerifiedProfile>
                   <Cart />
-                </ProfileProvider>
+                </VerifiedProfile>  
               </ProtectedRoute>
             }>
               <Route index element={<Cart />} />
@@ -204,9 +224,7 @@ function App() {
 
             <Route path="/checkouts/:orderId" element={
               <ProtectedRoute> 
-                <ProfileProvider>
                   <CheckoutPage />
-                </ProfileProvider>
               </ProtectedRoute>
             } />
 

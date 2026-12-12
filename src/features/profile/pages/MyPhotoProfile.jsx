@@ -2,9 +2,9 @@ import FetchState from '@/components/common/FetchState.jsx';
 import ImageUploader from "@common/ImageUploader.jsx";
 import { useEffect, useState } from 'react';
 import { Button } from "react-bootstrap";
-import { useProfile } from "@f/profile/contexts/ProfileContext.jsx";
 import Header from '@/components/layout/Header';
 import { useUrlState } from "@/hooks/useUrlState";
+import { useProfile } from '../hooks/useProfile';
 
 const MyPhotoProfile = () => {
 

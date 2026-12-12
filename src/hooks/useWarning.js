@@ -1,4 +1,5 @@
-import { useProfile } from "@/features/profile/contexts/ProfileContext";
+
+import { useProfile } from "@/features/profile/hooks/useProfile";
 import { useEffect, useState } from "react";
 
 // NOTA este hook centraliza warnings de todo tipo

@@ -1,5 +1,5 @@
 import { gatewayService } from "@/features/checkout/service/gatewayService.js";
-import { useProfile } from "@/features/profile/contexts/ProfileContext";
+import { useProfile } from "@/features/profile/hooks/useProfile";
 import { useFetch } from "@/hooks/useFetch";
 import { useService } from "@hooks/useService.js";
 import { useState } from "react";
@@ -9,8 +9,6 @@ export const useGateway = () => {
 
     const {orderId} = useParams()
     const {profile} = useProfile()
-
-
 
     const { loading, setLoading, setSuccess, success, error, setError } = useFetch()
 
