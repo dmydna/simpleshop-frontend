@@ -62,6 +62,7 @@ import UserFormPage from "@/features/user/page/UserFormPage";
 import UserListPage from "@/features/user/page/UserListPage";
 import VerifiedProfile from "./features/profile/components/VerifiedProfile";
 import GuestRoute from "./components/common/GuestRoute";
+import ProtectedRouteAdmin from "./components/common/ProtectedRouteAdmin";
 
 
 // DONE: update listing
@@ -169,26 +170,37 @@ function App() {
               <Route path="dev" element={<DemoUploader />} />
 
               {/* LISTING  */}
-              <Route path="listing-form" element={ <ListingLayout/> } >
+              <Route path="listing-form" element={  
+                <ProtectedRouteAdmin>
+                    <ListingLayout/>
+                </ProtectedRouteAdmin> } >
                  <Route index element={<ListingFormPage />} />
                  <Route path="search/" element={<ListingFormPage />} />
               </Route>
 
-              <Route path="listing-list" element={ <ListingLayout/> } >
+              <Route path="listing-list" element={ 
+                <ProtectedRouteAdmin>
+                    <ListingLayout/> 
+                </ProtectedRouteAdmin>
+              } >
                  <Route index element={<ListingListPage />} />
                  <Route path="search/" element={<ListingListPage />} />
               </Route>
 
               {/* PRODUCT  */}
               <Route path="product-form" element={
-                <ProductLayout>
-                  <ProductFormPage />
-                </ProductLayout>
+                <ProtectedRouteAdmin>
+                  <ProductLayout>
+                    <ProductFormPage />
+                  </ProductLayout>
+               </ProtectedRouteAdmin>
               } />
               <Route path="product-list" element={
-                <ProductLayout>
-                  <ProductListPage />
-                </ProductLayout>
+                <ProtectedRouteAdmin>
+                  <ProductLayout>
+                    <ProductListPage />
+                  </ProductLayout>
+                </ProtectedRouteAdmin>
               } />
 
               {/* USER  */}
@@ -199,9 +211,11 @@ function App() {
 
               } />
               <Route path="user-list" element={
-                <UserLayout >
-                  <UserListPage />
-                </UserLayout>
+                <ProtectedRouteAdmin>
+                  <UserLayout >
+                    <UserListPage />
+                  </UserLayout>
+                </ProtectedRouteAdmin>
 
               } />
 

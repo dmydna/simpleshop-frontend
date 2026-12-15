@@ -6,14 +6,14 @@ import { useEffect } from "react"
 
 export default function DockbarAdmin() {
 
-    const {isAdmin} = useAuthContext()
+    const authContext = useAuthContext()
 
     useEffect(()=>{
         const body = document.querySelector("body");
         if([...body.classList].includes("active-bar")){
             body.classList.remove("active-bar")
         }
-    },[isAdmin])
+    },[authContext?.isAdmin])
 
 
     return (

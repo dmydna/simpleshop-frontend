@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import Carousel from 'react-bootstrap/Carousel';
-import Img3 from "@assets/dressing-table.png";
-import Img4 from '@assets/grocery.png';
-import Img1 from "@assets/lipstick.png";
-import Img2 from '@assets/perfume.png';
+import Img3 from "@assets/illustrations/dressing-table.png";
+import Img4 from '@assets/illustrations/grocery.png';
+import Img1 from "@assets/illustrations/lipstick.png";
+import Img2 from '@assets/illustrations/perfume.png';
 import { category } from "@utils/enums.js";
 import CategoryItem from "@common/CategoryItem";
 

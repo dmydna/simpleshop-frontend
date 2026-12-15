@@ -10,9 +10,7 @@ import ButtonCircle from "./ButtonCircle";
 export const ModalParamContext = createContext(null)
 
 
-
-
-export default function ModalParam({ className, children, param, inverse = false, size = "sm" }) {
+export default function ModalParam({ className, backdrop=true, children, param, inverse = false, size = "sm" }) {
 
     const { searchParams, setSearchParams } = useUrlState();
 
@@ -56,6 +54,7 @@ export default function ModalParam({ className, children, param, inverse = false
                     size={size}
                     aria-labelledby="contained-modal-title-vcenter"
                     centered
+                    backdrop={backdrop}
                 >
                     <Modal.Body className="p-0">
                         {typeof children == 'function' ? children(close) : children}

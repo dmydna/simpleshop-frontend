@@ -18,21 +18,25 @@ export function useAuth() {
   const [auth, setAuth] = useState(null) // @ex [user, setUser] 
 
   useEffect(() => {
-    isAuth()
+    reAuth()
   },[]);
 
   
-  const isAuth = useCallback(() => {
+  const reAuth = useCallback(() => {
+
+      // evita relogeos y resets accidentales 
       if (auth) {
           setLoading(false);
-          return;
+          return false;
       }
-  
       setLoading(true);
       setError(null);
       authService
           .getMe()
-          .then((response) => {setAuth(response);})
+          .then((response) => {
+            setAuth(response);
+            setLocalStorage({...response})
+          })
           .catch((err) => {
               setAuth(null);
               if (err?.status !== 401) {
@@ -45,13 +49,23 @@ export function useAuth() {
   }, [auth]);
   
 
+  const isAuth = useMemo(() => {
+    return auth ? true : false
+  }, [auth])
+
+
   const isAdmin = useMemo(() => {
     return auth?.role == 'ADMIN' ? true : false
   }, [auth])
 
   const expiredDate = useMemo(() => {
-      return auth?.expiredAt 
+      return auth?.expiredAt || null
   },[auth])
+
+  const isExpiredSession = useCallback(() => {
+    if (!expiredDate) return false;
+    return Date.now() > expiredDate;
+  }, [expiredDate]);
 
 
   useEffect(() => {
@@ -96,7 +110,7 @@ export function useAuth() {
     } catch (err) {
       console.error("Error de carga de API", err);
       setError(err)
-      throw err;
+/*      throw err;*/
     } finally {
       setLoading(false)
       nprogress.done();
@@ -114,7 +128,7 @@ export function useAuth() {
     } catch (err) {
       console.error("Error de carga de API", err);
       setError(err)
-      throw err;
+/*      throw err;*/
     } finally {
       setLoading(false)
       nprogress.done();
@@ -183,13 +197,15 @@ export function useAuth() {
     try {
       // registrar API (logea si es correcto)
       await authService.register(userData);
+      // login API
+      await authService.login(userData);
       // login Frontend
       await authentication()
       setSuccess(true)
     } catch (err) {
       console.error("Error de carga de API", err);
       setError(err)
-/*      throw err;*/
+      throw err;
     } finally {
       setLoading(false)
       nprogress.done();
@@ -224,8 +240,10 @@ export function useAuth() {
     token, 
     user: auth,
     auth, // reeplaza a user
+    isExpiredSession,
     login, 
     logout, 
+    reAuth,
     register, 
     loading, 
     error,

@@ -1,51 +1,31 @@
 import 'nprogress/nprogress.css';
 
-import ModalConfirm from '@/components/common/ModalConfirm';
-import FallbackExpiredSession from '@/features/fallback/components/FallbackExpiredSession';
 import { useAuth } from "@features/auth/hooks/useAuth.js";
-import { createContext, useContext, useState } from "react";
-import { useNavigate } from 'react-router-dom';
-import ModalParam from '@/components/common/ModalParam';
-import { useUrlState } from "@/hooks/useUrlState";
-import { useUrlParams } from '@/hooks/useUrlParams';
+import { createContext, useContext } from "react";
+import SessionContext from '../components/SessionContext';
 
+
+/*function setUrlSessionExpired() {
+  const url = new URL(window.location.href);
+  url.searchParams.set('modal', 'expired');
+  window.history.replaceState({}, '', url.toString());
+}
+*/
 
 export const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
 
+
     const authHook = useAuth();
-    const { setSearchParams } = useUrlState();
-    const { redirectUrl } = useUrlParams();
-
-    const { logout, expiredDate } = authHook;
-
-    const sessionManager = () => {
-       if(expiredDate && Date.now() > expiredDate){
-            setSearchParams(prev => ({...prev, modal: 'expiredsession'}))
-       } 
-    }
 
     return (
 
         <AuthContext.Provider value={{ 
-            ...authHook, 
-            sessionManager
+            ...authHook,
         }}>
             {children}
-            {expiredDate && Date.now() > expiredDate && 
-                <ModalParam size="sm" param="modal=expiredsession">
-                    {(close) =>
-                        <div className='p-3f'>
-                            <FallbackExpiredSession 
-                                handle={ () => { close(); 
-                                logout(`/login?redirect_url${redirectUrl}`)
-                                ; }} 
-                            />
-                        </div>
-                    }
-                </ModalParam>
-            }
+            <SessionContext logout={authHook.logout} />
         </AuthContext.Provider>
 
     )

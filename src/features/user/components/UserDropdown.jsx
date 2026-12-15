@@ -37,13 +37,11 @@ function UserDropdown({ className }) {
 
   const myUser = async() => {
     const user = await getMyUser.execute()
-
     setImageUser(user?.image || '#')
   }
 
   useEffect(()=>{
     myUser()
-
   },[auth, pageVersion])
 
   useEffect(()=>{

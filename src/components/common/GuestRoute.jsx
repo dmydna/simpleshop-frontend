@@ -8,10 +8,12 @@ export default function GuestRoute({ children }) {
     
     const { isAuth, loading } = useAuthContext();
    
+    window.scrollTo({ top: 0, behavior: 'instant'});
+
     if (loading) {
         return <PageLoading message='Cargando sesion...' />;
     }
-     
+      
     if(!isAuth){
         return  <RouteLayout>{children}</RouteLayout>
     }

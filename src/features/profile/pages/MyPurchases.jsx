@@ -7,6 +7,7 @@ import { usePurchases } from "@f/profile/hooks/usePurchases";
 import Header from "@/components/layout/Header";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import PurchasesEmpty from "@/features/order/components/PurchasesEmpty";
+import BadgeSoft from "@/components/common/BadgeSoft";
 
 
 
@@ -87,7 +88,11 @@ export default function MyPurchases() {
                                 className={"mb-1 rounded"}
                             >
                                 {!item?.rating && 
-                                <p style={{fontSize:'.7rem'}} className="small pill-base pill-success d-inline-block mt-1 mb-0">sin calificar</p>}
+                                <BadgeSoft variant={"success"} 
+                                    style={{fontSize:'.7rem'}} className="small d-inline-block mt-1 mb-0">
+                                    <i className="bi bi-star me-1"/>
+                                    sin calificar
+                                </BadgeSoft>}
                             </RemovableListItem>
                         )}
                     </div>)}

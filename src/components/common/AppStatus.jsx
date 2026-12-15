@@ -25,9 +25,6 @@ export const AppStatus = (
       isEmpty = false,
     }) => {
 
-
-    const navigate = useNavigate()
-
     // eslint-disable-next-line react-hooks/rules-of-hooks
     // const { isOnline } = useNetworkStatus();
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -53,11 +50,6 @@ export const AppStatus = (
       return (
         <PageServerDown />
       )
-    // 2. -- Error de carga de contenido
-    if (error?.code === 'TOKEN_EXPIRED') {
-      navigate(`${window.location.path}?modal=expiredsession&redirect_url=${window.location.path}`)
-      return  <>{children}</>
-    }
 
     if (error) 
       return (

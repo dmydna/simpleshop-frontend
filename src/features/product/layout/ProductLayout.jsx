@@ -12,8 +12,6 @@ import SelectParams from "@/features/filters/components/SelectParams";
 export default function ProductLayout({ children }) {
 
     return (
-        <ProtectedRouteAdmin>
-
             <PageLayout>
 
                 <PageLayout.Card>
@@ -70,6 +68,5 @@ export default function ProductLayout({ children }) {
 
 
             </PageLayout>
-        </ProtectedRouteAdmin >
     )
 }

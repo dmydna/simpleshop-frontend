@@ -11,14 +11,16 @@ import TopCarousel from "@/features/home/components/TopCarrousel";
 import TopSection from "@/features/home/components/TopSection";
 import { useListing } from "@/features/listing/hooks/useListing";
 import ListingContextLayout from "@/features/listing/layout/ListingContextLayout";
-import Img8 from "@assets/discount.png";
-import Img2 from "@assets/dressing-table.png";
-import Img1 from "@assets/lipstick.png";
-import Img6 from "@assets/new-product.png";
-import Img10 from "@assets/online-store.png";
-import Img4 from '@assets/open-store.png';
-import Img5 from "@assets/purchasing.png";
-import Img3 from "@assets/snowman.png";
+
+import Ads1 from "@assets/illustrations/lipstick.png";
+import Ads2 from "@assets/illustrations/dressing-table.png";
+import Graph2 from "@assets/illustrations/snowman.png";
+import Graph1 from "@assets/illustrations/online-store.png";
+import Feat1 from "@assets/illustrations/purchasing.png";
+import Feat2 from "@assets/illustrations/discount.png";
+import Feat3 from "@assets/illustrations/new-product.png";
+import Feat4 from '@assets/illustrations/open-store.png';
+
 import BannerAds from "@features/home/components/BannerAds";
 import { FeaturesPlaceholder } from "@features/placeholder/FeaturesPlaceholder.jsx";
 import { PATHS } from "@utils/paths";
@@ -43,23 +45,23 @@ function HomePage() {
                         <Row className="g-4 py-3 mb-3">
                             <CardFeature
                                 title='Compra Protegida'
-                                image= {Img5}
+                                image= {Feat1}
                                 text='Podes devolver tu compra gratis'
                             />
                             <CardFeature
                                 id={'cupon'}
                                 title='Cupones'
-                                image={Img8}
+                                image={Feat2}
                                 text='Descubri los mejores descuentos'
                             />
                             <CardFeature
                                 title='Envios Express'
-                                image= {Img6}
+                                image= {Feat3}
                                 text='Recibi tu compra mas rapido'
                             />
                             <CardFeature
                                 title='Tiendas oficiales'
-                                image={Img4}
+                                image={Feat4}
                                 text='Encontra tus marcas preferidas'
                             />
                         </Row>
@@ -73,14 +75,14 @@ function HomePage() {
                     <Row className="g-0">
                         <BannerAds
                             className={"bg-color-heaven rounded-4 mb-3 me-md-2 me-0"}
-                            image={Img10}
+                            image={Graph1}
                             btnText={'ver ofertas'}
                         >
                             <h5 className="mb-0"> Increibles Descuentos </h5>
                             <h5> usando la <b>App</b> </h5>
                         </BannerAds>
                         <BannerAds
-                            image={Img3}
+                            image={Graph2}
                             className={"bg-wave-0 bg-white rounded-4 mb-3 ms-md-2 ms-0"}
                             btnText={'ver marcas'}
                         >
@@ -155,13 +157,13 @@ function HomePage() {
                     {/** Card Promos */}
 
                     <Row className="g-0">
-                        <CardPromo className="mb-3 island rounded-4 me-md-1 me-0" Img={Img1} variant="primary bg-opacity-75" 
+                        <CardPromo className="mb-3 island rounded-4 me-md-1 me-0" Img={Ads1} variant="primary bg-opacity-75" 
                             to={'/products/filter?category=beauty'} cta="comprar ahora">
                             <p className="mb-1">6 cuotas sin interés</p>
                             <p className="h5 fw-bold mb-1">HASTA 40% OFF EN</p>
                             <p className="h5 fw-bold">PERFUMES Y BELLEZA</p>
                         </CardPromo>
-                        <CardPromo className="mb-3  island rounded-4 ms-md-1 ms-0" Img={Img2} variant="success" 
+                        <CardPromo className="mb-3  island rounded-4 ms-md-1 ms-0" Img={Ads2} variant="success" 
                             to={`${PATHS.products.filter}?category=furniture`} cta="ver ofertas">
                             <p className="mb-1">6 cuotas sin interés</p>
                             <p className="h5 fw-bold mb-1">2X1 EN ARTICULOS</p>

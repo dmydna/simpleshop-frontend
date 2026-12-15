@@ -37,7 +37,7 @@ function FilterParams({children, close, badgeParams = false, className}){
 
 			<div className={`my-3 ${!allParams ? '': 'border-top'}`}>
 				
-				<BadgeParams blacklist = {['page', 'modal', 'query','tableVersion']} />
+				<BadgeParams blacklist = {['page', 'modal', 'redirect_url', 'source', 'query','tableVersion']} />
 			
 					{!close && allParams && (
 					<div className="w-100 mt-3 text-center">	

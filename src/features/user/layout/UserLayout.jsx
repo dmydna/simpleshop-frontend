@@ -27,7 +27,6 @@ export default function UserLayout({ children }) {
   );
 
   return (
-    <ProtectedRouteAdmin>
       <PageLayout>
         <PageLayout.Card>
           <UserCardEntity />
@@ -85,6 +84,5 @@ export default function UserLayout({ children }) {
           </ModalParam>
         </PageLayout.Toolkit>
       </PageLayout>
-    </ProtectedRouteAdmin>
   );
 }

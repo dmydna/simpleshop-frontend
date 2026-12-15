@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {Alert, Button, Col, Form} from "react-bootstrap";
 import {Link, useNavigate} from "react-router-dom";
 import {useForm} from "@hooks/useForm.js";
 import { useAuthContext } from "@f/auth/contexts/AuthContext.jsx";
-import PublicRoute from "@/components/common/PublicRoute";
-
 import { useUrlParams } from "@/hooks/useUrlParams";
+import { ERROR_CODE } from "@/utils/enums";
+import SubmitButton from "@/components/common/ButtonState";
 
 
 
@@ -16,16 +16,17 @@ function LoginForm({ children, style, className}){
     const navigate = useNavigate();
     const { redirectUrl } = useUrlParams()
 
-
     const [hidePassword, setHidePassword] = useState(true)
 
-    useEffect(()=> setReset(true),[])
-
-    const handleSubmit = (e) =>{
+    const handleSubmit = async(e) =>{
         e.preventDefault();
-        login(formData)
-          .then(() => { navigate(redirectUrl? decodeURI(redirectUrl) : '/user')})
-          .catch();    
+        try {
+            await login(formData)
+            setReset(true),
+            navigate(redirectUrl? decodeURI(redirectUrl) : '/user')
+        }catch(err){
+            console.error(err)
+        }
    }
 
    const showPassword = () => {
@@ -33,8 +34,9 @@ function LoginForm({ children, style, className}){
    }
 
 
+
     return (
-    <PublicRoute>
+
         <Col className={`${className} mx-auto`} style={style}>
                 {children}
             <Form  onSubmit={handleSubmit}>
@@ -62,21 +64,14 @@ function LoginForm({ children, style, className}){
                      style={{ bottom: 7, right: 10, opacity: '.7' }}
                      className={`pointer bi bi-eye${hidePassword? '':'-slash'} position-absolute`}/>
                 </Form.Group>
-                <div className={`${  error?.message || error?.error || "" ? 'opacity-100' : 'opacity-0'}`} >
-                    <Alert variant="danger">{error?.message || error?.error || ""}</Alert>
-                </div>
 
-                {loading ?
-                    <Button variant="primary"  className="w-100 position-relative my-2 " disabled>
-                        <div style={{scale: ".8", left: "10px", top: "1px" }}
-                             className="spinner-border text-white scale-50 position-absolute" role="status"
-                        >
-                        </div>
-                        Cargando...
-                    </Button>
-
-                    : <Button variant="primary" type="submit" className="w-100 my-2" >Acceder</Button>
-                }
+                <SubmitButton 
+                    loading={loading} 
+                    code={ERROR_CODE.BAD_CREDENTIALS}
+                    error={error}
+                    className="w-100 my-2">
+                    Acceder
+                </SubmitButton>
 
                 <div className="d-flex justify-content-center m-2">
                    <p className="me-2">¿Aun no tienes una cuenta?</p>
@@ -87,7 +82,6 @@ function LoginForm({ children, style, className}){
 
             </Form>
         </Col>
-    </PublicRoute>
     )
 
 

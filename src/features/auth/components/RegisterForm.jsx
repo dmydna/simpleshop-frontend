@@ -1,10 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useState } from "react";
 import { Alert, Button, Col, Form } from "react-bootstrap";
 import {Link, useNavigate} from "react-router-dom";
 import {useForm} from "@hooks/useForm.js";
 import { useAuthContext } from "@f/auth/contexts/AuthContext.jsx";
-import PublicRoute from "@/components/common/PublicRoute";
 import { URL_VERIFY_ACCOUNT } from "@/utils/links";
+import { ERROR_CODE } from "@/utils/enums";
+import SubmitButton from "@/components/common/ButtonState";
 
 
 function RegisterForm({ children, style, className}){
@@ -13,38 +14,30 @@ function RegisterForm({ children, style, className}){
     const { loading, error, setReset, success, register } = useAuthContext();
     const { onChange, formData} = useForm()
 
+    const [hidePassword, setHidePassword] = useState(true)
+
     const handleSubmit = async (e) => {
         e.preventDefault();
-        await register(formData)
+        try{
+            await register(formData),
+            setReset(true),
+            ()=>navigate(`${URL_VERIFY_ACCOUNT}?redirect_url=/user`)
+        }catch(err){
+            console.error(err)
+        }   
     }
 
-    useEffect(()=> setReset(true),[])
+   const showPassword = () => {
+        setHidePassword(prev => !prev)
+   }
 
-    useEffect(()=>{
-        if(success){
-            navigate(`${URL_VERIFY_ACCOUNT}?redirect_url=/user`);   
-        }    
-    },[error, navigate, success])
 
 
     return (
-        <PublicRoute>
-        <Col className={`${className} mx-auto`} style={ {...style, minHeight: '400px'}}>
-            {!loading && children}
-            {loading ? (
-              <div 
-                 className="d-flex flex-column align-items-center justify-content-center w-100 h-100 my-2">
-               <div 
-                  style={{ left: "10px", top: "1px" }}
-                  className="spinner-border text-primary" 
-                  role="status"
-               ></div> 
-                 <p className="my-3">
-                   Iniciando sesion... 
-                 </p>
-              </div>
 
-             ):(  
+        <Col className={`${className} mx-auto`} style={ {...style, minHeight: '400px'}}>
+            {children}
+
             <Form  onSubmit={handleSubmit}>
 
                 <Form.Group className="mb-3">
@@ -57,38 +50,30 @@ function RegisterForm({ children, style, className}){
                         onChange={onChange}
                     />
                 </Form.Group>
-                <Form.Group className="mb-3">
+
+                <Form.Group className="mb-3 position-relative w-100">
                     <Form.Label>Contraseña</Form.Label>
                     <Form.Control
-                        type="password"
-                        placeholder="Ingrese contraseña"
+                        type={hidePassword ? "password" : "text"}
                         name="password"
-                        value={formData?.password || ''}
+                        placeholder="password"
+                        value={formData.password}
                         onChange={onChange}
                     />
+                    <i 
+                     onClick={showPassword}   
+                     style={{ bottom: 7, right: 10, opacity: '.7' }}
+                     className={`pointer bi bi-eye${hidePassword? '':'-slash'} position-absolute`}/>
                 </Form.Group>
 
+               
 
-               {error && (
-                <div className={`${error ? 'opacity-100' : 'opacity-0'}`} >
-                    <Alert variant="danger">{error?.message}</Alert>
-                </div>
-                )}
-
-                {loading ? 
-                  <Button variant="dark"  className="w-100 position-relative my-2 " disabled>
-                     <div 
-                        style={{scale: ".8", left: "10px", top: "1px" }}
-                        className="spinner-border text-white scale-50 position-absolute" 
-                        role="status"
-                     ></div> 
-                        Cargando...
-                  </Button> :
-                  <Button variant="outline-success" type="submit" className="w-100 my-2" >
-                     Registrar
-                  </Button> 
-                 }
-
+                <SubmitButton 
+                    code={ERROR_CODE.USERNAME_ALREADY_EXISTS}
+                    error={error}
+                    state={loading} className="w-100 my-2"  variant="primary" type="submit">
+                    Registrarse
+                </SubmitButton>
 
                 <div className="d-flex justify-content-center m-2">
                     <p className="me-2">¿Ya tienes una cuenta?</p>
@@ -96,11 +81,10 @@ function RegisterForm({ children, style, className}){
                         <p className="text-primary fw-bold">Iniciar Session</p>
                     </Link>
                 </div>
+
             </Form>
-             )}
-            
+
         </Col>
-    </PublicRoute>
     )
 
 

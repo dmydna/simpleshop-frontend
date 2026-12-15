@@ -1,5 +1,5 @@
 import ImageWithFallback from "@/components/common/ImageWithFallback";
-import userDefault from "/user-default-xl.png";
+import userDefault from "@assets/icons/user-default-xl.png";
 
 
 export default function FormUserImage({children, crudHook}){

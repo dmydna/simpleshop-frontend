@@ -1,0 +1,156 @@
+/* Mask Icon */
+/* Máscara monocromática (hereda color por currentColor) */
+.mi {
+  --size: 1em;
+  display: inline-block;
+  width:  var(--size);
+  height: var(--size);
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+
+/* Mask Icon Color*/
+/* Ícono multicolor (conserva colores propios del SVG/imagen) */
+.mic {
+    --size: 2em;
+  display: inline-block;
+  width:  var(--size);
+  height: var(--size);
+  vertical-align: -0.125em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Icono Multicolor */
+.mic-cookie {
+/*  --svg64: url("data:image/svg+xml;base64,...");*/
+  --svg: url("/src/assets/illustrations/cookies2.svg");
+  background-image: var(--svg);
+}
+
+
+.mic-mastercad {
+    --bg-color : #F79E1B;
+    --svg: url("/src/assets/brand/mastercard.svg");
+    background-color: var(--bg-color);   
+    background-image:  var(--svg);    
+}
+
+
+/* Iconos Monocromaticos */
+.mi-cookie{
+  --svg: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTEgMTdoLjAxIi8+PHBhdGggZD0iTTExLjQ5NiAyYy4zMjQtLjAxNi41NTguMjkyLjUyOS42MTRhNCA0IDAgMCAwIDQuMjM1IDQuMzY4LjcxMy43MTMgMCAwIDEgLjc1OC43NTcgNCA0IDAgMCAwIDQuMzY2IDQuMjM3Yy4zMjMtLjAzLjYzLjIwNC42MTQuNTI3YTEwIDEwIDAgMCAxLTIuOTE1IDYuNTY2QTEgMSAwIDEgMSA0LjkzIDQuOTE4IDEwIDEwIDAgMCAxIDExLjQ5NiAyIi8+PHBhdGggZD0iTTEyIDEyaC4wMSIvPjxwYXRoIGQ9Ik0xNiAxNmguMDEiLz48cGF0aCBkPSJNMTYgM2guMDEiLz48cGF0aCBkPSJNMjEgNGguMDEiLz48cGF0aCBkPSJNMjEgOGguMDEiLz48cGF0aCBkPSJNNyAxNGguMDEiLz48cGF0aCBkPSJNOSA4aC4wMSIvPjwvc3ZnPg==");
+  -webkit-mask-image: var(--svg);
+  mask-image: var(--svg);
+}
+
+.mi-cookie2 {
+  --svg: url("/src/assets/illustrations/cookies.svg");
+  -webkit-mask-image: var(--svg);
+  mask-image:  var(--svg);
+}
+
+
+
+
+.mi-mastercad {
+    --bg-color : #000;
+    --svg: url("/src/assets/brand/mastercard.svg");
+    background-color: var(--bg-color);   
+    -webkit-mask-image: var(--svg);
+    mask-image:  var(--svg);    
+}
+
+.mi-visa {
+    --bg-color : #1A1F71;
+    --svg: url("/src/assets/brand/visa.svg");
+    background-color: var(--bg-color); 
+    -webkit-mask-image: var(--svg);
+    mask-image:  var(--svg);    
+}
+
+.mi-paypal {
+    --bg-color : #003087;
+    --svg: url("/src/assets/brand/paypal.svg");
+    background-color: var(--bg-color); 
+    -webkit-mask-image: var(--svg);
+    mask-image:  var(--svg);   
+}
+
+.mi-discover {
+    --bg-color : #FF6000;
+    --svg: url("/src/assets/brand/discover.svg");
+    background-color: var(--bg-color); 
+    -webkit-mask-image: var(--svg);
+    mask-image:  var(--svg);    
+}
+
+
+.mi-user-round {
+    --svg: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXVzZXItcm91bmQgcHJldmlldy1pY29uIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjgiIHI9IjUiLz48cGF0aCBkPSJNMjAgMjFhOCA4IDAgMCAwLTE2IDAiLz48L3N2Zz4=);
+    -webkit-mask-image: var(--svg);
+    mask-image: var(--svg);
+}
+
+
+.credit-card-container .mic {
+    height: 26px;
+    width: 40px;
+    margin: auto;
+    margin-inline: 0;
+}
+
+
+
+
+/* O tamaños absolutos en rem/px si querés exactitud fija */
+.ico-24 {
+  --size: 1.5em!important;  
+  width:  var(--size);
+  height: var(--size);
+}
+.ico-32 {
+  --size: 2em!important;     
+  width:  var(--size);
+  height: var(--size);
+}
+.ico-48 {
+  --size: 3em!important;      
+  width:  var(--size);
+  height: var(--size);
+}
+.ico-64 {
+  --size: 4em!important;      
+  width:  var(--size);
+  height: var(--size);
+}
+.ico-80 {
+  --size: 5em!important;      
+  width:  var(--size);
+  height: var(--size);
+}
+
+
+.bg-visa {
+  background-color: #1A1F71;
+}
+
+.bg-mastercad {
+  background-color: #EB001B;
+}
+
+.bg-paypal{
+  background-color: #003087;
+}
+
+.bg-discover {
+  background-color: #FF6000;
+}

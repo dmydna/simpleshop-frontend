@@ -1,4 +1,5 @@
 
+import ButtonSoft from "@/components/common/ButtonSoft";
 import FetchState from "@/components/common/FetchState";
 import PublicRoute from "@/components/common/PublicRoute";
 import FormProfile from "@/features/profile/components/FormProfile";
@@ -52,14 +53,14 @@ function CompleteRegisterForm({ children, className, style }) {
                             formHook={{ errors, register }}
                         />
 
-                        <Button 
-                            className="w-100 my-2"
+                        <ButtonSoft 
+                            className="my-2 rounded-4"
                             form='informationPerfilForm' 
                             variant="primary" 
                             type="submit"
                         > 
                             Actualizar
-                        </Button>
+                        </ButtonSoft>
                     </>    
                 </FetchState>
 

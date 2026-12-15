@@ -1,5 +1,5 @@
 import { Form } from "react-bootstrap";
-import payment from "@assets/payment.png";
+import payment from "@assets/brand/payment.png";
 import FloatingInputValidation from "@/features/form/components/FloatingInputValidation";
 
 function PaymentForm({ validateForm }) {
@@ -76,7 +76,13 @@ function PaymentForm({ validateForm }) {
             <h4 className="mb-4 fw-semibold">Payment</h4>
             <div className="">
               <span className="small d-block mb-1">Cards Accepted :</span>
-              <img className="mb-0" src={payment} height={35} alt="" />
+              <div className="d-flex gap-3 mx-3 credit-card-container">
+                <i className="mi mi-paypal fs-1" />
+                <i className="mi mi-mastercad fs-1" />
+                <i className="mi mi-visa fs-1" />
+                <i className="mi mi-discover fs-1" />
+              </div>
+              {/*<img className="mb-0" src={payment} height={35} alt="" />*/}
             </div>
             <div className="my-3">
               <FloatingInputValidation

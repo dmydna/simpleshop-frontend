@@ -1,4 +1,5 @@
 import {arrayToDate} from "@utils/mappers.js"
+import { exceptionHandler } from "./exceptions.js";
 
 export const BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -51,20 +52,20 @@ export const apiFetch = async (endpoint, { method = 'GET', body = null, headers 
  * Atajos sintácticos organizados por semántica HTTP
  */
 export const api = {
-  get: (endpoint, params = null, config = {}) => 
-    apiFetch(endpoint, { method: 'GET', params, ...config }),
+  get: (endpoint, params = null, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'GET', params, ...config })),
 
-  post: (endpoint, body = null, config = {}) => 
-    apiFetch(endpoint, { method: 'POST', body, ...config }),
+  post: (endpoint, body = null, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'POST', body, ...config })),
 
-  put: (endpoint, body = null, config = {}) => 
-    apiFetch(endpoint, { method: 'PUT', body, ...config }),
+  put: (endpoint, body = null, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'PUT', body, ...config })),
 
-  patch: (endpoint, body = null, config = {}) => 
-    apiFetch(endpoint, { method: 'PATCH', body, ...config }),
+  patch: (endpoint, body = null, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'PATCH', body, ...config })),
 
-  delete: (endpoint, config = {}) => 
-    apiFetch(endpoint, { method: 'DELETE', ...config }),
+  delete: (endpoint, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'DELETE', ...config })),
 };
 
 /**

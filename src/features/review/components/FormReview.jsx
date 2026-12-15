@@ -83,7 +83,7 @@ function FormReview({className, close}) {
                                     <PlaceholderIcon fontSize='fs-4' variant={'success flex-glow'} icon={'bi-cart3'} />
                                 </div>
                                 <div className="flex-fill">
-                                    <p onClick={()=> navigate(`/p/${currentItem?.id}`)}
+                                    <p onClick={()=> navigate(`/p/${currentItem?.listingId}`)}
                                        className='small fw-semibold m-0 pointer mb-3 mb-md-0'>
                                        {currentItem?.title}
                                     </p>
