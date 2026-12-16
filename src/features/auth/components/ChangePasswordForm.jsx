@@ -1,10 +1,9 @@
 import React, { useState } from "react";
-import { Alert, Button, Col, Form } from "react-bootstrap";
+import { Col, Form } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { useForm } from "@hooks/useForm.js";
 import { useAuthContext } from "@f/auth/contexts/AuthContext.jsx";
 import FetchState from "@/components/common/FetchState";
-import ProtectedRoute from "@/components/common/ProtectedRoute";
 import SubmitButton from "@/components/common/ButtonState";
 
 
@@ -30,7 +29,6 @@ function ChangePasswordForm({ children, style, className }) {
    }
 
     return (
-        <ProtectedRoute>
             <Col className={`${className} mx-auto my-auto`} style={style}>
                 <FetchState hook={fetchStatus}>
                     <>
@@ -82,7 +80,6 @@ function ChangePasswordForm({ children, style, className }) {
                     </>
                 </FetchState>
             </Col>
-        </ProtectedRoute>
     )
 
 

@@ -11,6 +11,13 @@ const BASE_ENDPOINT = ENDPOINT.ORDER;
  */
 export const orderService = {
 
+
+    getMyLatestOrder: async () => {
+        const finalEndpoint = `${BASE_ENDPOINT}/me/lastOrder`
+        const response = await api.get(finalEndpoint)
+        return response;
+    },
+
     // (ADMIN) GET: Obtener pedido
     getById: async (id) => {
         const finalEndpoint = `${BASE_ENDPOINT}/${id}`

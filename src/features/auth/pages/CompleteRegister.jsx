@@ -1,8 +1,6 @@
-import {Container, Row} from "react-bootstrap";
 import React, {  } from "react";
 import CompleteRegisterForm from "@/features/auth/components/CompleteRegisterForm.jsx";
 import PageFormLayout from "@/components/layout/PageFormLayout";
-import ProtectedRoute from "@/components/common/ProtectedRoute";
 import GoToBack from "@/components/common/GoToBack";
 
 

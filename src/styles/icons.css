@@ -59,10 +59,8 @@
 }
 
 
-
-
 .mi-mastercad {
-    --bg-color : #000;
+    --bg-color : #F79E1B;
     --svg: url("/src/assets/brand/mastercard.svg");
     background-color: var(--bg-color);   
     -webkit-mask-image: var(--svg);

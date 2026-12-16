@@ -10,7 +10,8 @@ export function useAuth() {
   const navigate = useNavigate()
   
 
-  const {loading, setLoading, error, setError, success, setSuccess} =  useFetch()
+  const { error, setError, success, setSuccess} =  useFetch()
+  const [loading, setLoading] = useState(true);
   const [token, setToken] = useState(null);
   const [reset, setReset] = useState(false);
   const [logged, setLogged] = useState(true)

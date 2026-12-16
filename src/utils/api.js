@@ -36,9 +36,10 @@ export const apiFetch = async (endpoint, { method = 'GET', body = null, headers 
     }),
   };
 
+
   try {
     const response = await fetch(url, config);
-    return await responseHandler(response, { method, endpoint });
+    return await responseHandler(response, { method, endpoint, config });
   } catch (error) {
     // Captura errores de RED (sin conexión, CORS, timeout)
     if (error.name !== 'CustomAPIError') {
@@ -136,9 +137,11 @@ export const responseOK = async (response) => {
 export const responseHandler = async (response, debug = {}) => {
   const logPrefix = `[${debug.method || 'REQ'}] ${debug.endpoint || response.url}`;
 
+
   if (!response.ok) {
     console.groupCollapsed(`[FAIL] ${logPrefix}`);
     console.log(response.url);
+    console.log(debug?.config);
     console.trace();
     console.groupEnd();
     return await responseError(response);
@@ -147,6 +150,7 @@ export const responseHandler = async (response, debug = {}) => {
   if (debug.endpoint) {
     console.groupCollapsed(`[OK] ${logPrefix}`);
     console.info(response.url);
+    console.info(debug?.config);
     console.trace();
     console.groupEnd();
   }

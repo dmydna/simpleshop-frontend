@@ -7,7 +7,7 @@ import RouteLayout from "@common/RouteLayout.jsx";
 
 
 export default function ProtectedRouteAdmin({ children }) {
-    const { isAuth, loading, isAdmin, sessionManager, isExpiredSession  } = useAuthContext();
+    const { isAuth, loading, isAdmin, isExpiredSession  } = useAuthContext();
     const {id} = useUrlParams();
     const { setSearchParams } = useUrlState();
     // Mientras se verifica el token en localStorage, mostramos un spinner o nada
@@ -18,7 +18,6 @@ export default function ProtectedRouteAdmin({ children }) {
     }
 
     if (loading) {
-        sessionManager()
         return <PageLoading message='Cargando sesion...' />
     }
     

@@ -11,6 +11,13 @@ const BASE_ENDPOINT = ENDPOINT.USER;
  */
 export const userService = {
 
+
+    isVerifiedProfile: async() =>{
+        const finalEndpoint = `${BASE_ENDPOINT}/me/verified`;
+        const response = await api.get(finalEndpoint);
+        return response;
+    },
+
     // GET: Obtener paginas de usuarios
     getPage : async ({ page = 0, size = 10, ...filters } = {}) => {
         const finalEndpoint = `${BASE_ENDPOINT}`;

@@ -5,7 +5,7 @@ import {  useEffect, useState } from "react";
 import { Button } from "react-bootstrap";
 import Dropdown from 'react-bootstrap/Dropdown';
 import { Link, useNavigate } from "react-router-dom";
-import userDefault from "/user-default-xs.png";
+import userDefault from "@assets/icons/user-default-xs.png";
 import { URL_DASHBOARD, URL_USER_FAVORITE, URL_USER_PURCHASES } from "@/utils/links";
 import { useAsync } from "@/hooks/useAsync";
 import { userService } from "@features/user/service/userService";

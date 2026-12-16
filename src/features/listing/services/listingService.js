@@ -59,6 +59,7 @@ export const listingService = {
         }
 
         const finalEndpoint = `${BASE_ENDPOINT}`
+        console.log(`POST: ${finalEndpoint}`, listingData)
         const response = await api.post(finalEndpoint, formData);
         return response;  
     },

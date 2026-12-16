@@ -1,11 +1,10 @@
 import { devService } from "@/dev/services/devService";
 import { useService } from "@/hooks/useService";
 import { useEffect, useState } from "react";
-import { Button, Container, Form } from "react-bootstrap";
+import { Button, Container } from "react-bootstrap";
 import JSONFileUploader from "@dev/components/JSONFileUploader";
 import JSONFileDetails from "@dev/components/JSONFileDetails";
 import FetchState from "@/components/common/FetchState";
-import ProtectedRouteAdmin from "@/components/common/ProtectedRouteAdmin";
 import CenterLayout from "@/components/layout/CenterLayout";
 
 
@@ -50,7 +49,7 @@ function DemoUploader() {
 
 
     return (
-        <ProtectedRouteAdmin>
+
             <FetchState
                 hook={{ loading, error, setError, success, setSuccess }}
             >
@@ -82,7 +81,6 @@ function DemoUploader() {
                 </Container>
             </CenterLayout>
             </FetchState>
-        </ProtectedRouteAdmin>
 
     )
 }
