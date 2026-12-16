@@ -5,7 +5,6 @@ import { useValidParams } from "@/hooks/useValidParams";
 import { URL_LISTING_LIST } from "@/utils/links";
 import ModalParam from "@common/ModalParam";
 import ParamGuard from "@common/ParamGuard";
-import ProtectedRouteAdmin from "@common/ProtectedRouteAdmin";
 import ListingCardEntity from "@/features/listing/components/ListingCardEntity"
 import { Outlet } from 'react-router-dom';
 import SearchConfig from "@/features/user/components/SearchConfig";
@@ -28,7 +27,6 @@ export default function ListingLayout({ children }) {
     }, { redirect_url: URL_LISTING_LIST });
 
     return (
-        <ProtectedRouteAdmin>
 
             <PageLayout>
                 <PageLayout.Card>
@@ -77,7 +75,5 @@ export default function ListingLayout({ children }) {
                 </PageLayout.Toolkit>
 
             </PageLayout>
-
-        </ProtectedRouteAdmin>
     )
 }

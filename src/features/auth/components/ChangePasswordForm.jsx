@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { Alert, Button, Col, Form } from "react-bootstrap";
+import { Col, Form } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { useForm } from "@hooks/useForm.js";
 import { useAuthContext } from "@f/auth/contexts/AuthContext.jsx";
 import FetchState from "@/components/common/FetchState";
-import ProtectedRoute from "@/components/common/ProtectedRoute";
+import SubmitButton from "@/components/common/ButtonState";
 
 
 function ChangePasswordForm({ children, style, className }) {
@@ -29,7 +29,6 @@ function ChangePasswordForm({ children, style, className }) {
    }
 
     return (
-        <ProtectedRoute>
             <Col className={`${className} mx-auto my-auto`} style={style}>
                 <FetchState hook={fetchStatus}>
                     <>
@@ -65,21 +64,10 @@ function ChangePasswordForm({ children, style, className }) {
                                 position-absolute`} 
                             />
                         </Form.Group>
-                        <div className={`${error ? 'opacity-100' : 'opacity-0'}`} >
-                            <Alert variant="danger">{error}</Alert>
-                        </div>
 
-                        {loading ?
-                            <Button variant="primary" className="w-100 position-relative my-2 " disabled>
-                                <div style={{ scale: ".8", left: "10px", top: "1px" }}
-                                    className="spinner-border text-white scale-50 position-absolute" role="status"
-                                >
-                                </div>
-                                Cargando...
-                            </Button>
-
-                            : <Button variant="primary" type="submit" className="w-100 my-2" >Confirmar</Button>
-                        }
+                        <SubmitButton {...fetchStatus} className="w-100 my-2">
+                            Confirm
+                        </SubmitButton>
 
                         <div className="d-flex justify-content-center m-2">
                             <p className="me-2">¿Olvidaste tu contraseña?</p>
@@ -92,7 +80,6 @@ function ChangePasswordForm({ children, style, className }) {
                     </>
                 </FetchState>
             </Col>
-        </ProtectedRoute>
     )
 
 

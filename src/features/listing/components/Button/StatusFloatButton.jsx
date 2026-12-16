@@ -31,10 +31,6 @@ export default function StatusFloatButton({ item, style, className }) {
       setSearchParams(prev => ({...prev, pageVersion: Date.now() }))
    } 
    const onError = (err) => {
-      if (err?.code === 'TOKEN_EXPIRED') {
-         setSearchParams(prev => ({...prev, modal: 'expiredsession'})) 
-         return;
-      }
       toast.warning(err?.menssage || "error en la operacion!");
    }
 

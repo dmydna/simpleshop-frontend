@@ -1,4 +1,5 @@
 import {arrayToDate} from "@utils/mappers.js"
+import { exceptionHandler } from "./exceptions.js";
 
 export const BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -35,9 +36,10 @@ export const apiFetch = async (endpoint, { method = 'GET', body = null, headers 
     }),
   };
 
+
   try {
     const response = await fetch(url, config);
-    return await responseHandler(response, { method, endpoint });
+    return await responseHandler(response, { method, endpoint, config });
   } catch (error) {
     // Captura errores de RED (sin conexión, CORS, timeout)
     if (error.name !== 'CustomAPIError') {
@@ -51,20 +53,20 @@ export const apiFetch = async (endpoint, { method = 'GET', body = null, headers 
  * Atajos sintácticos organizados por semántica HTTP
  */
 export const api = {
-  get: (endpoint, params = null, config = {}) => 
-    apiFetch(endpoint, { method: 'GET', params, ...config }),
+  get: (endpoint, params = null, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'GET', params, ...config })),
 
-  post: (endpoint, body = null, config = {}) => 
-    apiFetch(endpoint, { method: 'POST', body, ...config }),
+  post: (endpoint, body = null, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'POST', body, ...config })),
 
-  put: (endpoint, body = null, config = {}) => 
-    apiFetch(endpoint, { method: 'PUT', body, ...config }),
+  put: (endpoint, body = null, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'PUT', body, ...config })),
 
-  patch: (endpoint, body = null, config = {}) => 
-    apiFetch(endpoint, { method: 'PATCH', body, ...config }),
+  patch: (endpoint, body = null, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'PATCH', body, ...config })),
 
-  delete: (endpoint, config = {}) => 
-    apiFetch(endpoint, { method: 'DELETE', ...config }),
+  delete: (endpoint, config = {}) =>
+    exceptionHandler(() => apiFetch(endpoint, { method: 'DELETE', ...config })),
 };
 
 /**
@@ -135,9 +137,11 @@ export const responseOK = async (response) => {
 export const responseHandler = async (response, debug = {}) => {
   const logPrefix = `[${debug.method || 'REQ'}] ${debug.endpoint || response.url}`;
 
+
   if (!response.ok) {
     console.groupCollapsed(`[FAIL] ${logPrefix}`);
     console.log(response.url);
+    console.log(debug?.config);
     console.trace();
     console.groupEnd();
     return await responseError(response);
@@ -146,6 +150,7 @@ export const responseHandler = async (response, debug = {}) => {
   if (debug.endpoint) {
     console.groupCollapsed(`[OK] ${logPrefix}`);
     console.info(response.url);
+    console.info(debug?.config);
     console.trace();
     console.groupEnd();
   }

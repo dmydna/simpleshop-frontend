@@ -6,7 +6,6 @@ import { useValidParams } from "@/hooks/useValidParams";
 import { URL_USER_LIST } from "@/utils/links";
 import ModalParam from "@common/ModalParam";
 import ParamGuard from "@common/ParamGuard";
-import ProtectedRouteAdmin from "@common/ProtectedRouteAdmin";
 import UserCardEntity from "@features/user/components/UserCardEntity";
 import SearchConfig from "../components/SearchConfig";
 import SelectParams from "@/features/filters/components/SelectParams";
@@ -27,7 +26,6 @@ export default function UserLayout({ children }) {
   );
 
   return (
-    <ProtectedRouteAdmin>
       <PageLayout>
         <PageLayout.Card>
           <UserCardEntity />
@@ -85,6 +83,5 @@ export default function UserLayout({ children }) {
           </ModalParam>
         </PageLayout.Toolkit>
       </PageLayout>
-    </ProtectedRouteAdmin>
   );
 }

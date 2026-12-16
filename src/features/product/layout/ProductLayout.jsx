@@ -3,7 +3,6 @@ import ProductActions from "@/features/product/components/ProductActions";
 import ProductFilter from "@/features/product/components/ProductFilter";
 import ModalParam from "@common/ModalParam";
 import ParamGuard from "@common/ParamGuard";
-import ProtectedRouteAdmin from "@common/ProtectedRouteAdmin";
 import ProductCardEntity from "../components/ProductCardEntity";
 import SearchConfig from "@/features/user/components/SearchConfig";
 import SelectParams from "@/features/filters/components/SelectParams";
@@ -12,8 +11,6 @@ import SelectParams from "@/features/filters/components/SelectParams";
 export default function ProductLayout({ children }) {
 
     return (
-        <ProtectedRouteAdmin>
-
             <PageLayout>
 
                 <PageLayout.Card>
@@ -70,6 +67,5 @@ export default function ProductLayout({ children }) {
 
 
             </PageLayout>
-        </ProtectedRouteAdmin >
     )
 }

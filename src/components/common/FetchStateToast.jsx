@@ -7,15 +7,9 @@ import { toast } from "react-toastify";
 
 export default function FetchStateToast({ children, hook, spinned=false, to }) {
     const { loading, error, setError, success, setSuccess } = hook;
-    const navigate = useNavigate()
 
     // FIXME: hace falta useEffect en este caso?
     useEffect(() => {
-        if (error?.code === 'TOKEN_EXPIRED'){
-            navigate(`${window.location.pathname}?modal=expiredsession`)
-            return  <>{children}</>
-        }
-
         if (error) {
             toast.error(error.message || 'Ocurrió un error');
             setError(null); // Limpiar el error después de mostrarlo

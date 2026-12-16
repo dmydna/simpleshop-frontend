@@ -1,7 +1,7 @@
 import StarRating from "@common/StarRating.jsx";
 import React from "react";
 import { Card } from "react-bootstrap";
-import userDefault from "/user-default-xs.png"
+import userDefault from "@assets/icons/user-default-xs.png"
 
 function CardReview({id, comment, rating, date, userPic}){
 

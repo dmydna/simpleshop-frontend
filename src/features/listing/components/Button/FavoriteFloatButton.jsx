@@ -30,10 +30,6 @@ export default function FavoriteFloatButton({item, style, className}){
          toast.success(msg);
       },
       onError: (err) =>{
-         if (err?.code === 'TOKEN_EXPIRED') {
-            setSearchParams(prev => ({...prev, modal: 'expiredsession'}))
-            return;
-         }
          toast.warning(err?.menssage || "Operacion Error");
       }
 

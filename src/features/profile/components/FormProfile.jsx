@@ -11,6 +11,7 @@ export default function FormProfile({children, className="", id, formHook, submi
 
 			<div className="d-flex gap-0 gap-md-3 flex-wrap flex-md-nowrap mb-0">
 			<InputFloating
+				label={"name"}
 				placeholder="Ingrese Nombre"
 				type="text"
 				className={'mb-0 w-100'}
@@ -21,6 +22,7 @@ export default function FormProfile({children, className="", id, formHook, submi
 			/>
 
 			<InputFloating
+				label={"surname"}
 				placeholder="Ingrese Apellido"
 				type="text"
 				className={'mb-0 w-100'}

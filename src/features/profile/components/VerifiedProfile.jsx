@@ -1,33 +1,35 @@
-import PageLoading from "@/features/fallback/pages/PageLoading.jsx";
-import RouteLayout from "@common/RouteLayout.jsx";
-import { Navigate } from "react-router-dom";
-import { useProfile } from "../hooks/useProfile";
+import PageLoading from "@/features/fallback/pages/PageLoading";
+import { useAsync } from "@/hooks/useAsync";
+import { useEffect } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import PageError from "@/features/fallback/pages/PageError";
+import { userService } from "@/features/user/service/userService";
+import RouteLayout from "@/components/common/RouteLayout";
 
-
-const REQUIRED_KEYS = ["firstName", "lastName", "email"];
-
-const isProfileComplete = (profile) => {
-    if (!profile || typeof profile !== "object") return false;
-
-    return REQUIRED_KEYS.every((key) => {
-        const value = profile[key];
-        return typeof value === "string"
-            ? value.trim().length > 0
-            : value !== null && value !== undefined;
-    });
-};
 
 export default function VerifiedProfile({ children }) {
-    
-    const { profile, loading } = useProfile();
-   
-    if (loading) {
-        return <PageLoading message='Cargando sesion...' />;
-    }
-     
-    if(isProfileComplete(profile)){
-        return  <RouteLayout>{children}</RouteLayout>
+    const { data, loading, error, execute } = useAsync(userService.isVerifiedProfile);
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        execute();
+    }, [execute]);
+
+    if (loading || data === undefined) {
+        return <PageLoading />;
     }
 
-    return <Navigate to={`/complete-registration?source=${window.location.pathname}`} />;
+    if(error?.code == "TOKEN_EXPIRED"){
+         return <PageLoading />;
+    }
+
+    if(error){
+        return <PageError handle={()=>navigate('/home')} />
+    }
+
+    if (!data?.verified == false) {
+        return <Navigate to={`/complete-registration?source=${window.location.pathname}`} />;
+    }
+    return  <RouteLayout>{children}</RouteLayout>
+
 }

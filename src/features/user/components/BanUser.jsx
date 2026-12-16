@@ -6,7 +6,7 @@ import { arrayToDate } from "@utils/mappers.js";
 import { Button } from "react-bootstrap";
 import { useUrlState } from "@/hooks/useUrlState";
 import FetchState from "@/components/common/FetchState";
-import userDefault from "/user-default-xs.png";
+import userDefault from "@assets/icons/user-default-xs.png";
 import ImageWithFallback from "@/components/common/ImageWithFallback";
 import StatusBadge from "@/components/common/StatusBadge";
 import FormCreateBan from "./FormCreateBan";

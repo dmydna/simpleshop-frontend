@@ -19,12 +19,6 @@ export default function DataState({
 
   if (loading) return <PageLoading />;
 
-  if (error?.code === 'TOKEN_EXPIRED') {
-    const currentPath = window.location.pathname.replace(/\/+$/, '');
-    const redirectUrl = encodeURIComponent(window.location.pathname + window.location.search);
-    return <Navigate to={`${currentPath}?modal=expiredsession&redirect_url=${redirectUrl}`} replace />;
-  }
-
   if (error) {
     return <FallbackError fixes error={error} handle={() => onRetry?.()} />;
   }

@@ -14,15 +14,9 @@ export default function FetchStateModal({ children, hook, version = false, onSuc
     const { setSearchParams } = useUrlState()
 
     const [show, setShow] = useState(false);
-    const navigate = useNavigate();
 
     useEffect(() => {
-        
-        if (error?.code === 'TOKEN_EXPIRED'){
-            navigate(`${window.location.pathname}?modal=expiredsession`)
-            return  <>{children}</>
-        }
-
+    
         if (success == true || error){
             setShow(true)
         }

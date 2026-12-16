@@ -1,8 +1,5 @@
 import React from "react";
-import {Link, useNavigate} from "react-router-dom";
-import { Button, Card, Container } from "react-bootstrap";
-import warningIMG from "/src/assets/404.png"
-import Img1 from "/src/assets/web_404_crop.png"
+import {useNavigate} from "react-router-dom";
 import '/src/styles/animations.css'
 import {FeedbackMessage} from "@common/FeedbackMessage.jsx";
 import CenterLayout from "@/components/layout/CenterLayout";

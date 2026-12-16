@@ -4,7 +4,7 @@ import { useCallback } from "react";
 
 export default function DockbarToggle({id, className}){
 	
-	const {isAdmin, isAuth} = useAuthContext()
+	const authContext = useAuthContext()
 
 	const handle = useCallback(()=>{
 		if (document.querySelector("body")) {
@@ -20,7 +20,7 @@ export default function DockbarToggle({id, className}){
 
 	return (
 		<>
-		{isAdmin &&
+		{authContext?.isAdmin &&
 	    	<div id={id} 
 	    		onClick={()=>handle()}
 	    		style={{left: 5, zIndex:1051}} className={`pointer ${className}`}>

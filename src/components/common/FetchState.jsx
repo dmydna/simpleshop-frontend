@@ -26,20 +26,8 @@ import { useNavigate } from "react-router-dom";
 function FetchState({ children, hook }) {
     
     const { loading, error, setError, success, setSuccess } = hook;
-    const navigate = useNavigate();
-
-/*    useEffect(()=>{
-        setSuccess(false);
-        setError(null);
-    },[])*/
-
 
     if(loading) {return <PageLoading />};
-
-    if (error?.code === 'TOKEN_EXPIRED'){
-      navigate(`${window.location.pathname}?modal=expiredsession`)
-      return  <>{children}</>
-    }
     
     if(error)   {
         return (<FallbackError error={error}  handle={() => setError(null)} />)

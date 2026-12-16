@@ -175,3 +175,49 @@ export const pillColor = Object.freeze({
    "Out Stock": "pill-danger",
    "Pending":   "pill-secondary"
 })
+
+
+
+export const ERROR_CODE = Object.freeze({
+  // Auth & Permisos
+  BAD_CREDENTIALS: 401,
+  TOKEN_EXPIRED: 401,
+  UNAUTHORIZED_ACCESS: 403,
+  ACCOUNT_DISABLED: 403,
+
+  // Validación, Carrito & Checkout
+  INVALID_INPUT: 400,
+  EMPTY_CART: 400,
+  INVALID_COUPON: 422,
+  COUPON_EXPIRED: 422,
+  MIN_PURCHASE_NOT_MET: 422,
+  INVALID_SHIPPING_ADDRESS: 422,
+
+  // Recursos no encontrados
+  PRODUCT_NOT_FOUND: 404,
+  ORDER_NOT_FOUND: 404,
+  USER_NOT_FOUND: 404,
+  CART_ITEM_NOT_FOUND: 404,
+
+  // Conflictos (stock, precio, estado de orden, duplicados)
+  USERNAME_ALREADY_EXISTS: 409,  
+  EMAIL_ALREADY_EXISTS: 409,  
+  OUT_OF_STOCK: 409,
+  INSUFFICIENT_STOCK: 409,
+  PRICE_CHANGED: 409,
+  DUPLICATE_EMAIL: 409,
+  DUPLICATE_SKU: 409,
+  ORDER_ALREADY_PAID: 409,
+  ORDER_CANNOT_BE_CANCELLED: 409,
+
+  // Pagos
+  PAYMENT_FAILED: 402,
+  PAYMENT_DECLINED: 402,
+  PAYMENT_GATEWAY_ERROR: 502,
+  REFUND_FAILED: 502,
+
+  // Rate limit & Servidor
+  RATE_LIMIT_EXCEEDED: 429,
+  INTERNAL_SERVER_ERROR: 500,
+  SERVICE_UNAVAILABLE: 503,
+});
