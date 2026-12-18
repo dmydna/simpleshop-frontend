@@ -21,7 +21,7 @@ function FallbackNotContent() {
                     title="Page is Empty"
                     message={msg_admin}
                     icon="bi-plus-square"
-                    actionLabel="+ Add Content"
+                    actionLabel="Get start"
                     onAction={addContent}
                 />) : (
                 <FeedbackMessage

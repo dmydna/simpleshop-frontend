@@ -19,7 +19,10 @@ export default function SessionCheckouts({ children }) {
     }
 
     if (latestOrder?.status === "PENDING" && latestOrder?.id != null) {
-        return <Navigate to={`/checkouts/${latestOrder.id}`} replace />;
+        return <Navigate 
+            to={`/order/${latestOrder.id}?checkout=true`} 
+            replace 
+        />;
     }
 
     return <>{children}</>;

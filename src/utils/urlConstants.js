@@ -12,6 +12,7 @@ export const LIST_PARAMS = {
 
 
 export const URL_PARAMS = {
+  CHECKOUT: 'checkout',
   SOURCE: 'source',
   VIEWPORT: 'viewport',
   REDIRECT_URL: 'redirect_url',

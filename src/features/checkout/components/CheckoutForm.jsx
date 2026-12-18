@@ -76,7 +76,7 @@ function PaymentForm({ validateForm }) {
             <h4 className="mb-4 fw-semibold">Payment</h4>
             <div className="">
               <span className="small d-block mb-1">Cards Accepted :</span>
-              <div className="d-flex gap-3 mx-3 credit-card-container">
+              <div style={{height: "33px"}} className="d-flex gap-3 mx-3 credit-card-container">
                 <i className="mi mi-paypal fs-1" />
                 <i className="mi mi-mastercad fs-1" />
                 <i className="mi mi-visa fs-1" />

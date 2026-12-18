@@ -1,5 +1,6 @@
 import { Table } from 'react-bootstrap';
 import MyOrderRating from '@f/order/components/MyOrderRating';
+import BadgeSoft from '@/components/common/BadgeSoft';
 
 
 
@@ -44,7 +45,12 @@ export default function OrderTable({ className, content }) {
                                 {/* RATING */}
                                 <td className='text-secondary'>
                                     <div style={{ lineHeight: '4.2' }}>
-                                            <MyOrderRating  {...item}/>
+                                            {item?.status != "PENDING" && <MyOrderRating  {...item}/>}
+                                            {item?.status == "PENDING" && 
+                                            <BadgeSoft style={{lineHeight: '15px'}} variant='success'>
+                                                <i className='bi bi-clock me-2'></i>
+                                                in process
+                                            </BadgeSoft> }    
                                     </div>
                                 </td>
 

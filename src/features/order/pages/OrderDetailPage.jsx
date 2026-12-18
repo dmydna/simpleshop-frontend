@@ -10,12 +10,13 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import MyOrderStatus from "../components/MyOrderStatus";
 import { useUrlParams } from "@/hooks/useUrlParams";
+import OrderActions from "../components/OrderActions";
 
 export default function OrderDetailPage() {
   const { hash } = useParams();
   const { setOrderHash, currentOrder, refreshElem, setCurrentOrder } =
     useOrder();
-  const { id, pageVersion } = useUrlParams();
+  const { id, pageVersion, checkout } = useUrlParams();
   const [showReview, setShowReview] = useState(false);
   const { searchParams, setSearchParams } = useUrlState();
   const navigate = useNavigate();
@@ -49,7 +50,8 @@ export default function OrderDetailPage() {
         </PurchaseLayout.Main>
         <PurchaseLayout.Detail>
           { !id && <MyOrderDetail currentOrder={currentOrder} /> }
-          { !id && <MyOrderStatus status={currentOrder?.status}  /> }
+          { !id && !(checkout == 'true') && <MyOrderStatus status={currentOrder?.status}  /> }
+          { !id &&  (checkout == 'true') && <OrderActions /> }
           { id  && <FormReview close={closeReview} /> }
         </PurchaseLayout.Detail>
       </PurchaseLayout>

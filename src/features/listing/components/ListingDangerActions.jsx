@@ -19,8 +19,8 @@ const Message = ({id, url}) => {
 
 	return (
 		<div style={{fontSize: '14px', lineHeight: '20px'}} className="p-1">
-			<p className="mb-0">Esta accion es <b>{state[url][1]} </b>.</p>
-			<span>Desea continuar con la <b> {state[url][0]} </b>
+			<p className="mb-0">Esta accion es <b>{Array.isArray(state[url]) && state[url][1] || '' } </b>.</p>
+			<span>Desea continuar con la <b> {Array.isArray(state[url]) && state[url][0]} </b>
 			 del producto <b>#{id} </b></span>?
 		</div>
 	)   

@@ -1,7 +1,7 @@
 import CartNavButton from "@/features/cart/components/CartNavButton";
 import { useUrlState } from "@/hooks/useUrlState";
 import { URL_PARAMS } from "@/utils/urlConstants";
-import { redirect, useNavigate } from "react-router-dom";
+import { redirect } from "react-router-dom";
 
 export default function CheckoutAction({cancelPay, confirmPay, orderId, clearCart}) {
 
@@ -25,12 +25,12 @@ export default function CheckoutAction({cancelPay, confirmPay, orderId, clearCar
 
       <CartNavButton
         handle={handleCancel}
-        title="Cancelar"
+        title="Cancel"
         variant="light"
         visible
       />
 
-      <CartNavButton handle={handleConfirm} title="Continuar" visible />
+      <CartNavButton handle={handleConfirm} title="Pay Now" visible />
 
       {/* <CartNavButton
         visible={true}

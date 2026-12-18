@@ -115,6 +115,7 @@ function App() {
               <OrderDetailPage />
             </ProtectedRoute>  
             } />
+
             <Route path="/contact" element={<Contact />} />
             <Route path="/complete-registration" element={
               <ProtectedRoute>

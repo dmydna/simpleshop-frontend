@@ -148,7 +148,7 @@ export const ModalParamHeader = ({ children, close=false}) => {
     const handleClose = useContext(ModalParamContext);
 
     return (
-        <div className="d-flex align-items-center justify-content-between mb-4">
+        <div className="d-flex align-items-center justify-content-between mb-2">
             <h1 className="fs-4 m-0">{children}</h1>
             <ButtonCircle className="border-0" onClick={handleClose}>
                 <i className="bi-x-lg"></i>

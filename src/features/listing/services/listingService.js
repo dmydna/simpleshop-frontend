@@ -72,16 +72,6 @@ export const listingService = {
         return response;  
     },
 
-    // POST: Subir imagen para listing
-    imageUpload: async (id, selectedFile) => {
-        const formData = new FormData();
-        formData.append("file", selectedFile); 
-        const finalEndpoint = `${BASE_ENDPOINT}/${id}/upload-image`;
-        const response = await api.post(finalEndpoint, formData);
-        return response;  
-    },
-
-
     // PUT: Editar Listing (permite editar las imagenes)
     update: async (id, data, selectedFiles = null) => {
 
