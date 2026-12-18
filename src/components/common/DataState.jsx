@@ -17,10 +17,15 @@ export default function DataState({
   const [searchParams] = useSearchParams();
   const hasFilters = Boolean(searchParams.toString());
 
-  if (loading) return <PageLoading />;
+  if (loading) return (<div className='py-5'> <PageLoading /></div>)
+
+  ;
 
   if (error) {
-    return <FallbackError fixes error={error} handle={() => onRetry?.()} />;
+    return(
+    <div style={{maxWidth: '320px'}} className="mx-auto py-5 my-5">
+      <FallbackError fixes error={error} handle={() => onRetry?.()} />
+    </div>)
   }
 
   const isEmpty = !data || data.length === 0;

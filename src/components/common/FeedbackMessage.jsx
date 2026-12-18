@@ -3,6 +3,7 @@ import FeedbackError from "@common/FeedbackError"
 import { IconTint, IconTintyColor } from "./IconTintyColor";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import {  useNavigate } from "react-router-dom";
+import ButtonSoft from "./ButtonSoft";
 
 
 export const FeedbackMessage = ({
@@ -56,7 +57,7 @@ export const FeedbackMessage = ({
                     {/* Texto refinado */}
                     <h3 className="fs-5 fw-light text-dark mb-2">{title}</h3>
                     <p 
-                       className="text-muted small mx-auto mb-4" 
+                       className="text-muted small mx-auto mb-2" 
                        style={{ overflow: 'auto', maxWidth: '280px', lineHeight: '1.4' }}>
                         { error ? displayMessage.substr(0, 90) + "..." : message }
                     </p>
@@ -68,13 +69,17 @@ export const FeedbackMessage = ({
                     )}
                     {/* Botón condicional (solo aparece si hay una acción) */}
                     {(onAction || redirectUrl || source) && (
-                        <button
-                            className="btn btn-sm btn-light px-4 py-2 border-secondary-subtle  shadow-sm"
-                            style={{ fontSize: '0.55rem', letterSpacing: '0.05rem', borderRadius: '20px' }}
+                        <ButtonSoft
+                            variant={variant}
+                            className="btn btn-sm rounded-3 my-2 px-2 py-1"
                             onClick={() => handleAction(onAction, redirectUrl, source)}
-                        >
-                            {actionLabel?.toUpperCase()}
-                        </button>
+                        >  
+                                {config?.button?.icon && 
+                                  <i className={`bi ${config?.button?.icon} me-2`} />
+                                }
+                                {actionLabel}
+                            
+                        </ButtonSoft>
                     )}
 
                 </div>

@@ -44,7 +44,7 @@ const ListingTable = ({ className }) => {
     return (
         <DataState
             loading={loading}
-            error={error}
+            error={!error}
             data={content}
             onRetry={ refreshData }
             emptyComponent={<ListingEmpty />}

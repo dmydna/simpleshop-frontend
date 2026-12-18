@@ -1,11 +1,13 @@
 import { Button } from "react-bootstrap";
 
 export default function ButtonSoft({
+  className,
 	children, 
 	onClick=()=>{}, 
 	variant="primary",
   form,
 	disabled=false, 
+  border=false,
 	style={},
   type
 }){
@@ -16,11 +18,13 @@ export default function ButtonSoft({
         form={form}
         disabled={disabled}
         style={style}
-        className={`p-2 w-100 
+        variant={variant}
+        className={`p-2 
           bg-${variant} bg-opacity-10   
           text-${variant} text-truncate fw-medium 
-          shadow-none border-0 rounded 
-          overflow-hidden`}
+          shadow-none rounded 
+          ${border ? 'border':'border-0'}
+          overflow-hidden ${className}`}
         onClick={onClick}
       > 
         {children}
