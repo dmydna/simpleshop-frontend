@@ -1,4 +1,4 @@
-import { HoverIcon } from "@/components/common/FloatButtonCollection"
+import { FilledButton } from "@/components/common/ButtonCollection"
 import { URL_LISTING_CRUD } from "@/utils/links"
 import { useNavigate } from "react-router-dom"
 
@@ -11,7 +11,7 @@ export default function EditFloatButton({item}){
 
 
 	return (
-        <HoverIcon
+        <FilledButton
            className="border rounded-circle bg-wh01" 
            action={handleEdit}
            icon="pencil"

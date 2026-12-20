@@ -18,7 +18,7 @@ function CartEmpty(){
         <FeedbackMessage
             title="Your cart is empty."
             message={msg}
-            icon="bi-cart-x icn-xl"
+            icon="bi-cart-x fs-xl"
             actionLabel="agregar al cart"
             onAction={goToHome}
         >

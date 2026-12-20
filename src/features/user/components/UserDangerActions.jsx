@@ -15,10 +15,11 @@ const asyncOptions = {
 }
 
 const Message = ({id, action}) => {
+
 	return (
 		<div style={{fontSize: '14px'}} className="p-1">
 			<p className="mb-0">Esta accion es <b>permanente</b>.</p>
-			<span>Desea continuar con la <b> {action} </b>
+			<span>Desea continuar con la <b> eliminacion </b>
 			 del producto <b>#{id} </b></span>?
 		</div>
 	)   

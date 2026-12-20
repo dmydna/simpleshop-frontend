@@ -1,5 +1,5 @@
 import { Button } from "react-bootstrap";
-import { IconTintyColor } from "@/components/common/IconTintyColor";
+import { IconTintyColor } from "@/components/common/ButtonCollection";
 import { useCheckout } from "@/features/checkout/hooks/useCheckout";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/features/cart/contexts/CartContext";
@@ -11,14 +11,14 @@ import { useCallback, useMemo } from "react";
 
 export default function CancelOrderModal({ close }) {
 
-    const { orderId } = useParams()
+    const { orderId, hash } = useParams()
     const { usefetch, loading, cancelPay } = useCheckout();
 
     const { clearCart } = useCart();
     const navigate = useNavigate();
 
 
-    const handleCancel = useCallback(() => cancelPay(orderId, clearCart), [orderId]); 
+    const handleCancel = useCallback(() => cancelPay(orderId || hash, clearCart), [orderId, hash]); 
 
     const checkout = useMemo(()=>{
         return usefetch

@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import UserDangerAction from "./UserDangerActions";
 import { modalQuery } from "@/utils/enums";
+import { MODE } from "@/utils/urlConstants";
 
 
 
@@ -52,14 +53,17 @@ export default function UserActions({ close, className }) {
    }),[currentItem])
 
 
-   const handle = useMemo(()=> ({
-        ban:     () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-create`),
-        unban:   () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-update`),
-        clone:   () => navigate(`${FORM_URL}?mode=create&id=${currentItem.id}`),
-        edit:    () => navigate(`${FORM_URL}?mode=edit&id=${currentItem.id}`),
-        summary: () => navigate(`${FORM_URL}?mode=view&id=${currentItem.id}`),
-        delete:    () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE}   ) ),
-   }),[currentItem])
+   const handle = useMemo(()=> {
+        const common = `id=${currentItem.id}&source=${window.location.pathname}`
+        return {
+            ban:     () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-create`),
+            unban:   () => navigate(`${CURRENT_URL}?id=${currentItem?.id}&modal=ban-update`),
+            clone:   () => navigate(`${FORM_URL}?mode=${MODE.CREATE}&${common}`),
+            edit:    () => navigate(`${FORM_URL}?mode=${MODE.EDIT}&${common}`),
+            summary: () => navigate(`${FORM_URL}?mode=${MODE.VIEW}&${common}`),
+            delete:    () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE}   ) ),
+        }
+    },[currentItem])
 
 
     return (

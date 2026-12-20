@@ -41,21 +41,23 @@ export default function ListingActions({ close, className }) {
         inactive: currentItem?.meta?.status == "INACTIVE"
    }),[currentItem])
 
-    const handle = useMemo(()=> ({
-        // modificar estatus:
-        delete:    () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE}   ) ),
-        activate:  () => setSearchParams(prev => ({...prev, modal: modalQuery.ACTIVATE} ) ),
-        deactive:  () => setSearchParams(prev => ({...prev, modal: modalQuery.DEACTIVATE} ) ),
-        // otras actiones:
-        create:  () => navigate(`${FORM_URL}?mode=${MODE.CREATE}`),
-        specs :  () => navigate(`${URL_PRODUCT_CRUD}?mode=${MODE.VIEW}
-            &id=${currentItem?.productId}`) ,
-        edit2:   () => navigate(`${FORM_URL}?mode=${MODE.EDIT_DRAFT}&id=${currentItem?.id}`), 
-        clone:   () => navigate(`${FORM_URL}?mode=${MODE.CREATE}&id=${currentItem.id}`),
-        edit:    () => navigate(`${FORM_URL}?mode=${MODE.EDIT}&id=${currentItem.id}`),
-        summary: () => navigate(`${FORM_URL}?mode=${MODE.VIEW}&id=${currentItem.id}`),
-        preview: () => navigate(`/p/${currentItem.id}`),
-   }),[currentItem])
+    const handle = useMemo(()=> {
+        const common = `id=${currentItem.id}&source=${window.location.pathname}`
+        return{
+            // modificar estatus:
+            delete:    () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE}   ) ),
+            activate:  () => setSearchParams(prev => ({...prev, modal: modalQuery.ACTIVATE} ) ),
+            deactive:  () => setSearchParams(prev => ({...prev, modal: modalQuery.DEACTIVATE} ) ),
+            // otras actiones:
+            create:  () => navigate(`${FORM_URL}?mode=${MODE.CREATE}`),
+            specs :  () => navigate(`${URL_PRODUCT_CRUD}?mode=${MODE.VIEW}&${common}`) ,
+            edit2:   () => navigate(`${FORM_URL}?mode=${MODE.EDIT_DRAFT}&${common}`), 
+            clone:   () => navigate(`${FORM_URL}?mode=${MODE.CREATE}&${common}`),
+            edit:    () => navigate(`${FORM_URL}?mode=${MODE.EDIT}&${common}`),
+            summary: () => navigate(`${FORM_URL}?mode=${MODE.VIEW}&${common}`),
+            preview: () => navigate(`/p/${currentItem.id}`)
+        }
+    },[currentItem])
 
 
 

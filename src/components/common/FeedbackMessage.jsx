@@ -1,6 +1,6 @@
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
 import FeedbackError from "@common/FeedbackError"
-import { IconTint, IconTintyColor } from "./IconTintyColor";
+import { IconTint, IconTintyColor } from "./ButtonCollection";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import {  useNavigate } from "react-router-dom";
 import ButtonSoft from "./ButtonSoft";

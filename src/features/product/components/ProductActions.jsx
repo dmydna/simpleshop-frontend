@@ -50,14 +50,17 @@ export default function ProductActions({ close, className }) {
         inactive: currentItem?.meta?.status == "INACTIVE"
    }),[currentItem])
 
-   const handle = useMemo(()=> ({
-        clone:    () => navigate(`${FORM_URL}?mode=create&id=${currentItem.id}`),
-        edit:     () => navigate(`${FORM_URL}?mode=edit&id=${currentItem.id}`),
-        summary:  () => navigate(`${FORM_URL}?mode=view&id=${currentItem.id}`),
-        deactive: () => setSearchParams(prev => ({...prev, modal: modalQuery.DEACTIVATE})),
-        activate: () => setSearchParams(prev => ({...prev, modal: modalQuery.ACTIVATE})),
-        delete:   () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE})),
-   }),[currentItem])
+   const handle = useMemo(()=> {
+        const common = `id=${currentItem.id}&source=${window.location.pathname}`
+        return{
+            clone:    () => navigate(`${FORM_URL}?mode=${MODE.CREATE}&${common}`),
+            edit:     () => navigate(`${FORM_URL}?mode=${MODE.EDIT}&${common}`),
+            summary:  () => navigate(`${FORM_URL}?mode=${MODE.VIEW}&${common}`),
+            deactive: () => setSearchParams(prev => ({...prev, modal: modalQuery.DEACTIVATE})),
+            activate: () => setSearchParams(prev => ({...prev, modal: modalQuery.ACTIVATE})),
+            delete:   () => setSearchParams(prev => ({...prev, modal: modalQuery.DELETE})),
+        }
+    },[currentItem])
 
 
     return (

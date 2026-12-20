@@ -1,4 +1,4 @@
-import ButtonCircle from "@/components/common/ButtonCircle";
+import ButtonFloat from "@/components/common/ButtonFloat";
 import { useUrlState } from "@/hooks/useUrlState";
 import MyCartTable from "@f/cart/components/MyCartTable.jsx";
 import { Card } from "react-bootstrap";
@@ -22,10 +22,10 @@ export const MyCart = ({ children, className, clearCart, cartItems }) => {
                       My cart({cartItems.length})
                     </p>
 
-                    <ButtonCircle style={{padding: "4px"}} className="border-0 fade-hover">
+                    <ButtonFloat style={{padding: "4px"}} className="border-0 fade-hover">
                     <i onClick={ handleClear }
                         style={{ fontSize: "xx-large" }} className="bi bi-x"></i>
-                    </ButtonCircle>
+                    </ButtonFloat>
                 </div>
                 <hr />
                 <MyCartTable content={cartItems} />

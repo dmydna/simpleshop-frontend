@@ -1,6 +1,5 @@
 import React from "react";
 import {useNavigate} from "react-router-dom";
-import '/src/styles/animations.css'
 import {FeedbackMessage} from "@common/FeedbackMessage.jsx";
 import CenterLayout from "@/components/layout/CenterLayout";
 

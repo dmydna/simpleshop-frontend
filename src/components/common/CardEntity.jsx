@@ -1,21 +1,21 @@
-import { IconTint } from "@/components/common/IconTintyColor";
+import { IconTint } from "@/components/common/ButtonCollection";
 import { Card } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import OffCanvasToggle from "./OffCanvasToggle";
+import { useUrlParams } from "@/hooks/useUrlParams";
 
 
 
-export default function CardEntity({
-    to, variant, ico, title, className ,description, children }) {
+export default function CardEntity({ variant, ico, title, className ,description, children }) {
 
 	const navigate = useNavigate()
+    const {source} = useUrlParams()
 
     return (
         <Card  className={`border-0 p-0 text-start flex-row ${className}`}>
 
             <div className="d-block mx-auto position-relative">
  
-            <div className="h-100 m-3 pointer" onClick={() => navigate(to)}>
+            <div className="h-100 m-3 pointer" onClick={() => navigate(source)}>
             	<IconTint
             		variant={variant} 
             		icon={ico} 
@@ -24,7 +24,7 @@ export default function CardEntity({
         	</div>
 
             <Card.Body className="rounded mt-2 ps-1 overflow-hidden me-3">
-                <Card.Title  className='fs-6 mb-0 text-capitalize'>
+                <Card.Title  className='fs-6 mb-1 text-capitalize'>
                     { title || "entity" }
                 </Card.Title>
                 <Card.Text className="mb-0 d-inline-block">

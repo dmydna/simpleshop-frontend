@@ -1,4 +1,3 @@
-import { IconTint } from "@/components/common/FloatButtonCollection";
 import ImageWithFallback from "@/components/common/ImageWithFallback.jsx";
 import { useAuthContext } from "@/features/auth/contexts/AuthContext.jsx";
 import {  useEffect, useState } from "react";
@@ -10,6 +9,7 @@ import { URL_DASHBOARD, URL_USER_FAVORITE, URL_USER_PURCHASES } from "@/utils/li
 import { useAsync } from "@/hooks/useAsync";
 import { userService } from "@features/user/service/userService";
 import { useUrlParams } from "@/hooks/useUrlParams";
+import ButtonFloat from "@/components/common/ButtonFloat";
 
 
 function UserDropdown({ className }) {
@@ -64,11 +64,9 @@ function UserDropdown({ className }) {
 
         >
           {!isAuth &&
-            <IconTint 
-              style={{ padding: '5px'}}
-              icon={'person'}
-              className={'fs-4 rounded-circle d-none d-md-block'}
-            />
+            <ButtonFloat className={'d-none d-md-block border-0'}>
+              <i className="bi bi-person fs-4"/>
+            </ButtonFloat>
           }
           {isAuth && 
             <ImageWithFallback 

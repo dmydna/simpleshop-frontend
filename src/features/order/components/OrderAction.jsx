@@ -4,7 +4,7 @@ import { useUrlState } from "@/hooks/useUrlState";
 import { useNavigate, useParams } from "react-router-dom";
 import CancelOrderModal from "./CancelOrderModal";
 
-export default function OrderActions() {
+export default function OrderAction() {
   
   const { hash } = useParams();
   const { setSearchParams } = useUrlState() 
@@ -35,7 +35,7 @@ export default function OrderActions() {
         />
 
       </div>
-      <ModalParam size="md" param="modal=cancel-order">
+      <ModalParam size="sm" param="modal=cancel-order">
         {(close) => <CancelOrderModal close={close} />}
       </ModalParam>
     </div>

@@ -1,5 +1,5 @@
 import FetchState from "@/components/common/FetchState";
-import { IconTint } from "@/components/common/FloatButtonCollection";
+import { TintedButton } from "@/components/common/ButtonCollection";
 import PlaceholderIcon from "@/components/common/PlaceholderIcon";
 import { useReview } from "@/features/review/hooks/useReview";
 import { useForm } from "@/hooks/useForm.js";
@@ -63,7 +63,7 @@ function FormReview({className, close}) {
                             title="Califica tu producto"
                         />
                         {close && (
-                            <IconTint
+                            <TintedButton
                                 style={{marginTop: '-10px'}}
                                 className={'position-absolute top-0 right-0 rounded-circle'}
                                 action={close}

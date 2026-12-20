@@ -1,4 +1,3 @@
-import { ToggleIcon } from "@/components/common/FloatButtonCollection";
 import { favoriteService } from "@/features/favorite/services/favoriteService";
 import { useAsync } from "@/hooks/useAsync";
 import { useUrlState } from "@/hooks/useUrlState";
@@ -7,6 +6,7 @@ import { toast } from "react-toastify";
 import { Spinner } from "react-bootstrap";
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
 import { useUrlParams } from "@/hooks/useUrlParams";
+import { SwitchButton } from "@/components/common/ButtonCollection";
 
 export default function FavoriteFloatButton({item, style, className}){
 
@@ -75,12 +75,12 @@ export default function FavoriteFloatButton({item, style, className}){
                <Spinner size="sm"/>
             </span>}
          {!createFavorite?.loading &&
-            <ToggleIcon
-               disabled= { item?.meta?.status !== "ACTIVE" }
-               status={ isFavorite }
-            	style={ style }
-               className={`border rounded-circle bg-wh01 ${className}`}
-               action={ () => toggleFavorite(isAuth) }
+            <SwitchButton
+               on={isFavorite}
+            	style={style}
+               onClick={() => toggleFavorite(isAuth)}
+               className={className}
+               disabled= {item?.meta?.status !== "ACTIVE"}
                icon="heart"
             />}
       </>

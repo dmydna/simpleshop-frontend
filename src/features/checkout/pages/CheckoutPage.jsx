@@ -72,7 +72,7 @@ export default function CheckoutPage() {
           />
         </PurchaseLayout.Detail>
         <PurchaseLayout.Toolkit>
-            <ModalParam size="md" param="modal=cancel-order">
+            <ModalParam size="sm" param="modal=cancel-order">
                 {(close) => <CancelOrderModal close={close}  />}
             </ModalParam>
         </PurchaseLayout.Toolkit>

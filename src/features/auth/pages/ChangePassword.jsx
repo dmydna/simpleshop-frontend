@@ -2,7 +2,7 @@ import { Container, Row } from "react-bootstrap";
 import React from "react";
 import ChangePasswordForm from "@features/auth/components/ChangePasswordForm.jsx";
 import PageFormLayout from "@/components/layout/PageFormLayout";
-import ButtonCircle from "@/components/common/ButtonCircle";
+import ButtonFloat from "@/components/common/ButtonFloat";
 import GoToBack from "@/components/common/GoToBack";
 
 

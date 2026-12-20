@@ -2,7 +2,7 @@ import { useCart } from "@f/cart/contexts/CartContext.jsx";
 import { useNavigate } from "react-router-dom";
 import { URL_CART } from "@utils/links"
 import BadgeCount from "@common/BadgeCount"
-import ButtonCircle from "@/components/common/ButtonCircle";
+import ButtonFloat from "@/components/common/ButtonFloat";
 
 function CartButton({size}){
 
@@ -11,14 +11,14 @@ function CartButton({size}){
 
 
     return(
-        <ButtonCircle 
+        <ButtonFloat 
             size={size || 45} 
             className="border-0 position-relative" 
             onClick={() =>navigate(URL_CART)}
         >
             <i className={`bi bi-cart3 fs-4`}></i>
             {cartCount != 0 && <BadgeCount quantity={cartCount} /> }
-        </ButtonCircle>
+        </ButtonFloat>
     )
 }
 

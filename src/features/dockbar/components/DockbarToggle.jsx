@@ -1,5 +1,5 @@
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
-import { IconTint } from "@common/IconTintyColor";
+import { IconTint } from "@/components/common/ButtonCollection";
 import { useCallback } from "react";
 
 export default function DockbarToggle({id, className}){

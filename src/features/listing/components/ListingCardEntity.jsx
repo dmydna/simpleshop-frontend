@@ -1,67 +1,33 @@
 import CardEntity from "@/components/common/CardEntity";
-import { useMemo, useEffect } from "react";
 import { URL_LISTING_LIST } from "@/utils/links";
-import { statsService } from "@/features/stats/services/statsService";
 import StatusBadge from "@/components/common/StatusBadge"
-import { useAsync } from "@/hooks/useAsync";
-import { listingService } from "@features/listing/services/listingService";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import { MODE } from "@/utils/enums";
 import { useUrlState } from "@/hooks/useUrlState";
+import { useCardEntity } from "@/hooks/useCardEntity";
+import { productService } from "@/features/product/services/productService";
+import CopyButton from "@/components/common/CopyButton";
 
 export default function ListingCardEntity(){
 	
-
-	const { id, mode, tableVersion } = useUrlParams()
-    const { setSearchParams } = useUrlState()
-
-    const stats_config = {field: "status", entity: "listings"};
-    const getstatus = useAsync(listingService.getStatus);
-    const getstats  = useAsync(statsService.getStatsByField)
-
-    useEffect(() => {
-        getstats.execute(stats_config)
-        if (id) { 
-            getstatus.execute(id) 
-        }
-        if (tableVersion) {  
-            getstatus.execute(id);  
-            getstats.execute(stats_config)
-        }
-    }, [id, tableVersion])
-
-
-	const description = useMemo(() => {
-        if (id) {  return `# ${id}`  }
-        if (Array.isArray(getstats.data)) {
-            const data = getstats.data[0];
-            return `${data?.count || ''} 
-            ${data?.name.toLowerCase() ? `(${data?.name.toLowerCase()})` : ''}`
-        }
-        return "";
-
-    }, [id, getstats.data])
-
-
-    const title = useMemo(()=>{
-        const entity = "Listing"
-        if(mode) return `${MODE[mode.toUpperCase()]} ${entity}`
-        if(!id) return `${entity} List`
-        if(id) return `Selected ${entity}`
-        return `${entity}`
-    },[id, mode])
+	const { id, mode } = useUrlParams()
+    const {setSearchParams} = useUrlState()
+    const {title, description, status, iconState} = useCardEntity("listing", productService)
 
 	return (
         <CardEntity
             activeBack={mode}
-            to={URL_LISTING_LIST}
             title={title}
-            ico={"bi-sticky"}
+            ico={iconState || "bi-sticky"}
             description={description}
             variant={"primary"}
         >  
             {id &&
-               <StatusBadge className="me-2" style={{ marginLeft: '-2px'}}  status={getstatus?.data?.status} />}
+               <>
+                  <StatusBadge className="me" style={{ marginLeft: '-2px'}}  status={status} />
+                  <CopyButton className={"p-0 d-inline"} value={id} end/>
+               </>
+            }
+
              {mode &&
              <div 
                 className="

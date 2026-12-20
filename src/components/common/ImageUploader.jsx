@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import ButtonCircle from '@common/ButtonCircle'
+import ButtonFloat from '@/components/common/ButtonFloat'
 
 function ImageUploader({ image, setImage, setPreview, preview }) {
 
@@ -100,18 +100,18 @@ function ImageUploader({ image, setImage, setPreview, preview }) {
               style={{ width: '170px', height: '170px', objectFit: 'contain' }}
             />
             <div className="d-flex flex-column">
-                <ButtonCircle 
+                <ButtonFloat 
                    className="mb-1 shadow-xs bg-hover" 
                    onClick={handleRemove}
                  >
                   <i className="bi bi-x-lg text-danger" />
-                </ButtonCircle>  
-                <ButtonCircle  
+                </ButtonFloat>  
+                <ButtonFloat  
                   className="shadow-sm bg-white"
                   onClick={handleClick}
                 >
                   <i className="bi bi-pencil" />
-                </ButtonCircle> 
+                </ButtonFloat> 
             </div>
             </div>
             <div className="mt-3 d-none">

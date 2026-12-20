@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import MyOrderStatus from "../components/MyOrderStatus";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import OrderActions from "../components/OrderActions";
+import OrderAction from "../components/OrderAction";
 
 export default function OrderDetailPage() {
   const { hash } = useParams();
@@ -51,7 +51,7 @@ export default function OrderDetailPage() {
         <PurchaseLayout.Detail>
           { !id && <MyOrderDetail currentOrder={currentOrder} /> }
           { !id && !(checkout == 'true') && <MyOrderStatus status={currentOrder?.status}  /> }
-          { !id &&  (checkout == 'true') && <OrderActions /> }
+          { !id &&  (checkout == 'true') && <OrderAction /> }
           { id  && <FormReview close={closeReview} /> }
         </PurchaseLayout.Detail>
       </PurchaseLayout>

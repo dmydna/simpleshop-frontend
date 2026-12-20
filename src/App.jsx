@@ -1,8 +1,6 @@
-import "@/styles/index.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+import "react-toastify/dist/ReactToastify.css";
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
-import "react-toastify/dist/ReactToastify.css";
 
 
 import ProtectedRoute from "@common/ProtectedRoute";

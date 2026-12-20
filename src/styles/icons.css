@@ -48,12 +48,6 @@
 }
 
 
-.mic:hover{
-  cursor: pointer;
-  border: 2px solid black!important;
-}
-
-
 .mic-visa {
     --svg: url("/src/assets/brand/visa.svg");
     background-color: var(--bg-color);   
@@ -136,10 +130,7 @@
 
 
 
-
-
-
-/* O tamaños absolutos en rem/px si querés exactitud fija */
+/* tamaños absolutos en rem/px*/
 .ico-24 {
   --size: 1.5em!important;  
   width:  var(--size);
@@ -166,19 +157,7 @@
   height: var(--size);
 }
 
-
-.bg-visa {
-  background-color: #1A1F71;
-}
-
-.bg-mastercad {
-  background-color: #EB001B;
-}
-
-.bg-paypal{
-  background-color: #003087;
-}
-
-.bg-discover {
-  background-color: #FF6000;
-}
+.fs-sm { font-size: 3.5rem!important }
+.fs-xs { font-size: 3.5rem!important }
+.fs-lg { font-size: 4.5rem!important }
+.fs-xl { font-size: 5.5rem!important }
