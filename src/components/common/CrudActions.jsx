@@ -1,6 +1,6 @@
 import FetchState from "@/components/common/FetchState";
 import { Button } from "react-bootstrap";
-import ButtonCircle from "./ButtonCircle";
+import ButtonFloat from "./ButtonFloat";
 
 export function CrudActions ({children , close, className, loading, error, setError, success, setSuccess}){
 	
@@ -18,9 +18,9 @@ export function CrudActions ({children , close, className, loading, error, setEr
                             <span className="m-0">Config</span>
                         </p>
                         {close && (
-                            <ButtonCircle className="border-0" onClick={close}>
+                            <ButtonFloat className="border-0" onClick={close}>
                                  <i className="bi-x-lg "></i>
-                            </ButtonCircle>
+                            </ButtonFloat>
                         )}
 
                     </div>

@@ -1,6 +1,6 @@
 import { FeedbackMessage } from "@common/FeedbackMessage.jsx";
 
-function FallbackSuccess({handle}){
+function FallbackSuccess({handle, ignoreParams=false}){
 
     const msg = 'Se guardaron los cambios';
     return (
@@ -11,6 +11,7 @@ function FallbackSuccess({handle}){
                 icon="bi-check-circle"
                 actionLabel={handle ? "aceptar" : null}
                 onAction={handle || null}
+                ignoreParams={ignoreParams}
             />
     )
 }

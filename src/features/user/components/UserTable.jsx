@@ -14,9 +14,8 @@ import UserEmpty from './UserEmpty';
 // TODO: resolver filtro crud de usuarios
 const UserTable = ({  className }) => {
 
-
     const baseHook = useUser();
-    const { content, loading,  totalPages,refreshData,error } = baseHook
+    const { content, loading,  totalPages, refreshData, error } = baseHook
 
     const { setSearchParams } = useUrlState()
     const { id } = useListManagerSync({ baseHook: baseHook })

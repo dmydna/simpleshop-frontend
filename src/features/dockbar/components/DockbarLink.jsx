@@ -1,4 +1,4 @@
-import ButtonCircle from "@/components/common/ButtonCircle";
+import ButtonFloat from "@/components/common/ButtonFloat";
 import { Link } from "react-router-dom";
 
 
@@ -30,9 +30,9 @@ export default function DockbarLink({ label, icon, to, className, style, variant
     >
       <Link className="text-center text-normalize px-2 d-flex flex-column" to={to}>
 
-        <ButtonCircle size={45} style={{padding: '10px'}} className="border-0">
+        <ButtonFloat size={45} style={{padding: '10px'}} className="border-0">
           <i className={`bi ${icon} fs-4 ${classes.color}`} ></i>
-        </ButtonCircle>  
+        </ButtonFloat>  
         <span 
           className={`${classes.color}`} 
           style={{ fontSize: fs || '.7rem' }}

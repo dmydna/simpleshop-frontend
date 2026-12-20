@@ -1,25 +1,24 @@
 import { Button } from "react-bootstrap";
-import { IconTintyColor } from "@/components/common/IconTintyColor";
+import { IconTintyColor } from "@/components/common/ButtonCollection";
 import { useCheckout } from "@/features/checkout/hooks/useCheckout";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/features/cart/contexts/CartContext";
-import { checkout } from "@/utils/schemas";
 import PageLoading from "@/features/fallback/pages/PageLoading";
 import FallbackSuccess from "@/features/fallback/components/FallbackSuccess";
 import FallbackError from "@/features/fallback/components/FallbackError";
-import { useMemo } from "react";
-import { check } from "zod";
+import { useCallback, useMemo } from "react";
+
 
 export default function CancelOrderModal({ close }) {
 
+    const { orderId, hash } = useParams()
     const { usefetch, loading, cancelPay } = useCheckout();
 
-    const { orderId } = useParams();
     const { clearCart } = useCart();
     const navigate = useNavigate();
 
 
-    const handleCancel = () => cancelPay(orderId, clearCart); 
+    const handleCancel = useCallback(() => cancelPay(orderId || hash, clearCart), [orderId, hash]); 
 
     const checkout = useMemo(()=>{
         return usefetch
@@ -32,7 +31,7 @@ export default function CancelOrderModal({ close }) {
         const handleSuccess = () => navigate('/cart')
         return (
             <div className="my-3">
-                <FallbackSuccess handle={handleSuccess}/>
+                <FallbackSuccess handle={handleSuccess} ignoreParams/>
             </div>
         )
     }

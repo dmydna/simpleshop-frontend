@@ -16,7 +16,7 @@ function Cart() {
   const navigate = useNavigate();
 
   const createOrder = useAsync(orderService.createMyOrder, {
-    onSuccess: (order) => navigate(`/checkouts/${order.orderId}`),
+    onSuccess: (order) => navigate(`/order/${order.orderId}?checkout=true`),
   });
 
   return (

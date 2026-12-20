@@ -24,7 +24,7 @@ export default function VerifiedProfile({ children }) {
     }
 
     if(error){
-        return <PageError handle={()=>navigate('/home')} />
+        return <PageError error={error} handle={()=>navigate('/home')} />
     }
 
     if (!data?.verified == false) {

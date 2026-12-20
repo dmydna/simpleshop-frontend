@@ -1,4 +1,3 @@
-import { HoverIcon } from "@/components/common/FloatButtonCollection";
 import { listingService } from "@/features/listing/services/listingService";
 import { useAsync } from "@/hooks/useAsync";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -6,6 +5,7 @@ import { toast } from "react-toastify";
 import { useUrlState } from "@/hooks/useUrlState";
 import { Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
+import { FilledButton } from "@/components/common/ButtonCollection";
 
 export default function StatusFloatButton({ item, style, className }) {
    
@@ -62,7 +62,7 @@ export default function StatusFloatButton({ item, style, className }) {
             <Spinner size="sm"/>
          </span>}
       {!updateStatus?.loading &&
-      <HoverIcon
+      <FilledButton
          style={style}
          disabled={updateStatus.loading}
          className={`border rounded-circle bg-wh01 ${className}`} 

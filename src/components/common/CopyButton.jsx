@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {Button} from "react-bootstrap";
 
-export default function CopyButton({value, message, showMessage=true, className, style}) {
+export default function CopyButton({value, message, showMessage=true, end=false, className, style={}}) {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async () => {
@@ -11,11 +11,14 @@ export default function CopyButton({value, message, showMessage=true, className,
     };
 
     return (
-        <div style={style || {}} className={className || {}}  onClick={handleCopy}>
+        <div style={{ cursor: 'pointer', outline: 'none', ...style}} className={className || ""}  onClick={handleCopy}>
+            {showMessage && end && !copied && <span className="mx-2">{message || value}</span>}
+            {showMessage && end && copied && <span className="mx-2">copied!</span>}
             {copied ?
-                (<i className="bi bi-check-circle btn small bg1-hover p-2 rounded"></i>) :
-                (<i className="bi bi-copy btn  small bg1-hover p-2 rounded"></i>)}
-            {showMessage && <span>{message || value}</span>}
+                (<i className="bi bi-check-circle small  p-0 rounded"></i>) :
+                (<i className="bi bi-copy small  rounded p-0"></i>)}
+            {showMessage && !end && !copied && <span className="mx-2">{message || value}</span>}
+            {showMessage && !end && copied && <span className="mx-2">copied!</span>}
         </div>
     );
 }

@@ -1,6 +1,6 @@
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
 import FeedbackError from "@common/FeedbackError"
-import { IconTint, IconTintyColor } from "./IconTintyColor";
+import { IconTint, IconTintyColor } from "./ButtonCollection";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import {  useNavigate } from "react-router-dom";
 import ButtonSoft from "./ButtonSoft";
@@ -18,6 +18,7 @@ export const FeedbackMessage = ({
                              listFix=false, // force center list fallbacks
                              showDetails = true,
                              config,
+                             ignoreParams=false,
                          }) => {
 
 
@@ -35,6 +36,7 @@ export const FeedbackMessage = ({
     const handleAction = (onAction, redirectUrl, source) => {
         if(typeof onAction == 'function'){ onAction();}
         if(error) return; // solo redirije si no hay error!
+        if(ignoreParams) return;
         if(redirectUrl){navigate(redirectUrl); return}
         if(source){navigate(source);}
     }
@@ -59,7 +61,7 @@ export const FeedbackMessage = ({
                     <p 
                        className="text-muted small mx-auto mb-2" 
                        style={{ overflow: 'auto', maxWidth: '280px', lineHeight: '1.4' }}>
-                        { error ? displayMessage.substr(0, 90) + "..." : message }
+                        { error ? displayMessage.substr(0, 40) + "..." : message}
                     </p>
                    { error && hasDetails && showDetails && (
                        <FeedbackError 

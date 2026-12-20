@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { URL_PARAMS } from '@utils/urlConstants';
+import { check } from 'zod';
 
 export const useUrlParams = () => {
   const [searchParams] = useSearchParams();
@@ -36,7 +37,8 @@ export const useUrlParams = () => {
       redirectUrl: get(URL_PARAMS.REDIRECT_URL),
       tags: get(URL_PARAMS.TAGS),
       viewport: get(URL_PARAMS.VIEWPORT), 
-      source: get(URL_PARAMS.SOURCE)
+      source: get(URL_PARAMS.SOURCE),
+      checkout: get(URL_PARAMS.CHECKOUT),
     };
   }, [searchParams]);
 };

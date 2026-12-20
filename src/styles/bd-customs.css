@@ -1,3 +1,15 @@
+/**
+ * Bootstrap-media-queries
+ * 
+ * @media (max-width: 1399.98px) {  xl  }
+ * @media (max-width: 1199.98px) {  lg  }
+ * @media (max-width: 991.98px)  {  md  }
+ * @media (max-width: 767.98px)  {  sm  }
+ * @media (max-width: 575.98px)  {  xs  }
+ * 
+**/
+
+
 :root {
   /* Brown */
   --bs-brown: #8b5a2b;
@@ -263,4 +275,57 @@
   --bs-btn-active-color: #212529;
   --bs-btn-active-bg: var(--bs-cream);
   --bs-btn-active-border-color: var(--bs-cream);
+}
+
+
+.container,
+.container-xl {
+    padding-inline: clamp(1rem, 4vw, 3rem)!important;
+    /* max-width: 1180px; */
+    max-width: 1280px!important;
+}
+
+
+@media (max-width: 575.98px)  { /* xs */ 
+    .container-xl {
+      padding-inline: 5pt !important;
+    }
+}
+
+
+ /** -- Modal Bootstrap a Bottom Sheets en resolucion md -- **/
+@media (max-width: 767.98px) { /* md */ 
+
+  .modal.fade .modal-dialog {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    top: auto;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out;
+  }
+
+  .modal.show .modal-dialog {
+    transform: translateY(0);
+  }
+
+  .modal-dialog-centered {
+    align-items: end!important;
+  }
+
+  .modal-content {
+    border: 0;
+    border-radius: 1rem 1rem 0 0;
+    max-height: 85vh; /* Deja espacio libre arriba para ver el resto de la app */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-body {
+    overflow-y: auto;
+  }
 }

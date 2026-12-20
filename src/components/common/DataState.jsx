@@ -23,7 +23,7 @@ export default function DataState({
 
   if (error) {
     return(
-    <div style={{maxWidth: '320px'}} className="mx-auto py-5 my-5">
+    <div style={{maxWidth: '350px'}} className="mx-auto py-5 my-5">
       <FallbackError fixes error={error} handle={() => onRetry?.()} />
     </div>)
   }

@@ -36,7 +36,7 @@ export const MyOrderList = ({ className }) => {
       <Card className={"border-0 p-0"}>
         <div className="d-flex align-items-center justify-content-between">
             <p className="h5 fw-bold pt-2">My order</p>
-            <OverlayMenu />
+            {/*<OverlayMenu />*/}
         </div>
         <div className="my-2" />
         <OrderTable content={visibleItems} />

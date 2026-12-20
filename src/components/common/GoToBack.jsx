@@ -1,6 +1,6 @@
 import { useUrlParams } from "@/hooks/useUrlParams"
 import { useNavigate } from "react-router-dom"
-import ButtonCircle from "./ButtonCircle"
+import ButtonFloat from "./ButtonFloat"
 
 export default function GoToBack({style}){
 
@@ -17,11 +17,11 @@ export default function GoToBack({style}){
 		<>
 		{ source &&
         <div onClick={()=>handleclick(source)} 
-            className="mb-2 text-secondary pointer me-3">
-            <ButtonCircle size={40}   
+            className="text-secondary pointer me-3">
+            <ButtonFloat size={40}   
             	className="bg-white border">
                 <i className="bi bi-chevron-left" />
-            </ButtonCircle>
+            </ButtonFloat>
         </div>}
         </>
 	)

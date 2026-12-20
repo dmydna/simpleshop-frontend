@@ -1,22 +1,24 @@
 import CopyButton from "@/components/common/CopyButton";
+import JsonViewer from "@/components/common/JsonViewer";
 
 export default function ErrorLogs({error, message=""}){
 	
 	return (
 		<div className="
+		position-relative
 		bg-danger 
 		text-danger 
 		bg-opacity-10 
 		mt-2 p-1 
-		rounded-2 
 		border 
 		text-start 
 		small
-		overflow-x
+		overflow-y
 		" 
-			style={{ maxHeight: '200px', fontFamily: 'monospace' }}
+			style={{ overflowX: 'hidden' ,overflowY: "auto", maxHeight: '200px', fontFamily: 'monospace' }}
 		>
-			<CopyButton value={JSON.stringify(error)} showMessage={false} className="position-absolute right-0 mx-3" />	
+			<CopyButton style={{marginBottom: '-25px'}} value={JSON.stringify(error) || message} showMessage={false} 
+				className="position-sticky right-0 top-0 me-1 h-100 text-end" />	
 
 			<p className='small'><strong>Mensaje:</strong> {message}</p>
 			{error?.status &&
@@ -30,7 +32,9 @@ export default function ErrorLogs({error, message=""}){
 				<p className='small'><strong>Code:</strong> {error?.code}</p>
 			}
 			{error?.rawData && 
-				<p className='small'><strong>Debug:</strong> {JSON.stringify(error.rawData)} </p>
+				<p className='small'><strong>Debug:</strong> 
+					<JsonViewer data={error?.rawData} />
+				</p>
 			}
 		</div>
 	)

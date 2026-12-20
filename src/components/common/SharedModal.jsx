@@ -45,7 +45,7 @@ export default function SharedModal() {
 						</div>
 
 						<div 
-							className="bg-tint d-flex border justify-content-center align-items-center rounded-3 my-2 px-2 ">
+							className="bg-tint d-flex border justify-content-center align-items-center rounded-3 my-2 px-2 py-2">
 
 							<span style={{ overflowX: 'auto' }} 
 								className="text-nowrap text-secondary flex-fill ">

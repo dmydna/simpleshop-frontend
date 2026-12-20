@@ -82,7 +82,7 @@ export default function MyPurchases() {
                             <RemovableListItem
                                 key={index} 
                                 {...item}
-                                toUrl={`/order/${item?.orderId}`}
+                                toUrl={`/order/${item?.orderId}?source=${window.location.pathname}`}
                                 title={item.name}
                                 description={buildDescription(item)}
                                 className={"mb-1 rounded"}

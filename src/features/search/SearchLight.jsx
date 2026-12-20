@@ -1,4 +1,4 @@
-import ButtonCircle from "@/components/common/ButtonCircle";
+import ButtonFloat from "@/components/common/ButtonFloat";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { useUrlState } from "@/hooks/useUrlState";
 import React, { useEffect, useState } from "react";
@@ -59,22 +59,22 @@ export default function SearchLight({ className }) {
         />
         <span className={`p-0 m-0 border-0`}>
 
-          <ButtonCircle className="border-0 fade-hover" onClick={handleType}>
+          <ButtonFloat className="border-0 fade-hover" onClick={handleType}>
             <i className="bi-gear"></i>
-          </ButtonCircle>
+          </ButtonFloat>
 
           <span className="d-md-none">
-            <ButtonCircle className="border-0 fade-hover" onClick={handleFilter}>
+            <ButtonFloat className="border-0 fade-hover" onClick={handleFilter}>
               <i className="bi-sliders"></i>
-            </ButtonCircle>
+            </ButtonFloat>
           </span>
 
         </span>
 
 
-        <ButtonCircle className="border-0 fade-hover">
+        <ButtonFloat className="border-0 fade-hover">
             <i className="bi-search"></i>
-        </ButtonCircle>
+        </ButtonFloat>
 
       </InputGroup>
     </div>

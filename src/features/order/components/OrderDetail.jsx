@@ -1,3 +1,5 @@
+import ButtonFloat from "@/components/common/ButtonFloat";
+import GoToBack from "@/components/common/GoToBack";
 import Header from "@/components/layout/Header";
 import OrderDetailItem from "@features/order/components/OrderDetailItem";
 import { Card } from "react-bootstrap";
@@ -15,7 +17,10 @@ export default function OrderDetail({
   return (
     <Card className={"border-0"}>
 
+      <div className="d-flex gap-2">
+      <GoToBack/>
       <Card.Text className="h5 fw-bold text-secondary my-2">{title}</Card.Text>
+      </div>
 
       <hr />
 

@@ -1,5 +1,5 @@
 import { Button } from "react-bootstrap";
-import { IconTintyColor } from "@/components/common/IconTintyColor";
+import { IconTintyColor } from "@/components/common/ButtonCollection";
 import { useCart } from "../contexts/CartContext";
 
 function CartClearModal({ close }) {
