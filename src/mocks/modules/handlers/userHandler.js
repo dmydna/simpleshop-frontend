@@ -77,6 +77,22 @@ export const userHandlers = [
   }),
 
 
+
+  http.get(`${BASE_ENDPOINT}/me/verified`, () => {
+    const user = SERVICE.getMyProfile();
+
+    console.log(user)
+    if (!currentLoggedUser || !user) {
+      return HttpResponse.json({ message: 'No autenticado' }, { status: 401 });
+    }
+
+    const match = user.email != null && user.email != "" &&
+      user.firstName != null && user.firstName != "" &&
+      user.lastName != null && user.lastName != ""
+
+    return HttpResponse.json({ verified: match });
+  }),
+
   // PATCH: STATUS
   http.patch(`${BASE_ENDPOINT}/:id/ban-user`, async ({ params, request }) => {
     const { id } = params; 

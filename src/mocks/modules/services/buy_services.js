@@ -23,6 +23,7 @@ export const buy_service = {
         // order.items.forEach( item =>  review_service.create(item, user.id) )
 
         order.status = "PAID"
+        order.items.forEach(i => i.status= "COMPLETED")
         db.update('orders', o => o.id == order.id , o => order )
 
         return true

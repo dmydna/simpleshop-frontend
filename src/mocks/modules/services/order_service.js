@@ -19,6 +19,13 @@ export const order_service = {
         return response_order;
     },
 
+    getLastOrder: () => {
+        const order = db.__find("orders", o => o.status == "PENDING");
+        const response_order =  db.findWithRelations(collection,  o => o.status == "PENDING"  );
+        response_order.status = order.status;
+        return response_order;
+    },
+
 
     create: async (data) => {
         
@@ -27,13 +34,29 @@ export const order_service = {
         // guardado ligero (sin detalles)
         const savedOrder = db.save(
             "orders", 
-            { ...data, failed: [], items:[], operationNumber: Date.now() }
+            { ...data, failed: [], items:[], operationNumber: Date.now(), status: "PENDING" }
         )
         
         // procesar los detalles del pedido (items de la compra)
         await order_service.processOrder(items, savedOrder);
 
-        return savedOrder
+        return savedOrder;
+    },
+
+
+
+    cancel: (id) => {
+        const order = db.update("orders", i => i.id == id  , (i) => (
+            {
+                ...i, 
+                status:"CANCELLED"
+            })
+        )
+
+        // TODO: 
+        // actualizar order_items a status = "CANCELLED"
+
+        return db.findWithRelations(collection,  o => o.id == String(id)  );
     },
 
 
@@ -55,9 +78,11 @@ export const order_service = {
         for (let item of items) {
 
             if(!order_service.decreaseStock(item)){
+                item.status = "FAILED";
                 failed.push(item);
                 continue;
             }
+            item.status = "CONFIRMED";
             valid.push(item)
         }
 

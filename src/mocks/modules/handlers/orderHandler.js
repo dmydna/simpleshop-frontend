@@ -31,6 +31,20 @@ export const orderHandlers = [
     return HttpResponse.json(list);
   }),
 
+  http.get(`${BASE_ENDPOINT}/me/lastOrder`, ({ request }) => {
+    const list = SERVICE.getLastOrder(request);
+    if (!list) return new HttpResponse(null, { status: 404 });
+    return HttpResponse.json(list);
+  }),
+
+  http.put(`${BASE_ENDPOINT}/me/cancel/:id`, ({ params }) => {
+    const id = String(params.id);
+    const list = SERVICE.cancel(id);
+    if (!list) return new HttpResponse(null, { status: 404 });
+    return HttpResponse.json(list);
+  }),
+
+
 
   ...(baseHandlers(BASE_ENDPOINT, SERVICE)),
 
