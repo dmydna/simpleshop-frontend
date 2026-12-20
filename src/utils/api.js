@@ -1,7 +1,7 @@
 import {arrayToDate} from "@utils/mappers.js"
 import { exceptionHandler } from "./exceptions.js";
 
-export const BASE_URL = import.meta.env.VITE_API_URL;
+export const BASE_URL = import.meta.env.VITE_API_URL || '';
 
 /**
  * Cliente HTTP base sobre Fetch API
