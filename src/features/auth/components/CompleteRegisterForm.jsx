@@ -54,7 +54,7 @@ function CompleteRegisterForm({ children, className, style }) {
                         />
 
                         <ButtonSoft 
-                            className="my-2 rounded-4"
+                            className="w-100 my-2 rounded-3"
                             form='informationPerfilForm' 
                             variant="primary" 
                             type="submit"

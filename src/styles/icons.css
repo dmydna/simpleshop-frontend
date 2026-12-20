@@ -37,9 +37,44 @@
 }
 
 
+.credit-card-container .mic {
+  border-radius: 5px;
+  height: 30px!important;
+  width: 45px!important;
+  background-size: cover;   
+  background-position: center;
+  margin: auto;
+  margin-inline: 0;  
+}
+
+
+.mic:hover{
+  cursor: pointer;
+  border: 2px solid black!important;
+}
+
+
+.mic-visa {
+    --svg: url("/src/assets/brand/visa.svg");
+    background-color: var(--bg-color);   
+    background-image:  var(--svg);
+
+}
+
 .mic-mastercad {
-    --bg-color : #F79E1B;
     --svg: url("/src/assets/brand/mastercard.svg");
+    background-color: var(--bg-color);   
+    background-image:  var(--svg);    
+}
+
+.mic-paypal {
+    --svg: url("/src/assets/brand/paypal.svg");
+    background-color: var(--bg-color);   
+    background-image:  var(--svg);    
+}
+
+.mic-discover {
+    --svg: url("/src/assets/brand/discover.svg");
     background-color: var(--bg-color);   
     background-image:  var(--svg);    
 }
@@ -99,12 +134,7 @@
 }
 
 
-.credit-card-container .mic {
-    height: 26px;
-    width: 40px;
-    margin: auto;
-    margin-inline: 0;
-}
+
 
 
 

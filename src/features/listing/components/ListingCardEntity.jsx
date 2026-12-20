@@ -34,8 +34,9 @@ export default function ListingCardEntity(){
 	const description = useMemo(() => {
         if (id) {  return `# ${id}`  }
         if (Array.isArray(getstats.data)) {
-            const { name, count } = getstats.data[0];
-            return `${count} (${name.toLowerCase()})`
+            const data = getstats.data[0];
+            return `${data?.count || ''} 
+            ${data?.name.toLowerCase() ? `(${data?.name.toLowerCase()})` : ''}`
         }
         return "";
 

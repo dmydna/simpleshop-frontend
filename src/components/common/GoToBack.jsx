@@ -17,7 +17,7 @@ export default function GoToBack({style}){
 		<>
 		{ source &&
         <div onClick={()=>handleclick(source)} 
-            className="mb-2 text-secondary pointer me-3">
+            className="text-secondary pointer me-3">
             <ButtonCircle size={40}   
             	className="bg-white border">
                 <i className="bi bi-chevron-left" />
