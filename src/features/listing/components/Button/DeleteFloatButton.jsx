@@ -1,4 +1,4 @@
-import { FilledButton } from "@/components/common/ButtonCollection";
+import { HoverFillButton } from "@/components/common/ButtonFloatCollection";
 import { listingService } from "@/features/listing/services/listingService";
 import { useAsync } from "@hooks/useAsync";
 import { useNavigate } from "react-router-dom";
@@ -31,10 +31,10 @@ export default function DeleteFloatButton({item, style, className}){
    }
 
 	return (
-        <FilledButton
+        <HoverFillButton
            disabled={updateStatus.loading}
            style={style}
-           className={`border rounded-circle bg-wh01 ${className}`} 
+           className={`bg-wh01 ${className}`} 
            action={ deleteHandle }
            icon="trash3"
         />

@@ -101,7 +101,7 @@ const UserTable = ({  className }) => {
                                             </>
                                             :
                                             <div className='d-flex align-items-center my-2'>
-                                                <PlaceholderIcon fontSize='fs-5' variant={'danger'} icon={'bi-person'} />
+                                                <PlaceholderIcon className='fs-5' variant={'danger'} icon={'bi-person'} />
                                                 <span className='flex-grow-1 mx-3 fw-medium'>{item?.username}</span>
                                             </div>
 

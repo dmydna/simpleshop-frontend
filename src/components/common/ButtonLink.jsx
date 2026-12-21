@@ -1,5 +1,5 @@
 
-function ButtonLink({ handle, icon,children, className, visible=true, role, disabled=false, arrow=false }) {
+function ButtonLink({ handle, icon ,children, className, visible=true, role, disabled=false, arrow=false }) {
 
     const safeHandle = typeof handle === 'function' ? handle : () => {};
 

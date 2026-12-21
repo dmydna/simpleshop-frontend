@@ -1,7 +1,7 @@
-import { IconTint } from "@/components/common/ButtonCollection";
-import { Card } from "react-bootstrap";
+import { Card, Placeholder } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { useUrlParams } from "@/hooks/useUrlParams";
+import PlaceholderIcon from "./PlaceholderIcon";
 
 
 
@@ -15,11 +15,8 @@ export default function CardEntity({ variant, ico, title, className ,description
 
             <div className="d-block mx-auto position-relative">
  
-            <div className="h-100 m-3 pointer" onClick={() => navigate(source)}>
-            	<IconTint
-            		variant={variant} 
-            		icon={ico} 
-                /> 	
+                <div className="h-100 m-3 pointer" onClick={() => navigate(source)}>
+            	   <PlaceholderIcon variant={variant} icon={ico} fs={3} size={50} /> 	
             	</div>	
         	</div>
 

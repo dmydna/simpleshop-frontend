@@ -18,8 +18,7 @@ export default function GoToBack({style}){
 		{ source &&
         <div onClick={()=>handleclick(source)} 
             className="text-secondary pointer me-3">
-            <ButtonFloat size={40}   
-            	className="bg-white border">
+            <ButtonFloat size={40} className="bg-white">
                 <i className="bi bi-chevron-left" />
             </ButtonFloat>
         </div>}

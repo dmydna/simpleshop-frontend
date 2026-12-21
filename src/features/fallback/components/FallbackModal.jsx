@@ -1,6 +1,6 @@
 import { Button } from "react-bootstrap";
-import { IconTintyColor } from "@/components/common/ButtonCollection";
 import FallbackError from "@/features/fallback/components/FallbackError";
+import PlaceholderIcon from "@/components/common/PlaceholderIcon";
 
 
 
@@ -42,7 +42,7 @@ export function FallbackModal({ icon, text ,title, headerTitle }) {
 
             <div className='d-block'>
 
-                <IconTintyColor ico={icon} size={80} fs={1} />
+                <PlaceholderIcon ico={icon} size={80} fs={1} />
 
                 <p className='fw-bold mb-0'>{title}</p>
                 <div className="my-3">

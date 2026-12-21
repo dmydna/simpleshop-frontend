@@ -1,4 +1,4 @@
-import { TintedButton } from "@/components/common/ButtonCollection";
+import { TintedButton } from "@/components/common/ButtonFloatCollection";
 import StatusBadge from "@/components/common/StatusBadge";
 import EditFloatButton from "@/features/listing/components/Button/EditFloatButton";
 import StatusFloatButton from "@/features/listing/components/Button/StatusFloatButton";
@@ -49,8 +49,8 @@ export default function ProductButtonBar({ className, item }) {
                 <div style={{ scale: '.9' }}>
                     <TintedButton
                         className="rounded-circle align-selft-end" 
-                        action={handleHide}
-                        icon={`three-dots${hide ? '' : '-vertical'}`}
+                        onClick={handleHide}
+                        icon={`bi-three-dots${hide ? '' : '-vertical'}`}
                     />
                 </div>
             )}

@@ -1,4 +1,4 @@
-import { FilledButton } from "@/components/common/ButtonCollection"
+import { HoverFillButton } from "@/components/common/ButtonFloatCollection"
 import { URL_LISTING_CRUD } from "@/utils/links"
 import { useNavigate } from "react-router-dom"
 
@@ -11,8 +11,7 @@ export default function EditFloatButton({item}){
 
 
 	return (
-        <FilledButton
-           className="border rounded-circle bg-wh01" 
+        <HoverFillButton
            action={handleEdit}
            icon="pencil"
         />

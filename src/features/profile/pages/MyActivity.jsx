@@ -9,7 +9,7 @@ const MyActivity = ({ col = 'col-12 col-md-12 col-lg-6', container = false }) =>
 
       <div class="list-group list-group-flush">
         <div class="list-group-item border-0 d-flex align-items-center px-0">
-          <PlaceholderIcon className="me-3" variant={'primary'} icon={'bi-cart3'} />
+          <PlaceholderIcon className="me-3 fs-4" variant={'primary'} icon={'bi-cart3'} />
           <div class="flex-grow-1">
             <h6 class="mb-1">New order received</h6>
             <p class="text-muted small mb-0">Order #123456 from John Doe</p>
@@ -17,7 +17,7 @@ const MyActivity = ({ col = 'col-12 col-md-12 col-lg-6', container = false }) =>
           <small class="text-muted">Just now</small>
         </div>
         <div class="list-group-item border-0 d-flex align-items-center px-0">
-          <PlaceholderIcon className="me-3" variant={'success'} icon={'bi-person'} />
+          <PlaceholderIcon className="me-3 fs-4" variant={'success'} icon={'bi-person'} />
           <div class="flex-grow-1">
             <h6 class="mb-1">New registered user</h6>
             <p class="text-muted small mb-0">User ID: #987654</p>

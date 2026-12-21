@@ -1,6 +1,6 @@
-import { FilledButton } from "@/components/common/ButtonCollection";
+import { HoverFillButton } from "@/components/common/ButtonFloatCollection";
 import { useUrlState } from "@/hooks/useUrlState";
-import { modalQuery } from "@/utils/enums";
+
 
 export default function SharedFloatButton({style, className}){
 	
@@ -11,9 +11,9 @@ export default function SharedFloatButton({style, className}){
     }
 
 	return (
-        <FilledButton
+        <HoverFillButton
            style={style}
-           className={`border rounded-circle bg-wh01 ${className}`} 
+           className={className || ''} 
            action={ handleShowShared }
            icon={"share"}
         />

@@ -4,9 +4,9 @@ import { useAsync } from "./useAsync";
 import { useUrlParams } from "./useUrlParams";
 import { MODE } from "@/utils/enums";
 
-export const useCardEntity = (entity, service, ico) => {
+export const useCardEntity = (entity, service) => {
 	
-	const { id, mode, tableVersion } = useUrlParams()
+	const { id, source, mode, tableVersion } = useUrlParams()
     const stats_config = {field: "status", entity: `${entity}s`};
 
     const getstatus = useAsync(service.getStatus); 
@@ -25,10 +25,10 @@ export const useCardEntity = (entity, service, ico) => {
     }, [id, tableVersion])
 
     const iconState = useMemo(()=>{
-        if(mode) return "bi-chevron-left"
+        if(source) return "bi-chevron-left"
         if(id) return "bi-check"
         return null;    
-    },[id, mode])
+    },[id, source])
 
     const description = useMemo(() => {
         if (id) {  return " "  }
