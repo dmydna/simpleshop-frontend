@@ -17,7 +17,7 @@ function CartClearModal({ close }) {
 
         <div className='d-block text-center'>
 
-          <PlaceholderIcon ico={"bi-cart-x"} size={80} fs={1} />
+          <PlaceholderIcon className="mb-4" icon={"bi-cart-x"} size={80} fs={1} />
 
           <p className='fw-bold mb-0'>¿Vaciar el carrito?</p>
           <p className='text-secondary my-4 small'>

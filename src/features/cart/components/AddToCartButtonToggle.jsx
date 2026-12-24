@@ -26,7 +26,7 @@ function AddToCartButtonToggle({product, className = '',variant='success', child
     return (
       <>
          { !showInput &&
-          <ButtonSoft  className={"w-100 py-1 my-1"} disabled={disabled} variant={variant} onClick={() => setShowInput(true)} >
+          <ButtonSoft  className={"w-100 py-2"} disabled={disabled} variant={variant} onClick={() => setShowInput(true)} >
               <i className="bi bi-cart2 me-3 fs-5"></i>
               {children ? children : <span className="me-3">Add to Cart</span>}
               {cartItems.map((item) => item?.id === product?.id && 

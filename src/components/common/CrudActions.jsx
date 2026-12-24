@@ -18,7 +18,7 @@ export function CrudActions ({children , close, className, loading, error, setEr
                             <span className="m-0">Config</span>
                         </p>
                         {close && (
-                            <ButtonFloat className="border-0" onClick={close}>
+                            <ButtonFloat className="border-0 bg-hover" onClick={close}>
                                  <i className="bi-x-lg "></i>
                             </ButtonFloat>
                         )}
