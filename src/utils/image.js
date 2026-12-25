@@ -1,6 +1,6 @@
 import { bi_icons, color as Color } from "@utils/enums"
+import { BASE_URL } from "./config"
 
-export const BASE_URL = "http://localhost:8080"
 export const ENDPOINT = "api/image"
 
 

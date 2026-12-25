@@ -21,7 +21,7 @@ export default function DockbarAdmin() {
 
 
             <div className="mt-2 mb-4">
-                <DockbarToggle />
+                <DockbarToggle className={"w-100 vstack"} />
             </div>
 
             <DockbarLink

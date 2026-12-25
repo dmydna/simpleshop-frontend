@@ -1,6 +1,6 @@
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
-import { IconTint } from "@/components/common/ButtonCollection";
 import { useCallback } from "react";
+import PlaceholderIcon from "@/components/common/PlaceholderIcon";
 
 export default function DockbarToggle({id, className}){
 	
@@ -24,7 +24,7 @@ export default function DockbarToggle({id, className}){
 	    	<div id={id} 
 	    		onClick={()=>handle()}
 	    		style={{left: 5, zIndex:1051}} className={`pointer ${className}`}>
-        	    <IconTint fs={5} size={40} icon="bi bi-list"  />
+        	    <PlaceholderIcon className="mx-auto" fs={5} size={40} icon="bi-list"  />
         	</div> 
 		}
 		</>

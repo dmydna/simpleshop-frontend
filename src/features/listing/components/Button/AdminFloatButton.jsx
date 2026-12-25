@@ -1,4 +1,4 @@
-import { TintedButton } from "@/components/common/ButtonCollection"
+import { TintedButton } from "@/components/common/ButtonFloatCollection"
 import { useAuthContext } from "@/features/auth/contexts/AuthContext"
 import DeleteFloatButton from "@/features/listing/components/Button/DeleteFloatButton"
 import EditFloatButton from "@/features/listing/components/Button/EditFloatButton"
@@ -41,9 +41,9 @@ export default function AdminFloatButton({item, style, className}){
 			)}
 			{isAdmin && (
     	  <TintedButton
-    	    className="rounded-circle align-selft-end"
-    	    action={handleHide}
-    	    icon={`three-dots${hide ? '' : '-vertical'}`}
+    	    className="align-selft-end"
+    	    onClick={handleHide}
+    	    icon={`bi-three-dots${hide ? '' : '-vertical'}`}
     	  />
 			)}
     	</div>

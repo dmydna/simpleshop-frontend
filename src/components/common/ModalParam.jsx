@@ -3,6 +3,7 @@ import { useUrlState } from "@/hooks/useUrlState";
 import { createContext, useContext, useMemo } from "react";
 import { Modal } from "react-bootstrap";
 import ButtonFloat from "./ButtonFloat";
+import { TintedButton } from "./ButtonFloatCollection";
 
 
 
@@ -150,9 +151,9 @@ export const ModalParamHeader = ({ children, close=false}) => {
     return (
         <div className="d-flex align-items-center justify-content-between mb-2">
             <h1 className="fs-4 m-0">{children}</h1>
-            <ButtonFloat className="border-0" onClick={handleClose}>
+            <TintedButton  onClick={handleClose}>
                 <i className="bi-x-lg"></i>
-            </ButtonFloat>
+            </TintedButton>
         </div>
     )
 }

@@ -1,4 +1,5 @@
 import ButtonFloat from "@/components/common/ButtonFloat";
+import { TintedButton } from "@/components/common/ButtonFloatCollection";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import { useUrlState } from "@/hooks/useUrlState";
 import React, { useEffect, useState } from "react";
@@ -59,22 +60,22 @@ export default function SearchLight({ className }) {
         />
         <span className={`p-0 m-0 border-0`}>
 
-          <ButtonFloat className="border-0 fade-hover" onClick={handleType}>
+          <TintedButton className="fade-hover" onClick={handleType}>
             <i className="bi-gear"></i>
-          </ButtonFloat>
+          </TintedButton>
 
           <span className="d-md-none">
-            <ButtonFloat className="border-0 fade-hover" onClick={handleFilter}>
+            <TintedButton className="fade-hover"onClick={handleFilter}>
               <i className="bi-sliders"></i>
-            </ButtonFloat>
+            </TintedButton>
           </span>
 
         </span>
 
 
-        <ButtonFloat className="border-0 fade-hover">
+        <TintedButton className="fade-hover">
             <i className="bi-search"></i>
-        </ButtonFloat>
+        </TintedButton>
 
       </InputGroup>
     </div>

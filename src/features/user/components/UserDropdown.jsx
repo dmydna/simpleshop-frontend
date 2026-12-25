@@ -10,6 +10,7 @@ import { useAsync } from "@/hooks/useAsync";
 import { userService } from "@features/user/service/userService";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import ButtonFloat from "@/components/common/ButtonFloat";
+import { TintedButton } from "@/components/common/ButtonFloatCollection";
 
 
 function UserDropdown({ className }) {
@@ -53,9 +54,9 @@ function UserDropdown({ className }) {
     <>
       <Dropdown
         show={isActive}
+        onToggle={handleToggle}
         align="end"
         className={className}
-        onToggle={handleToggle}
       >
         <Dropdown.Toggle
           id="user-dropdown"
@@ -64,9 +65,9 @@ function UserDropdown({ className }) {
 
         >
           {!isAuth &&
-            <ButtonFloat className={'d-none d-md-block border-0'}>
+            <TintedButton className={'d-none d-md-block'}>
               <i className="bi bi-person fs-4"/>
-            </ButtonFloat>
+            </TintedButton>
           }
           {isAuth && 
             <ImageWithFallback 

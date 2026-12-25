@@ -1,8 +1,6 @@
-import InputSelectParam from "@features/filters/components/InputSelectParam"
 import BadgeParams from "@features/filters/components/BadgeParams"
 import { useSearchParams } from "react-router-dom";
-import { Button } from 'react-bootstrap';
-import ButtonFloat from "@/components/common/ButtonFloat";
+import { TintedButton } from "@/components/common/ButtonFloatCollection";
 
 
 function FilterParams({children, close, badgeParams = false, className}){
@@ -22,9 +20,9 @@ function FilterParams({children, close, badgeParams = false, className}){
 				</p>
 				<div className='d-flex gap-3'>
 					{close && (
-						<ButtonFloat className="border-0" onClick={close}>
+						<TintedButton onClick={close}>
 							<i className="bi-x-lg "/>
-						</ButtonFloat>	
+						</TintedButton>	
 					)}
 				</div>	
 			</div>

@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { Spinner } from "react-bootstrap";
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
 import { useUrlParams } from "@/hooks/useUrlParams";
-import { SwitchButton } from "@/components/common/ButtonCollection";
+import { SwitchFillButton } from "@/components/common/ButtonFloatCollection";
 
 export default function FavoriteFloatButton({item, style, className}){
 
@@ -75,8 +75,8 @@ export default function FavoriteFloatButton({item, style, className}){
                <Spinner size="sm"/>
             </span>}
          {!createFavorite?.loading &&
-            <SwitchButton
-               on={isFavorite}
+            <SwitchFillButton
+               isFill={isFavorite}
             	style={style}
                onClick={() => toggleFavorite(isAuth)}
                className={className}

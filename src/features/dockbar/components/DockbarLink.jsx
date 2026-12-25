@@ -1,3 +1,4 @@
+import { TintedButton } from "@/components/common/ButtonFloatCollection";
 import ButtonFloat from "@/components/common/ButtonFloat";
 import { Link } from "react-router-dom";
 
@@ -30,9 +31,15 @@ export default function DockbarLink({ label, icon, to, className, style, variant
     >
       <Link className="text-center text-normalize px-2 d-flex flex-column" to={to}>
 
-        <ButtonFloat size={45} style={{padding: '10px'}} className="border-0">
-          <i className={`bi ${icon} fs-4 ${classes.color}`} ></i>
-        </ButtonFloat>  
+{/*        <TintedButton  
+          icon={icon} 
+          fs={1} 
+          className={classes.color} 
+          size={45} 
+         />*/}
+
+        <TintedButton fs={4} size={45} icon={icon}  />
+
         <span 
           className={`${classes.color}`} 
           style={{ fontSize: fs || '.7rem' }}

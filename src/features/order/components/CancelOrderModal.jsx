@@ -1,5 +1,4 @@
 import { Button } from "react-bootstrap";
-import { IconTintyColor } from "@/components/common/ButtonCollection";
 import { useCheckout } from "@/features/checkout/hooks/useCheckout";
 import { useNavigate, useParams } from "react-router-dom";
 import { useCart } from "@/features/cart/contexts/CartContext";
@@ -7,6 +6,7 @@ import PageLoading from "@/features/fallback/pages/PageLoading";
 import FallbackSuccess from "@/features/fallback/components/FallbackSuccess";
 import FallbackError from "@/features/fallback/components/FallbackError";
 import { useCallback, useMemo } from "react";
+import PlaceholderIcon from "@/components/common/PlaceholderIcon";
 
 
 export default function CancelOrderModal({ close }) {
@@ -57,7 +57,7 @@ export default function CancelOrderModal({ close }) {
 
             <div className='d-block'>
 
-                <IconTintyColor ico={"bi-cart-x"} size={80} fs={1} />
+                <PlaceholderIcon ico={"bi-cart-x"} size={80} fs={1} />
 
                 <p className='fw-bold mb-0'>¿Cancelar Pedido?</p>
                 <div className="my-3">

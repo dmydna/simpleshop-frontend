@@ -1,7 +1,6 @@
 import StarRating from "@/components/common/StarRating.jsx";
 import { useAuthContext } from "@/features/auth/contexts/AuthContext.jsx";
 import AdminFloatButton from "@/features/listing/components/Button/AdminFloatButton.jsx";
-import BuyNowButton from "@common/BuyNowButton.jsx";
 import { useCart } from "@f/cart/contexts/CartContext.jsx";
 import { Card, InputGroup } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
@@ -9,6 +8,7 @@ import ListingAvailabilityGate from "@/features/listing/components/ListingDetail
 import BadgeSoft from "@/components/common/BadgeSoft";
 import AddToCartButtonToggle from "@/features/cart/components/AddToCartButtonToggle";
 import StockBadge from "../StockBadge";
+import BuyNowButton from "@features/listing/components/ListingDetail/BuyNowButton";
 
 
 export default function ListingBuyCard({ className, ...item }) {

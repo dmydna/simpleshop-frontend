@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { useUrlState } from "@/hooks/useUrlState";
 import { Spinner } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import { FilledButton } from "@/components/common/ButtonCollection";
+import { HoverFillButton } from "@/components/common/ButtonFloatCollection";
 
 export default function StatusFloatButton({ item, style, className }) {
    
@@ -62,10 +62,10 @@ export default function StatusFloatButton({ item, style, className }) {
             <Spinner size="sm"/>
          </span>}
       {!updateStatus?.loading &&
-      <FilledButton
+      <HoverFillButton
          style={style}
          disabled={updateStatus.loading}
-         className={`border rounded-circle bg-wh01 ${className}`} 
+         className={className || ''} 
          action={handleToggle}
          icon={icon}
       />}

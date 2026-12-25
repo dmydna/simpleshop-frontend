@@ -6,14 +6,14 @@ export default function ButtonFloat({
 	children, 
 	onClick, 
 	disabled,
-	tint=true,
+	tint=false,
 	onMouseEnter, 
 	onMouseLeave}){
 	
 	const defaultCss = "d-inline-flex pointer border  rounded-circle align-items-center justify-content-center"
 
 	return(
-	    <div 
+	    <span
 	    	role="button"
 	    	onClick={()=>onClick?.()} 
 	    	onMouseEnter={()=>onMouseEnter?.()} 
@@ -21,6 +21,6 @@ export default function ButtonFloat({
 	    	style={{width: size, height: size, ...style}} 
 	        className={`${defaultCss} ${tint? 'bg-hover': ''} ${disabled ? 'disabled' : ''} ${className || ''}`}>
                 {children}
-        </div>
+        </span>
     )          
 }

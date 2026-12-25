@@ -12,6 +12,12 @@ dist
 dist-ssr
 *.local
 
+.*/
+/public
+src/mocks
+src/setupTests.js
+src/main.jsx
+.*
 
 .vscode/*
 !.vscode/extensions.json

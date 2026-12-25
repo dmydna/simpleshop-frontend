@@ -1,6 +1,6 @@
 import { Button } from "react-bootstrap";
-import { IconTintyColor } from "@/components/common/ButtonCollection";
 import { useCart } from "../contexts/CartContext";
+import PlaceholderIcon from "@/components/common/PlaceholderIcon";
 
 function CartClearModal({ close }) {
 
@@ -17,7 +17,7 @@ function CartClearModal({ close }) {
 
         <div className='d-block text-center'>
 
-          <IconTintyColor ico={"bi-cart-x"} size={80} fs={1} />
+          <PlaceholderIcon className="mb-4" icon={"bi-cart-x"} size={80} fs={1} />
 
           <p className='fw-bold mb-0'>¿Vaciar el carrito?</p>
           <p className='text-secondary my-4 small'>

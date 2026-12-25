@@ -27,7 +27,7 @@ export default function VerifiedProfile({ children }) {
         return <PageError error={error} handle={()=>navigate('/home')} />
     }
 
-    if (!data?.verified == false) {
+    if (data?.verified == false) {
         return <Navigate to={`/complete-registration?source=${window.location.pathname}`} />;
     }
     return  <RouteLayout>{children}</RouteLayout>

@@ -1,9 +1,9 @@
 import { useAuthContext } from "@/features/auth/contexts/AuthContext";
 import FeedbackError from "@common/FeedbackError"
-import { IconTint, IconTintyColor } from "./ButtonCollection";
 import { useUrlParams } from "@/hooks/useUrlParams";
 import {  useNavigate } from "react-router-dom";
 import ButtonSoft from "./ButtonSoft";
+import PlaceholderIcon from "./PlaceholderIcon";
 
 
 export const FeedbackMessage = ({
@@ -49,11 +49,19 @@ export const FeedbackMessage = ({
 
                      {children?.icon ||
                     
-                     <IconTint 
+                     // <IconTint 
+                     //    variant={variant} 
+                     //    icon={icon} 
+                     //    size={ config?.icon?.size || 80} 
+                     //    fs={   config?.icon?.fs || 1 } />}  
+
+                    <PlaceholderIcon 
                         variant={variant} 
                         icon={icon} 
                         size={ config?.icon?.size || 80} 
-                        fs={   config?.icon?.fs || 1 } />}   
+                        fs={   config?.icon?.fs || 1 } />}  
+
+
                     </div>
 
                     {/* Texto refinado */}

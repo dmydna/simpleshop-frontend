@@ -1,4 +1,5 @@
 import ButtonFloat from "@/components/common/ButtonFloat";
+import { TintedButton } from "@/components/common/ButtonFloatCollection";
 import SelectParams from "@/features/filters/components/SelectParams";
 import { useUrlState } from "@/hooks/useUrlState";
 import { Button } from "react-bootstrap";
@@ -23,9 +24,9 @@ export default function SearchConfig({children, close, className}) {
 				</p>
 				<div className='d-flex gap-3'>
 					{close && (
-						<ButtonFloat className="border-0" onClick={close}>
+						<TintedButton className="fade-hover" onClick={close}>
 							<i className="bi-x-lg "/>
-						</ButtonFloat>	
+						</TintedButton>	
 					)}
 				</div>
 			</div>
